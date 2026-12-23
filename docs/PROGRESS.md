@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 6, built, waiting for the user's "continue"
+**Current phase:** 7, done, waiting for the user's "continue" (Phase 8 is optional hardening)
 **Last updated:** 2026-12-23
 
 | Phase | Status | Key result | Commit |
@@ -12,7 +12,7 @@
 | 4 Find the fields | Done | Field detection 213/216 (98.6%, target 95%): A 72/72, B 72/72, C 69/72; the 3 misses are flagged, not silent. Layout test: C 16/64 without its label words, 69/72 with them, A and B unchanged | see `git log` |
 | 5 Read the text | Done | Engine comparison in REPORT section 6; engines chosen per field type. Dev: student name 16/24, father 11/23, CER printed 14.8%, handwritten 32.8%, silent errors 0/24 (records still held for review) | see `git log` |
 | 6 Complete product | Done | Validation, SQLite with corrections, CSV/JSON/XLSX, batch, app. Dev: silent errors 0/24 (0/1 of unflagged), review rate 23/24. Done-when walked through: batch of 24, a flagged sheet fixed, audit rows, 06613186 kept in all three formats | see `git log` |
-| 7 Final evaluation | Not started | | |
+| 7 Final evaluation | Done | Test (12, run once on tag `v0.1.0-final-eval`): silent errors 0/12, review 11/12, pages 11/12, detection 96/108, roll single-mark 9/11, refusal 1/1. REPORT and DEMO complete | see `git log` |
 | 8 Hardening | Not started | | |
 | 9 Backend | Not now (user, 2026-12-22) | | |
 
@@ -120,6 +120,32 @@ Rerun with `make eval`, `uv run python scripts/choose_thresholds.py outputs/eval
 | CLI walk-through | `batch data/dev/images`: 24 sheets, 23 need review, 0 failed. sheet_A_01 fixed (registration confirmed) and review finished: 2 audit rows; roll 06613186 kept in CSV, JSON and XLSX |
 | App | launches on localhost (health ok); AppTest: fix a flagged sheet, choose a suggestion, audit rows |
 | Time per sheet | about 7 s on this laptop, models preloaded |
+
+## Phase 7: final test run
+Run once, `outputs/eval/20261223-154253-test/`, on commit `c6b7800` (tag `v0.1.0-final-eval`, config `2712afb8ed8a`) after the user created `.final_eval_approved`. Not repeated; nothing tuned afterwards. Full table and failure cases in `docs/REPORT.md` sections 7 and 8.
+
+| Metric | Dev (24) | Test (12) |
+|---|---|---|
+| Pages flat and upright | 24/24 | 11/12 (C_10 placed wrongly, probably upside down) |
+| Field detection | 213/216 | 96/108 (9 of the 12 misses on C_10; 96/99 without it) |
+| Roll number, one mark per column / refusals | 19/19 / 5/5 | 9/11 (2 held for review, none wrong) / 1/1 |
+| Student / father name exact | 16/24 / 11/23 | 7/12 / 5/9 |
+| Silent errors | 0/24 | 0/12 |
+| Review rate | 23/24 | 11/12 |
+
+## Final deliverables (MASTER_PROMPT section 10)
+
+| Deliverable | Where |
+|---|---|
+| Source code, README from clone to first result | `src/`, `app/`, `README.md` |
+| Sample dataset, labels, annotated field-detection images | `data/dev/` (24 sheets, labels), `docs/images/` |
+| Extracted CSV and JSON records | `docs/samples/dev_records.{csv,json,xlsx}` |
+| Evaluation results with all section 7 metrics | `docs/REPORT.md` section 7, full summaries in `docs/results/{dev,test}_summary.md` |
+| Technical report: methods, limitations, improvements | `docs/REPORT.md` |
+| Streamlit demo, demo script, questions and answers | `app/streamlit_app.py` (`make app`), `docs/DEMO.md` |
+| DECISIONS, HANDOVER, architecture diagrams that match the code | `docs/DECISIONS.md`, `docs/HANDOVER.md`, `docs/ARCHITECTURE.md` |
+
+Still with the user: a full rehearsal of the demo on the demo laptop.
 
 ## Dev metrics over time
 Add a row after each `make eval` of the real pipeline. Use counts, such as 19/19.

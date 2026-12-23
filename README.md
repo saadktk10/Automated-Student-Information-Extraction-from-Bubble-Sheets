@@ -2,7 +2,9 @@
 
 Reads student details from scanned or photographed bubble sheets and returns one structured record per sheet. Doubtful values go to a person for review. MCQ answers are never read or graded.
 
-**Status:** Phases 0 to 6 built: a complete local product (pipeline, review app, storage, exports). Phase 7 is the one final test run. See `docs/PROGRESS.md`.
+**Status:** Phases 0 to 7 done. Final results on the 12 locked test sheets, run once on frozen code: **no silent errors (0/12)**, 11/12 sheets sent to a person for review. Full results and limitations: `docs/REPORT.md`. Demo script: `docs/DEMO.md`.
+
+Samples from the 24 synthetic dev sheets: annotated pages in `docs/images/`, exported records in `docs/samples/` (CSV, JSON, XLSX).
 
 ## Build it with Claude Code
 1. Put `bubble_sheet_dataset.zip` in this folder, if it is not here already.
@@ -34,10 +36,11 @@ In a new session, type: `Read docs/HANDOVER.md and continue from there.`
 Claude completes this section as the phases are built.
 
 ### One-time setup (Windows)
+0. Get the code: `git clone git@github.com:saadktk10/Automated-Student-Information-Extraction-from-Bubble-Sheets.git` and open that folder.
 1. Install the tools: `winget install Git.Git UB-Mannheim.TesseractOCR ezwinports.make astral-sh.uv`
 2. Install the Python packages at the locked versions: `make setup` (or `uv sync --frozen`). uv downloads Python 3.12 if needed.
 3. Download the OCR models once (about 1.4 GB, resumes after a dropped connection): `make models`
-4. Unpack the dataset into `data/dev/` and `data/test_locked/`: `make unpack`
+4. The 24 dev sheets and their labels are included in `data/dev/`. Only with `bubble_sheet_dataset.zip` in this folder: `make unpack` also creates the locked test split (not in git).
 5. Check that everything works: `make check` (lint and fast tests) and `make smoke` (each OCR engine reads one dev crop, offline).
 
 Tesseract's location is set in `config/default.yaml` (`ocr.tesseract_cmd`). Set the `TESSERACT_CMD` environment variable to override it.
@@ -70,3 +73,4 @@ Records, crops and the database live in `outputs/` on this computer (git-ignored
 - Phase 4: fields found from their labels (213/216 on dev).
 - Phase 5: text read by EasyOCR, Tesseract and TrOCR, chosen per field type (comparison in `docs/REPORT.md`).
 - Phase 6: format checks and review reasons, SQLite with corrections, CSV/JSON/XLSX export, batch mode, review app.
+- Phase 7: code frozen at tag `v0.1.0-final-eval`; one final run on the 12 test sheets; report and demo guide.

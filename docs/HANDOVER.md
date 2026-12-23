@@ -3,15 +3,15 @@
 For the next person or Claude session. Keep it short enough to read in two minutes, and rewrite the first three sections at the end of every session.
 
 ## Current state
-- **Phase:** 6 built. Waiting for the user's "continue" to start Phase 7 (the one final test run).
+- **Phase:** 7 done (the assignment is complete: Phases 0 to 7). Waiting for the user's "continue" for optional Phase 8 (hardening).
 - **Works:** `make check` (ruff + 232 fast tests), slow tests (`uv run pytest -m slow`, 17), `make eval`, `make app`, CLI `extract`, `batch [--resume] [--workers N]`, `review-list`, `export --format csv|json|xlsx --out FILE`, scripts in `scripts/`.
-- **Built:** Phases 1 to 3 (evaluator, flat page, roll number) and Phase 4 `pipeline/locate.py`: text lines read in one stacked Tesseract call, label matching, value regions, one-to-one assignment. Phase 5 reads every field and cross-checks the handwritten roll. Phase 6: `pipeline/validate.py`, `storage/{db,files,export}.py`, `service.py` (all methods), `app/streamlit_app.py`. Data lives in `outputs/` (`bubblesheet.db`, `sheets/<id>/`).
-- **Git:** commits as `saadktk10`, no AI co-author lines; pushed over SSH to `github.com:saadktk10/...` (public). Push only when the user asks.
-- **Measured so far (dev):** pages 24/24; roll 19/19, refusals 5/5; detection 213/216; silent errors 0/24; review rate 23/24; about 7 s per sheet. See `PROGRESS.md`.
-- **Watch:** OMR rules use the fill score minus the grid median, at 0.10 (not the spec's raw 0.25; DECISIONS 42). A roll reading is trusted only with a roll label beside the grid (DECISIONS 49). A `doubtful` field location (DECISIONS 60) must never be read as `ok` in Phase 5.
+- **Built:** the whole pipeline (`src/bubblesheet/pipeline/`), OCR engines, validation, SQLite storage with corrections, exports, service, CLI and the Streamlit review app. Data lives in `outputs/` (`bubblesheet.db`, `sheets/<id>/`).
+- **Git:** commits as `saadktk10`, no AI co-author lines; every finished phase is pushed over SSH (RULES.md rule 26). Frozen code for the test run: tag `v0.1.0-final-eval`.
+- **Final results:** test (12, run once): silent errors 0/12, review 11/12, pages 11/12, detection 96/108. Dev: silent errors 0/24, review 23/24. See `REPORT.md` sections 7 and 8.
+- **The final test run is spent.** Do not run it again or tune on it. If a real bug forces a rerun, report both runs.
 
 ## Next action
-Phase 7: freeze code and config, tag the commit, and ask the user to create `.final_eval_approved` (never create it yourself). Then run the final test evaluation once (EVALUATION.md, "The final test run"), report the numbers as they are, and complete `REPORT.md` (results, failure cases with images, limitations, improvements) and `DEMO.md`. Do not tune after the test run.
+The user rehearses the demo (`docs/DEMO.md`) on the demo laptop. Then, only on "continue": Phase 8 hardening (resume and timeouts, structured logs without names, retention and delete-one-student, upload limits, Dockerfile, monitoring page, corrections export), starting with the orientation fallback for C_10-like pages if the user wants it (REPORT section 10, item 2), measured on dev only.
 
 ## Open questions
 
@@ -38,6 +38,12 @@ Answered: the demo runs on the user's laptop, AMD Ryzen 5 7430U, 7.4 GB RAM, no 
 
 ## Session log
 Newest first. Three to five lines each.
+
+### 2026-12-23, Phase 7
+Done: code frozen and tagged `v0.1.0-final-eval`; the user created the approval file; the final test evaluation ran once; REPORT, DEMO, README, architecture diagram completed; dev images and sample exports in `docs/`.
+Measured (test, 12): silent errors 0/12, review 11/12, pages 11/12 (C_10 placed wrongly, probably upside down), detection 96/108, roll single-mark 9/11 (2 held, none wrong), refusal 1/1.
+Problems: a follow-up script opening the locked test images was blocked by the permission system, so test failure cases come from saved outputs only (REPORT section 8).
+Next: user's demo rehearsal; Phase 8 only on "continue".
 
 ### 2026-12-23, Phase 6
 Done: validation with look-alike swaps per format part, review reasons, thresholds from dev, SQLite with corrections and audit, file store, CSV/JSON/XLSX export, batch (resume, duplicates, process pool), CLI commands, Streamlit app; 40 new tests.

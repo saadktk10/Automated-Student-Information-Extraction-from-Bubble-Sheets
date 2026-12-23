@@ -66,12 +66,19 @@ flowchart TD
     F --> H[Locate ID grid]
     G --> I[OCR text fields]
     H --> J[Decode ID bubbles]
+    J --> W[Cross-check handwritten roll digits]
     I --> K[Validate and cross-check]
-    J --> K
+    W --> K
     K --> L{Any review reason?}
     L -->|no| M[review_not_required]
     L -->|yes| N[review_required]
+    M --> S[(SQLite and files, via ExtractionService)]
+    N --> S
+    S --> R[Review app: corrections with audit trail]
+    R --> O[CSV, JSON, XLSX export]
 ```
+
+Modules (as built): intake `pipeline/intake.py`, quality `quality.py`, flat upright page `rectify.py`, enhance `enhance.py`, ID grid and bubbles `omr.py`, labels and values `locate.py`, OCR `recognise.py` with `ocr/*_engine.py`, validation `validate.py`, pictures `annotate.py`, order of stages `run.py`; storage `storage/`, `service.py`, `cli.py`, `app/streamlit_app.py`. The ID grid is found before the labels, and its circles are reused to mask bubbles when reading labels.
 
 A failure in one field does not stop the others. A failure in rectification stops the sheet, because every later stage depends on a flat page.
 

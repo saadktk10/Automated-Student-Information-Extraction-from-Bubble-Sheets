@@ -1,0 +1,5649 @@
+[
+  {
+    "schema_version": "1.0",
+    "sheet_id": "2f13927df105",
+    "source": {
+      "filename": "sheet_C_08.jpg",
+      "sha256": "2f13927df105c5a383e9541388a87c422615a31ebd5c8306b1e030ef00c2460d",
+      "width": 1500,
+      "height": 2000,
+      "page_number": 1
+    },
+    "processed_at": "2026-12-23T09:46:33.586257Z",
+    "pipeline_version": "0.1.0",
+    "status": "review_required",
+    "review_reasons": [
+      "The image is dark. Retake it in better light if fields are hard to read.",
+      "None of the labels class, semester was found.",
+      "The section label was not found on the page.",
+      "The two reading engines disagree on the student name; both readings are kept.",
+      "The two reading engines disagree on the father name; both readings are kept.",
+      "The registration number was read, but it does not look like a valid registration number.",
+      "The subject name was read, but it does not look like a valid subject name.",
+      "The subject code was read, but it does not look like a valid subject code.",
+      "The exam date was read, but it does not look like a valid exam date."
+    ],
+    "quality": {
+      "blur": 73.5,
+      "brightness": 0.486,
+      "warnings": [
+        "The image is dark. Retake it in better light if fields are hard to read."
+      ]
+    },
+    "rectification": {
+      "method": "markers",
+      "rotation_deg": 0,
+      "confidence": 0.923,
+      "flat_to_image": [
+        [
+          0.6992708103397004,
+          0.030310423906508763,
+          200.51603614419636
+        ],
+        [
+          -0.10227082480416645,
+          0.7566695205589757,
+          316.62605033854334
+        ],
+        [
+          -8.498349987883292e-05,
+          9.249393942001967e-06,
+          0.9815095739448758
+        ]
+      ]
+    },
+    "fields": {
+      "roll_number": {
+        "value": "09290012",
+        "raw": "09290012",
+        "status": "ok",
+        "confidence": 0.592,
+        "method": "omr",
+        "box": [
+          139,
+          321,
+          400,
+          647
+        ],
+        "crop_path": "sheets/2f13927df105/crops/roll_number.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "student_name": {
+        "value": null,
+        "raw": "HicatiAsif' - --XXXx- -xXS",
+        "status": "ambiguous",
+        "confidence": 0.005,
+        "method": "easyocr",
+        "box": [
+          602,
+          274,
+          1133,
+          329
+        ],
+        "crop_path": "sheets/2f13927df105/crops/student_name.png",
+        "alternatives": [
+          "MNATILASIC - 00000005000"
+        ],
+        "issues": [
+          "The two reading engines disagree on the student name; both readings are kept."
+        ],
+        "corrected_by_human": false
+      },
+      "father_name": {
+        "value": null,
+        "raw": "JRashid Ali - -SS-",
+        "status": "ambiguous",
+        "confidence": 0.129,
+        "method": "easyocr",
+        "box": [
+          584,
+          340,
+          1132,
+          395
+        ],
+        "crop_path": "sheets/2f13927df105/crops/father_name.png",
+        "alternatives": [
+          "RRASHID.ALI. \" ...0000000"
+        ],
+        "issues": [
+          "The two reading engines disagree on the father name; both readings are kept."
+        ],
+        "corrected_by_human": false
+      },
+      "registration_number": {
+        "value": null,
+        "raw": "2026-PU-2S202-----53-355-",
+        "status": "unreadable",
+        "confidence": 0.1,
+        "method": "easyocr",
+        "box": [
+          579,
+          538,
+          1132,
+          593
+        ],
+        "crop_path": "sheets/2f13927df105/crops/registration_number.png",
+        "alternatives": [],
+        "issues": [
+          "The registration number was read, but it does not look like a valid registration number."
+        ],
+        "corrected_by_human": false
+      },
+      "class": {
+        "value": null,
+        "raw": null,
+        "status": "unreadable",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [
+          "None of the labels class, semester was found."
+        ],
+        "corrected_by_human": false
+      },
+      "semester": {
+        "value": null,
+        "raw": null,
+        "status": "unreadable",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [
+          "None of the labels class, semester was found."
+        ],
+        "corrected_by_human": false
+      },
+      "section": {
+        "value": null,
+        "raw": null,
+        "status": "unreadable",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [
+          "The section label was not found on the page."
+        ],
+        "corrected_by_human": false
+      },
+      "subject_name": {
+        "value": null,
+        "raw": "-OMaiS\" cL eek Lk ee eee ee",
+        "status": "unreadable",
+        "confidence": 0.186,
+        "method": "tesseract",
+        "box": [
+          572,
+          604,
+          1132,
+          659
+        ],
+        "crop_path": "sheets/2f13927df105/crops/subject_name.png",
+        "alternatives": [],
+        "issues": [
+          "The subject name was read, but it does not look like a valid subject name."
+        ],
+        "corrected_by_human": false
+      },
+      "subject_code": {
+        "value": null,
+        "raw": "EN6-I02-----II--II-I-",
+        "status": "unreadable",
+        "confidence": 0.11,
+        "method": "easyocr",
+        "box": [
+          545,
+          670,
+          1132,
+          725
+        ],
+        "crop_path": "sheets/2f13927df105/crops/subject_code.png",
+        "alternatives": [],
+        "issues": [
+          "The subject code was read, but it does not look like a valid subject code."
+        ],
+        "corrected_by_human": false
+      },
+      "exam_date": {
+        "value": null,
+        "raw": "307/021202655",
+        "status": "unreadable",
+        "confidence": 0.259,
+        "method": "easyocr",
+        "box": [
+          542,
+          736,
+          1131,
+          791
+        ],
+        "crop_path": "sheets/2f13927df105/crops/exam_date.png",
+        "alternatives": [],
+        "issues": [
+          "The exam date was read, but it does not look like a valid exam date."
+        ],
+        "corrected_by_human": false
+      }
+    },
+    "other_fields": {},
+    "timings_ms": {
+      "quality": 23.0,
+      "rectify": 59.8,
+      "orientation": 1753.1,
+      "omr": 82.4,
+      "locate": 8981.7,
+      "cross_check": 36.7,
+      "total": 10948.1,
+      "validate": 11.4
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "sheet_id": "680c44cde996",
+    "source": {
+      "filename": "sheet_C_07.jpg",
+      "sha256": "680c44cde996ec249b85c6c31f2894516e35444da23a90d98dea431587af5a84",
+      "width": 1500,
+      "height": 2000,
+      "page_number": 1
+    },
+    "processed_at": "2026-12-23T09:46:22.452079Z",
+    "pipeline_version": "0.1.0",
+    "status": "review_required",
+    "review_reasons": [
+      "The registration number was read with low confidence; check it.",
+      "The subject code was read with low confidence; check it."
+    ],
+    "quality": {
+      "blur": 852.4,
+      "brightness": 0.686,
+      "warnings": []
+    },
+    "rectification": {
+      "method": "markers",
+      "rotation_deg": 0,
+      "confidence": 0.684,
+      "flat_to_image": [
+        [
+          0.7849978656582822,
+          -0.015581735379603215,
+          205.72115540549677
+        ],
+        [
+          -0.024529349654956723,
+          0.7490074335813738,
+          203.14593578433855
+        ],
+        [
+          -5.850585318216165e-05,
+          -2.286031150071935e-05,
+          0.9779419286645422
+        ]
+      ]
+    },
+    "fields": {
+      "roll_number": {
+        "value": "25425556",
+        "raw": "25425556",
+        "status": "ok",
+        "confidence": 0.596,
+        "method": "omr",
+        "box": [
+          139,
+          322,
+          400,
+          646
+        ],
+        "crop_path": "sheets/680c44cde996/crops/roll_number.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "student_name": {
+        "value": "Taha Rehman",
+        "raw": "Taha Rehman",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          602,
+          274,
+          1133,
+          329
+        ],
+        "crop_path": "sheets/680c44cde996/crops/student_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "father_name": {
+        "value": "Yousaf Khan",
+        "raw": "Yousaf Khan",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          584,
+          340,
+          1133,
+          395
+        ],
+        "crop_path": "sheets/680c44cde996/crops/father_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "registration_number": {
+        "value": null,
+        "raw": "2024-FAST-79287",
+        "status": "ambiguous",
+        "confidence": 0.787,
+        "method": "easyocr",
+        "box": [
+          578,
+          538,
+          1133,
+          593
+        ],
+        "crop_path": "sheets/680c44cde996/crops/registration_number.png",
+        "alternatives": [
+          "2024-FAST-79287"
+        ],
+        "issues": [
+          "The registration number was read with low confidence; check it."
+        ],
+        "corrected_by_human": false
+      },
+      "class": {
+        "value": "11th",
+        "raw": "11th",
+        "status": "ok",
+        "confidence": 0.95,
+        "method": "tesseract",
+        "box": [
+          546,
+          406,
+          1133,
+          461
+        ],
+        "crop_path": "sheets/680c44cde996/crops/class.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "semester": {
+        "value": null,
+        "raw": null,
+        "status": "absent",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "section": {
+        "value": "B",
+        "raw": "B",
+        "status": "ok",
+        "confidence": 0.92,
+        "method": "tesseract",
+        "box": [
+          528,
+          472,
+          1133,
+          527
+        ],
+        "crop_path": "sheets/680c44cde996/crops/section.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_name": {
+        "value": "Physics",
+        "raw": "Physics",
+        "status": "ok",
+        "confidence": 0.96,
+        "method": "tesseract",
+        "box": [
+          571,
+          604,
+          1132,
+          659
+        ],
+        "crop_path": "sheets/680c44cde996/crops/subject_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_code": {
+        "value": null,
+        "raw": "PHY-10I",
+        "status": "ambiguous",
+        "confidence": 0.497,
+        "method": "easyocr",
+        "box": [
+          544,
+          670,
+          1133,
+          725
+        ],
+        "crop_path": "sheets/680c44cde996/crops/subject_code.png",
+        "alternatives": [
+          "PHY-101"
+        ],
+        "issues": [
+          "Read a look-alike character in part 2; changed it to fit the format.",
+          "The subject code was read with low confidence; check it."
+        ],
+        "corrected_by_human": false
+      },
+      "exam_date": {
+        "value": "2024-03-05",
+        "raw": "05/03/2024",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          541,
+          736,
+          1133,
+          791
+        ],
+        "crop_path": "sheets/680c44cde996/crops/exam_date.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      }
+    },
+    "other_fields": {},
+    "timings_ms": {
+      "quality": 20.3,
+      "rectify": 76.7,
+      "orientation": 1333.5,
+      "omr": 121.2,
+      "locate": 5513.5,
+      "cross_check": 42.6,
+      "total": 7122.6,
+      "validate": 14.8
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "sheet_id": "dd24457340f7",
+    "source": {
+      "filename": "sheet_C_06.jpg",
+      "sha256": "dd24457340f75983bf9c9e80499a165902e9714f5507824d3bba52d00ebaf630",
+      "width": 1240,
+      "height": 1754,
+      "page_number": 1
+    },
+    "processed_at": "2026-12-23T09:46:15.123234Z",
+    "pipeline_version": "0.1.0",
+    "status": "review_required",
+    "review_reasons": [
+      "The father name label was not found on the page.",
+      "The registration number was read with low confidence; check it.",
+      "The class was read, but it does not look like a valid class.",
+      "The section was read, but it does not look like a valid section.",
+      "The subject code was read with low confidence; check it."
+    ],
+    "quality": {
+      "blur": 2076.1,
+      "brightness": 0.996,
+      "warnings": []
+    },
+    "rectification": {
+      "method": "markers",
+      "rotation_deg": 0,
+      "confidence": 1.0,
+      "flat_to_image": [
+        [
+          0.9991335545668537,
+          0.006262670149982349,
+          -4.989188728676336
+        ],
+        [
+          -0.0062239773873104,
+          0.9994370718807274,
+          4.328958820981974
+        ],
+        [
+          -4.3615729176604644e-08,
+          4.690811330580042e-09,
+          1.0000002391425251
+        ]
+      ]
+    },
+    "fields": {
+      "roll_number": {
+        "value": "33355114",
+        "raw": "33355114",
+        "status": "ok",
+        "confidence": 0.68,
+        "method": "omr",
+        "box": [
+          140,
+          322,
+          400,
+          646
+        ],
+        "crop_path": "sheets/dd24457340f7/crops/roll_number.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "student_name": {
+        "value": "Areeba Siddiqui",
+        "raw": "Areeba Siddiqui",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          602,
+          274,
+          1133,
+          329
+        ],
+        "crop_path": "sheets/dd24457340f7/crops/student_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "father_name": {
+        "value": null,
+        "raw": null,
+        "status": "unreadable",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [
+          "The father name label was not found on the page."
+        ],
+        "corrected_by_human": false
+      },
+      "registration_number": {
+        "value": null,
+        "raw": "2026-GCU-62454",
+        "status": "ambiguous",
+        "confidence": 0.884,
+        "method": "easyocr",
+        "box": [
+          578,
+          538,
+          1132,
+          593
+        ],
+        "crop_path": "sheets/dd24457340f7/crops/registration_number.png",
+        "alternatives": [
+          "2026-GCU-62454"
+        ],
+        "issues": [
+          "The registration number was read with low confidence; check it."
+        ],
+        "corrected_by_human": false
+      },
+      "class": {
+        "value": null,
+        "raw": "Oth",
+        "status": "unreadable",
+        "confidence": 0.58,
+        "method": "tesseract",
+        "box": [
+          547,
+          406,
+          1132,
+          461
+        ],
+        "crop_path": "sheets/dd24457340f7/crops/class.png",
+        "alternatives": [],
+        "issues": [
+          "The class was read, but it does not look like a valid class."
+        ],
+        "corrected_by_human": false
+      },
+      "semester": {
+        "value": null,
+        "raw": null,
+        "status": "absent",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "section": {
+        "value": null,
+        "raw": "TD",
+        "status": "unreadable",
+        "confidence": 0.7,
+        "method": "tesseract",
+        "box": [
+          528,
+          472,
+          1133,
+          527
+        ],
+        "crop_path": "sheets/dd24457340f7/crops/section.png",
+        "alternatives": [],
+        "issues": [
+          "The section was read, but it does not look like a valid section."
+        ],
+        "corrected_by_human": false
+      },
+      "subject_name": {
+        "value": "Chemistry",
+        "raw": "Chemistry",
+        "status": "ok",
+        "confidence": 0.96,
+        "method": "tesseract",
+        "box": [
+          572,
+          604,
+          1133,
+          659
+        ],
+        "crop_path": "sheets/dd24457340f7/crops/subject_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_code": {
+        "value": null,
+        "raw": "CHM-110",
+        "status": "ambiguous",
+        "confidence": 0.65,
+        "method": "easyocr",
+        "box": [
+          545,
+          670,
+          1132,
+          725
+        ],
+        "crop_path": "sheets/dd24457340f7/crops/subject_code.png",
+        "alternatives": [
+          "CHM-110"
+        ],
+        "issues": [
+          "The subject code was read with low confidence; check it."
+        ],
+        "corrected_by_human": false
+      },
+      "exam_date": {
+        "value": "2026-08-24",
+        "raw": "24/08/2026",
+        "status": "ok",
+        "confidence": 0.998,
+        "method": "easyocr",
+        "box": [
+          541,
+          736,
+          1132,
+          791
+        ],
+        "crop_path": "sheets/dd24457340f7/crops/exam_date.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      }
+    },
+    "other_fields": {},
+    "timings_ms": {
+      "quality": 22.6,
+      "rectify": 61.5,
+      "orientation": 1554.3,
+      "omr": 87.1,
+      "locate": 3619.7,
+      "cross_check": 39.9,
+      "total": 5396.7,
+      "validate": 11.6
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "sheet_id": "2a2ca11ef187",
+    "source": {
+      "filename": "sheet_C_05.jpg",
+      "sha256": "2a2ca11ef187921f6cd22a6561d291b1908cf71cdb7533c8c3502fe5d53a333a",
+      "width": 1240,
+      "height": 1754,
+      "page_number": 1
+    },
+    "processed_at": "2026-12-23T09:46:09.613820Z",
+    "pipeline_version": "0.1.0",
+    "status": "review_required",
+    "review_reasons": [
+      "Roll number column 4 has two filled bubbles (1 and 6).",
+      "The father name box is empty.",
+      "The registration number was read with low confidence; check it.",
+      "The roll number needs checking."
+    ],
+    "quality": {
+      "blur": 2901.5,
+      "brightness": 1.0,
+      "warnings": []
+    },
+    "rectification": {
+      "method": "markers",
+      "rotation_deg": 0,
+      "confidence": 1.0,
+      "flat_to_image": [
+        [
+          0.9991848530022004,
+          -9.718384410412336e-06,
+          0.5009138096824959
+        ],
+        [
+          -3.0173551600538375e-06,
+          0.9994344791697591,
+          0.4798659475716608
+        ],
+        [
+          -4.842071214078281e-09,
+          -9.966081940533727e-09,
+          0.9999999927874337
+        ]
+      ]
+    },
+    "fields": {
+      "roll_number": {
+        "value": null,
+        "raw": "082?8812",
+        "status": "ambiguous",
+        "confidence": 0.0,
+        "method": "omr",
+        "box": [
+          140,
+          322,
+          400,
+          646
+        ],
+        "crop_path": "sheets/2a2ca11ef187/crops/roll_number.png",
+        "alternatives": [],
+        "issues": [
+          "Roll number column 4 has two filled bubbles (1 and 6)."
+        ],
+        "corrected_by_human": false
+      },
+      "student_name": {
+        "value": "Junaid Akhtar",
+        "raw": "Junaid Akhtar",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          602,
+          274,
+          1132,
+          329
+        ],
+        "crop_path": "sheets/2a2ca11ef187/crops/student_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "father_name": {
+        "value": null,
+        "raw": null,
+        "status": "empty",
+        "confidence": 0.0,
+        "method": "ink",
+        "box": [
+          584,
+          340,
+          1132,
+          395
+        ],
+        "crop_path": "sheets/2a2ca11ef187/crops/father_name.png",
+        "alternatives": [],
+        "issues": [
+          "The father name box is empty."
+        ],
+        "corrected_by_human": false
+      },
+      "registration_number": {
+        "value": null,
+        "raw": "2026-UJET-13488",
+        "status": "ambiguous",
+        "confidence": 0.655,
+        "method": "easyocr",
+        "box": [
+          578,
+          538,
+          1132,
+          593
+        ],
+        "crop_path": "sheets/2a2ca11ef187/crops/registration_number.png",
+        "alternatives": [
+          "2026-UJET-13488"
+        ],
+        "issues": [
+          "The registration number was read with low confidence; check it."
+        ],
+        "corrected_by_human": false
+      },
+      "class": {
+        "value": "10th",
+        "raw": "10th",
+        "status": "ok",
+        "confidence": 0.93,
+        "method": "tesseract",
+        "box": [
+          547,
+          406,
+          1132,
+          461
+        ],
+        "crop_path": "sheets/2a2ca11ef187/crops/class.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "semester": {
+        "value": null,
+        "raw": null,
+        "status": "absent",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "section": {
+        "value": "A",
+        "raw": "A",
+        "status": "ok",
+        "confidence": 0.92,
+        "method": "tesseract",
+        "box": [
+          528,
+          472,
+          1132,
+          527
+        ],
+        "crop_path": "sheets/2a2ca11ef187/crops/section.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_name": {
+        "value": "Chemistry",
+        "raw": "Chemistry",
+        "status": "ok",
+        "confidence": 0.96,
+        "method": "tesseract",
+        "box": [
+          572,
+          604,
+          1132,
+          659
+        ],
+        "crop_path": "sheets/2a2ca11ef187/crops/subject_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_code": {
+        "value": "CHM-110",
+        "raw": "CHM-110",
+        "status": "ok",
+        "confidence": 0.999,
+        "method": "easyocr",
+        "box": [
+          545,
+          670,
+          1132,
+          725
+        ],
+        "crop_path": "sheets/2a2ca11ef187/crops/subject_code.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "exam_date": {
+        "value": "2026-08-22",
+        "raw": "22/08/2026",
+        "status": "ok",
+        "confidence": 0.958,
+        "method": "easyocr",
+        "box": [
+          541,
+          736,
+          1132,
+          791
+        ],
+        "crop_path": "sheets/2a2ca11ef187/crops/exam_date.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      }
+    },
+    "other_fields": {},
+    "timings_ms": {
+      "quality": 20.1,
+      "rectify": 45.9,
+      "orientation": 1209.0,
+      "omr": 85.4,
+      "locate": 3083.5,
+      "cross_check": 37.0,
+      "total": 4494.3,
+      "validate": 13.4
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "sheet_id": "1f4f67a78ff2",
+    "source": {
+      "filename": "sheet_C_04.jpg",
+      "sha256": "1f4f67a78ff25925ba662027fa23122a20eb893f4421cfc11236a02c389f811d",
+      "width": 1500,
+      "height": 2000,
+      "page_number": 1
+    },
+    "processed_at": "2026-12-23T09:46:04.973019Z",
+    "pipeline_version": "0.1.0",
+    "status": "review_required",
+    "review_reasons": [
+      "The image is dark. Retake it in better light if fields are hard to read.",
+      "The two reading engines disagree on the student name; both readings are kept.",
+      "The two reading engines disagree on the father name; both readings are kept.",
+      "The registration number was read, but it does not look like a valid registration number.",
+      "The class was read, but it does not look like a valid class.",
+      "The section was read, but it does not look like a valid section.",
+      "The subject name was read with low confidence; check it.",
+      "The subject code was read, but it does not look like a valid subject code.",
+      "The exam date was read, but it does not look like a valid exam date."
+    ],
+    "quality": {
+      "blur": 58.5,
+      "brightness": 0.439,
+      "warnings": [
+        "The image is dark. Retake it in better light if fields are hard to read."
+      ]
+    },
+    "rectification": {
+      "method": "markers",
+      "rotation_deg": 0,
+      "confidence": 0.781,
+      "flat_to_image": [
+        [
+          0.8479615102917231,
+          0.13353294757739537,
+          214.52200405304802
+        ],
+        [
+          -0.13056654779842186,
+          0.9259849019155787,
+          339.6561025966918
+        ],
+        [
+          2.1153743731593146e-05,
+          3.534820634777743e-05,
+          1.0179577872724774
+        ]
+      ]
+    },
+    "fields": {
+      "roll_number": {
+        "value": "05064285",
+        "raw": "05064285",
+        "status": "ok",
+        "confidence": 0.605,
+        "method": "omr",
+        "box": [
+          139,
+          321,
+          401,
+          647
+        ],
+        "crop_path": "sheets/1f4f67a78ff2/crops/roll_number.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "student_name": {
+        "value": null,
+        "raw": "Kiran Sohail ZS--",
+        "status": "ambiguous",
+        "confidence": 0.201,
+        "method": "easyocr",
+        "box": [
+          603,
+          274,
+          1132,
+          329
+        ],
+        "crop_path": "sheets/1f4f67a78ff2/crops/student_name.png",
+        "alternatives": [
+          "Kiran Sohail0000 2000"
+        ],
+        "issues": [
+          "The two reading engines disagree on the student name; both readings are kept."
+        ],
+        "corrected_by_human": false
+      },
+      "father_name": {
+        "value": null,
+        "raw": "Akram Shah J C- -J",
+        "status": "ambiguous",
+        "confidence": 0.158,
+        "method": "easyocr",
+        "box": [
+          585,
+          340,
+          1131,
+          395
+        ],
+        "crop_path": "sheets/1f4f67a78ff2/crops/father_name.png",
+        "alternatives": [
+          "Akram Shah ___"
+        ],
+        "issues": [
+          "The two reading engines disagree on the father name; both readings are kept."
+        ],
+        "corrected_by_human": false
+      },
+      "registration_number": {
+        "value": null,
+        "raw": "2025-UET-49981Z5-S-",
+        "status": "unreadable",
+        "confidence": 0.135,
+        "method": "easyocr",
+        "box": [
+          578,
+          538,
+          1132,
+          593
+        ],
+        "crop_path": "sheets/1f4f67a78ff2/crops/registration_number.png",
+        "alternatives": [],
+        "issues": [
+          "The registration number was read, but it does not look like a valid registration number."
+        ],
+        "corrected_by_human": false
+      },
+      "class": {
+        "value": null,
+        "raw": "Ah",
+        "status": "unreadable",
+        "confidence": 0.42,
+        "method": "tesseract",
+        "box": [
+          547,
+          406,
+          1131,
+          461
+        ],
+        "crop_path": "sheets/1f4f67a78ff2/crops/class.png",
+        "alternatives": [],
+        "issues": [
+          "The class was read, but it does not look like a valid class."
+        ],
+        "corrected_by_human": false
+      },
+      "semester": {
+        "value": null,
+        "raw": null,
+        "status": "absent",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "section": {
+        "value": null,
+        "raw": "ee ee eee ee EC",
+        "status": "unreadable",
+        "confidence": 0.342,
+        "method": "tesseract",
+        "box": [
+          529,
+          472,
+          1132,
+          527
+        ],
+        "crop_path": "sheets/1f4f67a78ff2/crops/section.png",
+        "alternatives": [],
+        "issues": [
+          "The section was read, but it does not look like a valid section."
+        ],
+        "corrected_by_human": false
+      },
+      "subject_name": {
+        "value": null,
+        "raw": "Fngisho",
+        "status": "ambiguous",
+        "confidence": 0.0,
+        "method": "tesseract",
+        "box": [
+          573,
+          604,
+          1132,
+          659
+        ],
+        "crop_path": "sheets/1f4f67a78ff2/crops/subject_name.png",
+        "alternatives": [
+          "Fngisho"
+        ],
+        "issues": [
+          "The subject name was read with low confidence; check it."
+        ],
+        "corrected_by_human": false
+      },
+      "subject_code": {
+        "value": null,
+        "raw": "ENG-102-----S---",
+        "status": "unreadable",
+        "confidence": 0.223,
+        "method": "easyocr",
+        "box": [
+          546,
+          670,
+          1132,
+          725
+        ],
+        "crop_path": "sheets/1f4f67a78ff2/crops/subject_code.png",
+        "alternatives": [],
+        "issues": [
+          "The subject code was read, but it does not look like a valid subject code."
+        ],
+        "corrected_by_human": false
+      },
+      "exam_date": {
+        "value": null,
+        "raw": "222/0320255637",
+        "status": "unreadable",
+        "confidence": 0.057,
+        "method": "easyocr",
+        "box": [
+          542,
+          736,
+          1132,
+          791
+        ],
+        "crop_path": "sheets/1f4f67a78ff2/crops/exam_date.png",
+        "alternatives": [],
+        "issues": [
+          "The exam date was read, but it does not look like a valid exam date."
+        ],
+        "corrected_by_human": false
+      }
+    },
+    "other_fields": {},
+    "timings_ms": {
+      "quality": 20.9,
+      "rectify": 51.6,
+      "orientation": 1754.4,
+      "omr": 97.5,
+      "locate": 6858.8,
+      "cross_check": 58.4,
+      "total": 8853.1,
+      "validate": 11.5
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "sheet_id": "011bd1193ef8",
+    "source": {
+      "filename": "sheet_C_03.jpg",
+      "sha256": "011bd1193ef84c6ee82b35c1816b0c4e2a82b475f1933f26c2f7fe6ef9f8fe8b",
+      "width": 1500,
+      "height": 2000,
+      "page_number": 1
+    },
+    "processed_at": "2026-12-23T09:45:55.931570Z",
+    "pipeline_version": "0.1.0",
+    "status": "review_required",
+    "review_reasons": [
+      "The two reading engines disagree on the father name; both readings are kept.",
+      "The registration number was read, but it does not look like a valid registration number.",
+      "The section was read, but it does not look like a valid section.",
+      "The subject name was read, but it does not look like a valid subject name."
+    ],
+    "quality": {
+      "blur": 408.6,
+      "brightness": 0.78,
+      "warnings": []
+    },
+    "rectification": {
+      "method": "markers",
+      "rotation_deg": 0,
+      "confidence": 0.853,
+      "flat_to_image": [
+        [
+          0.8845270151620401,
+          -0.16696877840272797,
+          323.52577761325625
+        ],
+        [
+          0.15365781817056695,
+          0.8060251734353256,
+          117.2326391527499
+        ],
+        [
+          2.2058876471533122e-05,
+          -3.226261047133964e-05,
+          1.0060146160326144
+        ]
+      ]
+    },
+    "fields": {
+      "roll_number": {
+        "value": "05518264",
+        "raw": "05518264",
+        "status": "ok",
+        "confidence": 0.602,
+        "method": "omr",
+        "box": [
+          139,
+          321,
+          400,
+          646
+        ],
+        "crop_path": "sheets/011bd1193ef8/crops/roll_number.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "student_name": {
+        "value": "Waleed Anwar",
+        "raw": "Waleed Anwar",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          602,
+          274,
+          1132,
+          329
+        ],
+        "crop_path": "sheets/011bd1193ef8/crops/student_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "father_name": {
+        "value": null,
+        "raw": "Rashid AL'",
+        "status": "ambiguous",
+        "confidence": 0.847,
+        "method": "easyocr",
+        "box": [
+          584,
+          340,
+          1132,
+          395
+        ],
+        "crop_path": "sheets/011bd1193ef8/crops/father_name.png",
+        "alternatives": [
+          "rashid Ali"
+        ],
+        "issues": [
+          "The two reading engines disagree on the father name; both readings are kept."
+        ],
+        "corrected_by_human": false
+      },
+      "registration_number": {
+        "value": null,
+        "raw": "2025-GCU-75802-",
+        "status": "unreadable",
+        "confidence": 0.984,
+        "method": "easyocr",
+        "box": [
+          578,
+          538,
+          1132,
+          593
+        ],
+        "crop_path": "sheets/011bd1193ef8/crops/registration_number.png",
+        "alternatives": [],
+        "issues": [
+          "The registration number was read, but it does not look like a valid registration number."
+        ],
+        "corrected_by_human": false
+      },
+      "class": {
+        "value": "9th",
+        "raw": "9th",
+        "status": "ok",
+        "confidence": 0.51,
+        "method": "tesseract",
+        "box": [
+          547,
+          406,
+          1132,
+          461
+        ],
+        "crop_path": "sheets/011bd1193ef8/crops/class.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "semester": {
+        "value": null,
+        "raw": null,
+        "status": "absent",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "section": {
+        "value": null,
+        "raw": "Cc",
+        "status": "unreadable",
+        "confidence": 0.56,
+        "method": "tesseract",
+        "box": [
+          528,
+          472,
+          1132,
+          527
+        ],
+        "crop_path": "sheets/011bd1193ef8/crops/section.png",
+        "alternatives": [],
+        "issues": [
+          "The section was read, but it does not look like a valid section."
+        ],
+        "corrected_by_human": false
+      },
+      "subject_name": {
+        "value": null,
+        "raw": "Pakistan Studies __",
+        "status": "unreadable",
+        "confidence": 0.707,
+        "method": "tesseract",
+        "box": [
+          572,
+          604,
+          1132,
+          659
+        ],
+        "crop_path": "sheets/011bd1193ef8/crops/subject_name.png",
+        "alternatives": [],
+        "issues": [
+          "The subject name was read, but it does not look like a valid subject name."
+        ],
+        "corrected_by_human": false
+      },
+      "subject_code": {
+        "value": "PST-100",
+        "raw": "PST-100",
+        "status": "ok",
+        "confidence": 0.914,
+        "method": "easyocr",
+        "box": [
+          545,
+          670,
+          1132,
+          725
+        ],
+        "crop_path": "sheets/011bd1193ef8/crops/subject_code.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "exam_date": {
+        "value": "2025-05-16",
+        "raw": "16/05/2025",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          541,
+          736,
+          1132,
+          791
+        ],
+        "crop_path": "sheets/011bd1193ef8/crops/exam_date.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      }
+    },
+    "other_fields": {},
+    "timings_ms": {
+      "quality": 19.6,
+      "rectify": 61.5,
+      "orientation": 1331.9,
+      "omr": 86.2,
+      "locate": 5248.2,
+      "cross_check": 79.2,
+      "total": 6840.1,
+      "validate": 13.5
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "sheet_id": "b5030c516c18",
+    "source": {
+      "filename": "sheet_C_02.jpg",
+      "sha256": "b5030c516c18188062e908f5cf0310d9f67d4fa76e6ea4c5e9ed4ce06ea35f87",
+      "width": 1240,
+      "height": 1754,
+      "page_number": 1
+    },
+    "processed_at": "2026-12-23T09:45:48.886430Z",
+    "pipeline_version": "0.1.0",
+    "status": "review_required",
+    "review_reasons": [
+      "The two reading engines disagree on the student name; both readings are kept.",
+      "The registration number was read with low confidence; check it.",
+      "The class was read, but it does not look like a valid class."
+    ],
+    "quality": {
+      "blur": 2129.3,
+      "brightness": 0.996,
+      "warnings": []
+    },
+    "rectification": {
+      "method": "markers",
+      "rotation_deg": 0,
+      "confidence": 1.0,
+      "flat_to_image": [
+        [
+          0.9992179977529452,
+          0.0026212666771032447,
+          -1.8128419907769113
+        ],
+        [
+          -0.002601767951866458,
+          0.9994736352259612,
+          2.0704136204165815
+        ],
+        [
+          1.034242429838529e-08,
+          -5.983757579695843e-09,
+          0.9999999688130378
+        ]
+      ]
+    },
+    "fields": {
+      "roll_number": {
+        "value": "72974498",
+        "raw": "72974498",
+        "status": "ok",
+        "confidence": 0.217,
+        "method": "omr",
+        "box": [
+          140,
+          322,
+          400,
+          645
+        ],
+        "crop_path": "sheets/b5030c516c18/crops/roll_number.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "student_name": {
+        "value": null,
+        "raw": "Nocr Fatima",
+        "status": "ambiguous",
+        "confidence": 0.44,
+        "method": "easyocr",
+        "box": [
+          602,
+          274,
+          1132,
+          329
+        ],
+        "crop_path": "sheets/b5030c516c18/crops/student_name.png",
+        "alternatives": [
+          "Noor Fatima"
+        ],
+        "issues": [
+          "The two reading engines disagree on the student name; both readings are kept."
+        ],
+        "corrected_by_human": false
+      },
+      "father_name": {
+        "value": "Shahid Latif",
+        "raw": "Shahid Latif",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          584,
+          340,
+          1133,
+          395
+        ],
+        "crop_path": "sheets/b5030c516c18/crops/father_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "registration_number": {
+        "value": null,
+        "raw": "2025-UET-I7739",
+        "status": "ambiguous",
+        "confidence": 0.689,
+        "method": "easyocr",
+        "box": [
+          578,
+          538,
+          1132,
+          593
+        ],
+        "crop_path": "sheets/b5030c516c18/crops/registration_number.png",
+        "alternatives": [
+          "2025-UET-17739"
+        ],
+        "issues": [
+          "Read a look-alike character in part 3; changed it to fit the format.",
+          "The registration number was read with low confidence; check it."
+        ],
+        "corrected_by_human": false
+      },
+      "class": {
+        "value": null,
+        "raw": "ath",
+        "status": "unreadable",
+        "confidence": 0.91,
+        "method": "tesseract",
+        "box": [
+          547,
+          406,
+          1132,
+          461
+        ],
+        "crop_path": "sheets/b5030c516c18/crops/class.png",
+        "alternatives": [],
+        "issues": [
+          "The class was read, but it does not look like a valid class."
+        ],
+        "corrected_by_human": false
+      },
+      "semester": {
+        "value": null,
+        "raw": null,
+        "status": "absent",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "section": {
+        "value": "A",
+        "raw": "A",
+        "status": "ok",
+        "confidence": 0.96,
+        "method": "tesseract",
+        "box": [
+          528,
+          472,
+          1132,
+          527
+        ],
+        "crop_path": "sheets/b5030c516c18/crops/section.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_name": {
+        "value": "Biology",
+        "raw": "Biology",
+        "status": "ok",
+        "confidence": 0.95,
+        "method": "tesseract",
+        "box": [
+          572,
+          604,
+          1132,
+          659
+        ],
+        "crop_path": "sheets/b5030c516c18/crops/subject_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_code": {
+        "value": "BIO-150",
+        "raw": "BIO-150",
+        "status": "ok",
+        "confidence": 0.986,
+        "method": "easyocr",
+        "box": [
+          545,
+          670,
+          1132,
+          725
+        ],
+        "crop_path": "sheets/b5030c516c18/crops/subject_code.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "exam_date": {
+        "value": "2025-04-05",
+        "raw": "05/04/2025",
+        "status": "ok",
+        "confidence": 0.72,
+        "method": "easyocr",
+        "box": [
+          541,
+          736,
+          1133,
+          791
+        ],
+        "crop_path": "sheets/b5030c516c18/crops/exam_date.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      }
+    },
+    "other_fields": {},
+    "timings_ms": {
+      "quality": 28.1,
+      "rectify": 58.9,
+      "orientation": 1638.2,
+      "omr": 88.9,
+      "locate": 5474.3,
+      "cross_check": 38.5,
+      "total": 7337.0,
+      "validate": 10.1
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "sheet_id": "3c2cda009387",
+    "source": {
+      "filename": "sheet_C_01.jpg",
+      "sha256": "3c2cda00938761bec77229fed4125dd085fdd8422362398c9777ff9bd8c815d0",
+      "width": 1240,
+      "height": 1754,
+      "page_number": 1
+    },
+    "processed_at": "2026-12-23T09:45:41.440964Z",
+    "pipeline_version": "0.1.0",
+    "status": "review_required",
+    "review_reasons": [
+      "The registration number was read with low confidence; check it.",
+      "The subject code was read with low confidence; check it."
+    ],
+    "quality": {
+      "blur": 2957.4,
+      "brightness": 1.0,
+      "warnings": []
+    },
+    "rectification": {
+      "method": "markers",
+      "rotation_deg": 0,
+      "confidence": 1.0,
+      "flat_to_image": [
+        [
+          0.9991848530022004,
+          -9.718384410412336e-06,
+          0.5009138096824959
+        ],
+        [
+          -3.0173551600538375e-06,
+          0.9994344791697591,
+          0.4798659475716608
+        ],
+        [
+          -4.842071214078281e-09,
+          -9.966081940533727e-09,
+          0.9999999927874337
+        ]
+      ]
+    },
+    "fields": {
+      "roll_number": {
+        "value": "67702027",
+        "raw": "67702027",
+        "status": "ok",
+        "confidence": 0.657,
+        "method": "omr",
+        "box": [
+          140,
+          322,
+          400,
+          646
+        ],
+        "crop_path": "sheets/3c2cda009387/crops/roll_number.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "student_name": {
+        "value": "Arslan Mirza",
+        "raw": "Arslan Mirza",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          602,
+          274,
+          1132,
+          329
+        ],
+        "crop_path": "sheets/3c2cda009387/crops/student_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "father_name": {
+        "value": "Akram Shah",
+        "raw": "Akram Shah",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          584,
+          340,
+          1132,
+          395
+        ],
+        "crop_path": "sheets/3c2cda009387/crops/father_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "registration_number": {
+        "value": null,
+        "raw": "2026-GCU-08816",
+        "status": "ambiguous",
+        "confidence": 0.829,
+        "method": "easyocr",
+        "box": [
+          578,
+          538,
+          1132,
+          593
+        ],
+        "crop_path": "sheets/3c2cda009387/crops/registration_number.png",
+        "alternatives": [
+          "2026-GCU-08816"
+        ],
+        "issues": [
+          "The registration number was read with low confidence; check it."
+        ],
+        "corrected_by_human": false
+      },
+      "class": {
+        "value": "12th",
+        "raw": "12th",
+        "status": "ok",
+        "confidence": 0.96,
+        "method": "tesseract",
+        "box": [
+          547,
+          406,
+          1132,
+          461
+        ],
+        "crop_path": "sheets/3c2cda009387/crops/class.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "semester": {
+        "value": null,
+        "raw": null,
+        "status": "absent",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "section": {
+        "value": "D",
+        "raw": "D",
+        "status": "ok",
+        "confidence": 0.93,
+        "method": "tesseract",
+        "box": [
+          528,
+          472,
+          1132,
+          527
+        ],
+        "crop_path": "sheets/3c2cda009387/crops/section.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_name": {
+        "value": "Pakistan Studies",
+        "raw": "Pakistan Studies",
+        "status": "ok",
+        "confidence": 0.96,
+        "method": "tesseract",
+        "box": [
+          572,
+          604,
+          1132,
+          659
+        ],
+        "crop_path": "sheets/3c2cda009387/crops/subject_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_code": {
+        "value": null,
+        "raw": "PST-100",
+        "status": "ambiguous",
+        "confidence": 0.49,
+        "method": "easyocr",
+        "box": [
+          545,
+          670,
+          1132,
+          725
+        ],
+        "crop_path": "sheets/3c2cda009387/crops/subject_code.png",
+        "alternatives": [
+          "PST-100"
+        ],
+        "issues": [
+          "The subject code was read with low confidence; check it."
+        ],
+        "corrected_by_human": false
+      },
+      "exam_date": {
+        "value": "2026-01-01",
+        "raw": "01/01/2026",
+        "status": "ok",
+        "confidence": 0.912,
+        "method": "easyocr",
+        "box": [
+          541,
+          736,
+          1132,
+          791
+        ],
+        "crop_path": "sheets/3c2cda009387/crops/exam_date.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      }
+    },
+    "other_fields": {},
+    "timings_ms": {
+      "quality": 19.0,
+      "rectify": 49.1,
+      "orientation": 1238.2,
+      "omr": 80.1,
+      "locate": 5057.9,
+      "cross_check": 43.7,
+      "total": 6502.8,
+      "validate": 14.8
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "sheet_id": "d12ae41cf075",
+    "source": {
+      "filename": "sheet_B_08.jpg",
+      "sha256": "d12ae41cf075f558487d5cf4b93ccc71d2177d9b056171443e80af87c59adb32",
+      "width": 1500,
+      "height": 2000,
+      "page_number": 1
+    },
+    "processed_at": "2026-12-23T09:45:34.793150Z",
+    "pipeline_version": "0.1.0",
+    "status": "review_required",
+    "review_reasons": [
+      "The image is dark. Retake it in better light if fields are hard to read.",
+      "Roll number column 8 has two filled bubbles (0 and 2).",
+      "The handwritten roll number is offered as a suggestion only; it was not used to fill the blank or double column.",
+      "The two reading engines disagree on the student name; both readings are kept.",
+      "The two reading engines disagree on the father name; both readings are kept.",
+      "The subject code was read with low confidence; check it."
+    ],
+    "quality": {
+      "blur": 98.6,
+      "brightness": 0.525,
+      "warnings": [
+        "The image is dark. Retake it in better light if fields are hard to read."
+      ]
+    },
+    "rectification": {
+      "method": "markers",
+      "rotation_deg": 0,
+      "confidence": 0.943,
+      "flat_to_image": [
+        [
+          0.8536919699219323,
+          -0.013191665166675304,
+          267.5466483033302
+        ],
+        [
+          -0.01495780686586232,
+          0.8635035929082158,
+          265.7052658775941
+        ],
+        [
+          -6.096610651430117e-06,
+          1.5779289113361377e-05,
+          1.0030021852065594
+        ]
+      ]
+    },
+    "fields": {
+      "roll_number": {
+        "value": null,
+        "raw": "2950038?",
+        "status": "ambiguous",
+        "confidence": 0.0,
+        "method": "omr",
+        "box": [
+          168,
+          793,
+          446,
+          1139
+        ],
+        "crop_path": "sheets/d12ae41cf075/crops/roll_number.png",
+        "alternatives": [
+          "29500380"
+        ],
+        "issues": [
+          "Roll number column 8 has two filled bubbles (0 and 2).",
+          "The handwritten roll number is offered as a suggestion only; it was not used to fill the blank or double column."
+        ],
+        "corrected_by_human": false
+      },
+      "student_name": {
+        "value": null,
+        "raw": "Mahnoer Abbas",
+        "status": "ambiguous",
+        "confidence": 0.46,
+        "method": "easyocr",
+        "box": [
+          116,
+          263,
+          624,
+          320
+        ],
+        "crop_path": "sheets/d12ae41cf075/crops/student_name.png",
+        "alternatives": [
+          "Mahnoor Abbas"
+        ],
+        "issues": [
+          "The two reading engines disagree on the student name; both readings are kept."
+        ],
+        "corrected_by_human": false
+      },
+      "father_name": {
+        "value": null,
+        "raw": "Tare Mekraed",
+        "status": "ambiguous",
+        "confidence": 0.337,
+        "method": "easyocr",
+        "box": [
+          637,
+          264,
+          1145,
+          320
+        ],
+        "crop_path": "sheets/d12ae41cf075/crops/father_name.png",
+        "alternatives": [
+          "Tarre Nehmood"
+        ],
+        "issues": [
+          "The two reading engines disagree on the father name; both readings are kept."
+        ],
+        "corrected_by_human": false
+      },
+      "registration_number": {
+        "value": "2026-UET-66951",
+        "raw": "2026-UET-66951",
+        "status": "ok",
+        "confidence": 0.95,
+        "method": "easyocr",
+        "box": [
+          116,
+          353,
+          624,
+          406
+        ],
+        "crop_path": "sheets/d12ae41cf075/crops/registration_number.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "class": {
+        "value": null,
+        "raw": null,
+        "status": "absent",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "semester": {
+        "value": "3rd",
+        "raw": "3rd",
+        "status": "ok",
+        "confidence": 0.94,
+        "method": "tesseract",
+        "box": [
+          116,
+          434,
+          624,
+          492
+        ],
+        "crop_path": "sheets/d12ae41cf075/crops/semester.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "section": {
+        "value": "B",
+        "raw": "B",
+        "status": "ok",
+        "confidence": 0.8,
+        "method": "tesseract",
+        "box": [
+          637,
+          435,
+          1145,
+          492
+        ],
+        "crop_path": "sheets/d12ae41cf075/crops/section.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_name": {
+        "value": "Pakistan Studies",
+        "raw": "Pakistan Studies",
+        "status": "ok",
+        "confidence": 0.945,
+        "method": "tesseract",
+        "box": [
+          116,
+          524,
+          624,
+          578
+        ],
+        "crop_path": "sheets/d12ae41cf075/crops/subject_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_code": {
+        "value": null,
+        "raw": "PST-10O",
+        "status": "ambiguous",
+        "confidence": 0.648,
+        "method": "easyocr",
+        "box": [
+          637,
+          524,
+          1145,
+          578
+        ],
+        "crop_path": "sheets/d12ae41cf075/crops/subject_code.png",
+        "alternatives": [
+          "PST-100"
+        ],
+        "issues": [
+          "Read a look-alike character in part 2; changed it to fit the format.",
+          "The subject code was read with low confidence; check it."
+        ],
+        "corrected_by_human": false
+      },
+      "exam_date": {
+        "value": "2026-09-05",
+        "raw": "05/09/2026",
+        "status": "ok",
+        "confidence": 0.741,
+        "method": "easyocr",
+        "box": [
+          116,
+          607,
+          624,
+          665
+        ],
+        "crop_path": "sheets/d12ae41cf075/crops/exam_date.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      }
+    },
+    "other_fields": {},
+    "timings_ms": {
+      "quality": 25.0,
+      "rectify": 56.6,
+      "orientation": 1186.6,
+      "omr": 79.1,
+      "locate": 5193.8,
+      "cross_check": 55.3,
+      "total": 6606.2,
+      "validate": 9.8
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "sheet_id": "b77af46e5406",
+    "source": {
+      "filename": "sheet_B_07.jpg",
+      "sha256": "b77af46e54067b7e0eac6c7e0450c956303fb38cd56115f71eedcadb32c33092",
+      "width": 1500,
+      "height": 2000,
+      "page_number": 1
+    },
+    "processed_at": "2026-12-23T09:45:28.016491Z",
+    "pipeline_version": "0.1.0",
+    "status": "review_required",
+    "review_reasons": [
+      "Roll number column 1 has no filled bubble.",
+      "The handwritten roll number is offered as a suggestion only; it was not used to fill the blank or double column.",
+      "The two reading engines disagree on the father name; both readings are kept.",
+      "The registration number was read with low confidence; check it.",
+      "The semester was read, but it does not look like a valid semester."
+    ],
+    "quality": {
+      "blur": 480.3,
+      "brightness": 0.808,
+      "warnings": []
+    },
+    "rectification": {
+      "method": "markers",
+      "rotation_deg": 0,
+      "confidence": 0.69,
+      "flat_to_image": [
+        [
+          0.8242505004746529,
+          0.15630721941958955,
+          38.8912940916472
+        ],
+        [
+          -0.2597242331954624,
+          0.8149831698788715,
+          466.08771915703477
+        ],
+        [
+          -4.0651205221018064e-05,
+          1.0781069626440922e-05,
+          1.0083158660252165
+        ]
+      ]
+    },
+    "fields": {
+      "roll_number": {
+        "value": null,
+        "raw": "?0487295",
+        "status": "ambiguous",
+        "confidence": 0.016,
+        "method": "omr",
+        "box": [
+          169,
+          794,
+          445,
+          1138
+        ],
+        "crop_path": "sheets/b77af46e5406/crops/roll_number.png",
+        "alternatives": [
+          "40487295"
+        ],
+        "issues": [
+          "Roll number column 1 has no filled bubble.",
+          "The handwritten roll number is offered as a suggestion only; it was not used to fill the blank or double column."
+        ],
+        "corrected_by_human": false
+      },
+      "student_name": {
+        "value": "Faizan Haider",
+        "raw": "Faizan Haider",
+        "status": "ok",
+        "confidence": 0.839,
+        "method": "easyocr",
+        "box": [
+          116,
+          263,
+          625,
+          320
+        ],
+        "crop_path": "sheets/b77af46e5406/crops/student_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "father_name": {
+        "value": null,
+        "raw": "Abdul Raul",
+        "status": "ambiguous",
+        "confidence": 0.994,
+        "method": "easyocr",
+        "box": [
+          636,
+          263,
+          1145,
+          320
+        ],
+        "crop_path": "sheets/b77af46e5406/crops/father_name.png",
+        "alternatives": [
+          "Abdul Raut"
+        ],
+        "issues": [
+          "The two reading engines disagree on the father name; both readings are kept."
+        ],
+        "corrected_by_human": false
+      },
+      "registration_number": {
+        "value": null,
+        "raw": "2026-PU-22650",
+        "status": "ambiguous",
+        "confidence": 0.765,
+        "method": "easyocr",
+        "box": [
+          116,
+          352,
+          625,
+          406
+        ],
+        "crop_path": "sheets/b77af46e5406/crops/registration_number.png",
+        "alternatives": [
+          "2026-PU-22650"
+        ],
+        "issues": [
+          "The registration number was read with low confidence; check it."
+        ],
+        "corrected_by_human": false
+      },
+      "class": {
+        "value": null,
+        "raw": null,
+        "status": "absent",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "semester": {
+        "value": null,
+        "raw": "lst",
+        "status": "unreadable",
+        "confidence": 0.94,
+        "method": "tesseract",
+        "box": [
+          116,
+          435,
+          625,
+          492
+        ],
+        "crop_path": "sheets/b77af46e5406/crops/semester.png",
+        "alternatives": [],
+        "issues": [
+          "The semester was read, but it does not look like a valid semester."
+        ],
+        "corrected_by_human": false
+      },
+      "section": {
+        "value": "D",
+        "raw": "D",
+        "status": "ok",
+        "confidence": 0.92,
+        "method": "tesseract",
+        "box": [
+          636,
+          434,
+          1145,
+          492
+        ],
+        "crop_path": "sheets/b77af46e5406/crops/section.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_name": {
+        "value": "Biology",
+        "raw": "Biology",
+        "status": "ok",
+        "confidence": 0.89,
+        "method": "tesseract",
+        "box": [
+          116,
+          524,
+          625,
+          578
+        ],
+        "crop_path": "sheets/b77af46e5406/crops/subject_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_code": {
+        "value": "BIO-150",
+        "raw": "BIO-150",
+        "status": "ok",
+        "confidence": 0.995,
+        "method": "easyocr",
+        "box": [
+          636,
+          524,
+          1145,
+          578
+        ],
+        "crop_path": "sheets/b77af46e5406/crops/subject_code.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "exam_date": {
+        "value": "2026-04-22",
+        "raw": "22/04/2026",
+        "status": "ok",
+        "confidence": 0.999,
+        "method": "easyocr",
+        "box": [
+          116,
+          607,
+          625,
+          664
+        ],
+        "crop_path": "sheets/b77af46e5406/crops/exam_date.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      }
+    },
+    "other_fields": {},
+    "timings_ms": {
+      "quality": 21.3,
+      "rectify": 54.1,
+      "orientation": 1228.7,
+      "omr": 78.8,
+      "locate": 5645.3,
+      "cross_check": 66.2,
+      "total": 7105.7,
+      "validate": 11.3
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "sheet_id": "c748c3d22c03",
+    "source": {
+      "filename": "sheet_B_06.jpg",
+      "sha256": "c748c3d22c032b479d9ec9601d917add063ab657fe1167ed5baa1c45f8c3471d",
+      "width": 1240,
+      "height": 1754,
+      "page_number": 1
+    },
+    "processed_at": "2026-12-23T09:45:20.716133Z",
+    "pipeline_version": "0.1.0",
+    "status": "review_required",
+    "review_reasons": [
+      "The two reading engines disagree on the student name; both readings are kept.",
+      "The registration number was read, but it does not look like a valid registration number.",
+      "The section was read, but it does not look like a valid section.",
+      "The subject name was read with low confidence; check it."
+    ],
+    "quality": {
+      "blur": 1898.6,
+      "brightness": 0.996,
+      "warnings": []
+    },
+    "rectification": {
+      "method": "markers",
+      "rotation_deg": 0,
+      "confidence": 0.999,
+      "flat_to_image": [
+        [
+          0.9980091681655059,
+          0.0520785379414207,
+          -44.425061913825196
+        ],
+        [
+          -0.05191283476050901,
+          0.9981312142502231,
+          33.826769469117224
+        ],
+        [
+          2.39287392659493e-08,
+          -2.1635120434698515e-09,
+          0.9999988273962107
+        ]
+      ]
+    },
+    "fields": {
+      "roll_number": {
+        "value": "60523097",
+        "raw": "60523097",
+        "status": "ok",
+        "confidence": 0.661,
+        "method": "omr",
+        "box": [
+          169,
+          794,
+          445,
+          1138
+        ],
+        "crop_path": "sheets/c748c3d22c03/crops/roll_number.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "student_name": {
+        "value": null,
+        "raw": "Rabla Aslam",
+        "status": "ambiguous",
+        "confidence": 0.989,
+        "method": "easyocr",
+        "box": [
+          116,
+          263,
+          625,
+          321
+        ],
+        "crop_path": "sheets/c748c3d22c03/crops/student_name.png",
+        "alternatives": [
+          "Rabia Aslam ."
+        ],
+        "issues": [
+          "The two reading engines disagree on the student name; both readings are kept."
+        ],
+        "corrected_by_human": false
+      },
+      "father_name": {
+        "value": "Nadeem Akhtar",
+        "raw": "Nadeem Akhtar",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          636,
+          264,
+          1145,
+          321
+        ],
+        "crop_path": "sheets/c748c3d22c03/crops/father_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "registration_number": {
+        "value": null,
+        "raw": "2025-6CU58901",
+        "status": "unreadable",
+        "confidence": 0.765,
+        "method": "easyocr",
+        "box": [
+          116,
+          352,
+          625,
+          407
+        ],
+        "crop_path": "sheets/c748c3d22c03/crops/registration_number.png",
+        "alternatives": [],
+        "issues": [
+          "The registration number was read, but it does not look like a valid registration number."
+        ],
+        "corrected_by_human": false
+      },
+      "class": {
+        "value": null,
+        "raw": null,
+        "status": "absent",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "semester": {
+        "value": "8th",
+        "raw": "8th",
+        "status": "ok",
+        "confidence": 0.47,
+        "method": "tesseract",
+        "box": [
+          116,
+          435,
+          625,
+          493
+        ],
+        "crop_path": "sheets/c748c3d22c03/crops/semester.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "section": {
+        "value": null,
+        "raw": "Cc",
+        "status": "unreadable",
+        "confidence": 0.48,
+        "method": "tesseract",
+        "box": [
+          636,
+          435,
+          1145,
+          493
+        ],
+        "crop_path": "sheets/c748c3d22c03/crops/section.png",
+        "alternatives": [],
+        "issues": [
+          "The section was read, but it does not look like a valid section."
+        ],
+        "corrected_by_human": false
+      },
+      "subject_name": {
+        "value": null,
+        "raw": "Computer ScieNce",
+        "status": "ambiguous",
+        "confidence": 0.13,
+        "method": "tesseract",
+        "box": [
+          116,
+          525,
+          625,
+          579
+        ],
+        "crop_path": "sheets/c748c3d22c03/crops/subject_name.png",
+        "alternatives": [
+          "Computer ScieNce"
+        ],
+        "issues": [
+          "The subject name was read with low confidence; check it."
+        ],
+        "corrected_by_human": false
+      },
+      "subject_code": {
+        "value": "CS-301",
+        "raw": "CS-301",
+        "status": "ok",
+        "confidence": 0.816,
+        "method": "easyocr",
+        "box": [
+          636,
+          524,
+          1145,
+          579
+        ],
+        "crop_path": "sheets/c748c3d22c03/crops/subject_code.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "exam_date": {
+        "value": "2025-01-28",
+        "raw": "28/01/2025",
+        "status": "ok",
+        "confidence": 0.992,
+        "method": "easyocr",
+        "box": [
+          116,
+          607,
+          625,
+          665
+        ],
+        "crop_path": "sheets/c748c3d22c03/crops/exam_date.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      }
+    },
+    "other_fields": {},
+    "timings_ms": {
+      "quality": 26.1,
+      "rectify": 49.3,
+      "orientation": 1560.9,
+      "omr": 61.5,
+      "locate": 5702.3,
+      "cross_check": 63.8,
+      "total": 7476.7,
+      "validate": 12.8
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "sheet_id": "af8cc8f81f38",
+    "source": {
+      "filename": "sheet_B_05.jpg",
+      "sha256": "af8cc8f81f38b3cc280526f58eff242f2830dc823ceed0988ac384fc9cbb7780",
+      "width": 1240,
+      "height": 1754,
+      "page_number": 1
+    },
+    "processed_at": "2026-12-23T09:45:13.138604Z",
+    "pipeline_version": "0.1.0",
+    "status": "review_required",
+    "review_reasons": [
+      "The section box is empty."
+    ],
+    "quality": {
+      "blur": 2555.9,
+      "brightness": 1.0,
+      "warnings": []
+    },
+    "rectification": {
+      "method": "markers",
+      "rotation_deg": 0,
+      "confidence": 1.0,
+      "flat_to_image": [
+        [
+          0.9991848530022004,
+          -9.718384410412336e-06,
+          0.5009138096824959
+        ],
+        [
+          -3.0173551600538375e-06,
+          0.9994344791697591,
+          0.4798659475716608
+        ],
+        [
+          -4.842071214078281e-09,
+          -9.966081940533727e-09,
+          0.9999999927874337
+        ]
+      ]
+    },
+    "fields": {
+      "roll_number": {
+        "value": "46191885",
+        "raw": "46191885",
+        "status": "ok",
+        "confidence": 0.669,
+        "method": "omr",
+        "box": [
+          169,
+          794,
+          445,
+          1138
+        ],
+        "crop_path": "sheets/af8cc8f81f38/crops/roll_number.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "student_name": {
+        "value": "Talha Nadeem",
+        "raw": "Talha Nadeem",
+        "status": "ok",
+        "confidence": 0.972,
+        "method": "easyocr",
+        "box": [
+          116,
+          263,
+          625,
+          321
+        ],
+        "crop_path": "sheets/af8cc8f81f38/crops/student_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "father_name": {
+        "value": "Abdul Rauf",
+        "raw": "Abdul Rauf",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          636,
+          264,
+          1145,
+          321
+        ],
+        "crop_path": "sheets/af8cc8f81f38/crops/father_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "registration_number": {
+        "value": "2026-GCU-11513",
+        "raw": "2026-GCU-11513",
+        "status": "ok",
+        "confidence": 0.999,
+        "method": "easyocr",
+        "box": [
+          116,
+          353,
+          625,
+          407
+        ],
+        "crop_path": "sheets/af8cc8f81f38/crops/registration_number.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "class": {
+        "value": null,
+        "raw": null,
+        "status": "absent",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "semester": {
+        "value": "6th",
+        "raw": "6th",
+        "status": "ok",
+        "confidence": 0.72,
+        "method": "tesseract",
+        "box": [
+          116,
+          435,
+          625,
+          493
+        ],
+        "crop_path": "sheets/af8cc8f81f38/crops/semester.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "section": {
+        "value": null,
+        "raw": null,
+        "status": "empty",
+        "confidence": 0.0,
+        "method": "ink",
+        "box": [
+          636,
+          435,
+          1145,
+          493
+        ],
+        "crop_path": "sheets/af8cc8f81f38/crops/section.png",
+        "alternatives": [],
+        "issues": [
+          "The section box is empty."
+        ],
+        "corrected_by_human": false
+      },
+      "subject_name": {
+        "value": "Computer Science",
+        "raw": "Computer Science",
+        "status": "ok",
+        "confidence": 0.96,
+        "method": "tesseract",
+        "box": [
+          116,
+          525,
+          625,
+          579
+        ],
+        "crop_path": "sheets/af8cc8f81f38/crops/subject_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_code": {
+        "value": "CS-301",
+        "raw": "CS-301",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          636,
+          525,
+          1145,
+          579
+        ],
+        "crop_path": "sheets/af8cc8f81f38/crops/subject_code.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "exam_date": {
+        "value": "2026-02-28",
+        "raw": "28/02/2026",
+        "status": "ok",
+        "confidence": 0.905,
+        "method": "easyocr",
+        "box": [
+          116,
+          607,
+          625,
+          665
+        ],
+        "crop_path": "sheets/af8cc8f81f38/crops/exam_date.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      }
+    },
+    "other_fields": {},
+    "timings_ms": {
+      "quality": 27.3,
+      "rectify": 38.4,
+      "orientation": 1117.6,
+      "omr": 69.0,
+      "locate": 5494.7,
+      "cross_check": 54.9,
+      "total": 6812.9,
+      "validate": 11.0
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "sheet_id": "7238cfe29d36",
+    "source": {
+      "filename": "sheet_B_04.jpg",
+      "sha256": "7238cfe29d360d169e4b201833a24b4607f21ab4404ef90602bf91427af7c76c",
+      "width": 1500,
+      "height": 2000,
+      "page_number": 1
+    },
+    "processed_at": "2026-12-23T09:45:06.180535Z",
+    "pipeline_version": "0.1.0",
+    "status": "review_required",
+    "review_reasons": [
+      "The image is dark. Retake it in better light if fields are hard to read.",
+      "The two reading engines disagree on the student name; both readings are kept.",
+      "The two reading engines disagree on the father name; both readings are kept.",
+      "The registration number was read with low confidence; check it.",
+      "The section was read, but it does not look like a valid section.",
+      "The subject code was read with low confidence; check it."
+    ],
+    "quality": {
+      "blur": 62.6,
+      "brightness": 0.447,
+      "warnings": [
+        "The image is dark. Retake it in better light if fields are hard to read."
+      ]
+    },
+    "rectification": {
+      "method": "markers",
+      "rotation_deg": 0,
+      "confidence": 0.848,
+      "flat_to_image": [
+        [
+          0.8476167066241629,
+          0.07966517477865578,
+          132.17696186972688
+        ],
+        [
+          -0.07198927978039046,
+          0.8578353891566121,
+          365.45126348877284
+        ],
+        [
+          -1.3367872223353588e-06,
+          3.7111308344914276e-05,
+          1.01601440517807
+        ]
+      ]
+    },
+    "fields": {
+      "roll_number": {
+        "value": "05541025",
+        "raw": "05541025",
+        "status": "ok",
+        "confidence": 0.651,
+        "method": "omr",
+        "box": [
+          167,
+          793,
+          446,
+          1139
+        ],
+        "crop_path": "sheets/7238cfe29d36/crops/roll_number.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "student_name": {
+        "value": null,
+        "raw": "Amna Yousal",
+        "status": "ambiguous",
+        "confidence": 0.882,
+        "method": "easyocr",
+        "box": [
+          116,
+          263,
+          625,
+          320
+        ],
+        "crop_path": "sheets/7238cfe29d36/crops/student_name.png",
+        "alternatives": [
+          "Amma Yousat"
+        ],
+        "issues": [
+          "The two reading engines disagree on the student name; both readings are kept."
+        ],
+        "corrected_by_human": false
+      },
+      "father_name": {
+        "value": null,
+        "raw": "Rlaz Ahmed",
+        "status": "ambiguous",
+        "confidence": 0.498,
+        "method": "easyocr",
+        "box": [
+          637,
+          264,
+          1145,
+          320
+        ],
+        "crop_path": "sheets/7238cfe29d36/crops/father_name.png",
+        "alternatives": [
+          "Press . Abrupt"
+        ],
+        "issues": [
+          "The two reading engines disagree on the father name; both readings are kept."
+        ],
+        "corrected_by_human": false
+      },
+      "registration_number": {
+        "value": null,
+        "raw": "2020-FASI-03851",
+        "status": "ambiguous",
+        "confidence": 0.59,
+        "method": "easyocr",
+        "box": [
+          116,
+          353,
+          625,
+          406
+        ],
+        "crop_path": "sheets/7238cfe29d36/crops/registration_number.png",
+        "alternatives": [
+          "2020-FASI-03851"
+        ],
+        "issues": [
+          "The registration number was read with low confidence; check it."
+        ],
+        "corrected_by_human": false
+      },
+      "class": {
+        "value": null,
+        "raw": null,
+        "status": "absent",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "semester": {
+        "value": "2nd",
+        "raw": "2nd",
+        "status": "ok",
+        "confidence": 0.94,
+        "method": "tesseract",
+        "box": [
+          116,
+          435,
+          625,
+          492
+        ],
+        "crop_path": "sheets/7238cfe29d36/crops/semester.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "section": {
+        "value": null,
+        "raw": "(",
+        "status": "unreadable",
+        "confidence": 0.83,
+        "method": "tesseract",
+        "box": [
+          637,
+          435,
+          1145,
+          492
+        ],
+        "crop_path": "sheets/7238cfe29d36/crops/section.png",
+        "alternatives": [],
+        "issues": [
+          "The section was read, but it does not look like a valid section."
+        ],
+        "corrected_by_human": false
+      },
+      "subject_name": {
+        "value": "Pakistan Studies",
+        "raw": "Pakistan Studies",
+        "status": "ok",
+        "confidence": 0.92,
+        "method": "tesseract",
+        "box": [
+          116,
+          525,
+          624,
+          578
+        ],
+        "crop_path": "sheets/7238cfe29d36/crops/subject_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_code": {
+        "value": null,
+        "raw": "PSI-I00",
+        "status": "ambiguous",
+        "confidence": 0.621,
+        "method": "easyocr",
+        "box": [
+          637,
+          524,
+          1145,
+          578
+        ],
+        "crop_path": "sheets/7238cfe29d36/crops/subject_code.png",
+        "alternatives": [
+          "PSI-100"
+        ],
+        "issues": [
+          "Read a look-alike character in part 2; changed it to fit the format.",
+          "The subject code was read with low confidence; check it."
+        ],
+        "corrected_by_human": false
+      },
+      "exam_date": {
+        "value": "2026-02-25",
+        "raw": "25/02/2026",
+        "status": "ok",
+        "confidence": 0.979,
+        "method": "easyocr",
+        "box": [
+          116,
+          608,
+          624,
+          665
+        ],
+        "crop_path": "sheets/7238cfe29d36/crops/exam_date.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      }
+    },
+    "other_fields": {},
+    "timings_ms": {
+      "quality": 19.6,
+      "rectify": 46.1,
+      "orientation": 2629.9,
+      "omr": 403.4,
+      "locate": 5195.9,
+      "cross_check": 63.7,
+      "total": 8369.3,
+      "validate": 10.7
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "sheet_id": "213b2aa8e9b3",
+    "source": {
+      "filename": "sheet_B_03.jpg",
+      "sha256": "213b2aa8e9b3a2db6b7c2c1da905eb80539f21fe9bbd0b15470af51ef86b306f",
+      "width": 1500,
+      "height": 2000,
+      "page_number": 1
+    },
+    "processed_at": "2026-12-23T09:44:57.639864Z",
+    "pipeline_version": "0.1.0",
+    "status": "review_required",
+    "review_reasons": [
+      "The two reading engines disagree on the father name; both readings are kept.",
+      "The registration number was read with low confidence; check it.",
+      "The semester was read, but it does not look like a valid semester."
+    ],
+    "quality": {
+      "blur": 530.9,
+      "brightness": 0.859,
+      "warnings": []
+    },
+    "rectification": {
+      "method": "markers",
+      "rotation_deg": 0,
+      "confidence": 0.926,
+      "flat_to_image": [
+        [
+          0.8320968256052991,
+          0.1980662233660417,
+          134.0830233571317
+        ],
+        [
+          -0.18604609150996348,
+          0.9242714036641633,
+          334.34473431319867
+        ],
+        [
+          -3.762365539790688e-05,
+          4.6179189313563455e-05,
+          1.014676428087518
+        ]
+      ]
+    },
+    "fields": {
+      "roll_number": {
+        "value": "15615927",
+        "raw": "15615927",
+        "status": "ok",
+        "confidence": 0.623,
+        "method": "omr",
+        "box": [
+          169,
+          794,
+          445,
+          1138
+        ],
+        "crop_path": "sheets/213b2aa8e9b3/crops/roll_number.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "student_name": {
+        "value": "Danish Akram",
+        "raw": "Danish Akram",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          116,
+          262,
+          624,
+          320
+        ],
+        "crop_path": "sheets/213b2aa8e9b3/crops/student_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "father_name": {
+        "value": null,
+        "raw": "Javed Iqbel",
+        "status": "ambiguous",
+        "confidence": 0.489,
+        "method": "easyocr",
+        "box": [
+          636,
+          263,
+          1145,
+          320
+        ],
+        "crop_path": "sheets/213b2aa8e9b3/crops/father_name.png",
+        "alternatives": [
+          "Javed Iqbal"
+        ],
+        "issues": [
+          "The two reading engines disagree on the father name; both readings are kept."
+        ],
+        "corrected_by_human": false
+      },
+      "registration_number": {
+        "value": null,
+        "raw": "2024-FAST-17587",
+        "status": "ambiguous",
+        "confidence": 0.805,
+        "method": "easyocr",
+        "box": [
+          116,
+          352,
+          624,
+          406
+        ],
+        "crop_path": "sheets/213b2aa8e9b3/crops/registration_number.png",
+        "alternatives": [
+          "2024-FAST-17587"
+        ],
+        "issues": [
+          "The registration number was read with low confidence; check it."
+        ],
+        "corrected_by_human": false
+      },
+      "class": {
+        "value": null,
+        "raw": null,
+        "status": "absent",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "semester": {
+        "value": null,
+        "raw": "T¢t",
+        "status": "unreadable",
+        "confidence": 0.28,
+        "method": "tesseract",
+        "box": [
+          116,
+          434,
+          625,
+          492
+        ],
+        "crop_path": "sheets/213b2aa8e9b3/crops/semester.png",
+        "alternatives": [],
+        "issues": [
+          "The semester was read, but it does not look like a valid semester."
+        ],
+        "corrected_by_human": false
+      },
+      "section": {
+        "value": "C",
+        "raw": "C",
+        "status": "ok",
+        "confidence": 0.8,
+        "method": "tesseract",
+        "box": [
+          636,
+          435,
+          1145,
+          492
+        ],
+        "crop_path": "sheets/213b2aa8e9b3/crops/section.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_name": {
+        "value": "English",
+        "raw": "English",
+        "status": "ok",
+        "confidence": 0.94,
+        "method": "tesseract",
+        "box": [
+          116,
+          524,
+          625,
+          578
+        ],
+        "crop_path": "sheets/213b2aa8e9b3/crops/subject_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_code": {
+        "value": "ENG-102",
+        "raw": "ENG-102",
+        "status": "ok",
+        "confidence": 0.762,
+        "method": "easyocr",
+        "box": [
+          636,
+          524,
+          1145,
+          578
+        ],
+        "crop_path": "sheets/213b2aa8e9b3/crops/subject_code.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "exam_date": {
+        "value": "2024-12-27",
+        "raw": "27/12/2024",
+        "status": "ok",
+        "confidence": 0.57,
+        "method": "easyocr",
+        "box": [
+          116,
+          607,
+          625,
+          665
+        ],
+        "crop_path": "sheets/213b2aa8e9b3/crops/exam_date.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      }
+    },
+    "other_fields": {},
+    "timings_ms": {
+      "quality": 18.6,
+      "rectify": 71.5,
+      "orientation": 1210.5,
+      "omr": 64.1,
+      "locate": 4902.1,
+      "cross_check": 53.0,
+      "total": 6331.6,
+      "validate": 11.8
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "sheet_id": "cac4d473a728",
+    "source": {
+      "filename": "sheet_B_02.jpg",
+      "sha256": "cac4d473a728b4c4de8b139caa3d02053dff8b2d7856b35b21cc1cc6d4e02383",
+      "width": 1240,
+      "height": 1754,
+      "page_number": 1
+    },
+    "processed_at": "2026-12-23T09:44:51.111390Z",
+    "pipeline_version": "0.1.0",
+    "status": "review_required",
+    "review_reasons": [
+      "The two reading engines disagree on the student name; both readings are kept.",
+      "The two reading engines disagree on the father name; both readings are kept.",
+      "The registration number was read with low confidence; check it.",
+      "The semester was read, but it does not look like a valid semester."
+    ],
+    "quality": {
+      "blur": 1883.2,
+      "brightness": 0.996,
+      "warnings": []
+    },
+    "rectification": {
+      "method": "markers",
+      "rotation_deg": 0,
+      "confidence": 1.0,
+      "flat_to_image": [
+        [
+          0.9992012136173577,
+          0.005234420504005579,
+          -4.102802501231361
+        ],
+        [
+          -0.005423086172735204,
+          0.9993964933422663,
+          3.871078819859354
+        ],
+        [
+          3.2408010152333442e-09,
+          -2.6242028427867023e-08,
+          0.9999998855688932
+        ]
+      ]
+    },
+    "fields": {
+      "roll_number": {
+        "value": "64347187",
+        "raw": "64347187",
+        "status": "ok",
+        "confidence": 0.167,
+        "method": "omr",
+        "box": [
+          169,
+          794,
+          445,
+          1138
+        ],
+        "crop_path": "sheets/cac4d473a728/crops/roll_number.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "student_name": {
+        "value": null,
+        "raw": "Sana Rauf",
+        "status": "ambiguous",
+        "confidence": 0.905,
+        "method": "easyocr",
+        "box": [
+          116,
+          263,
+          625,
+          321
+        ],
+        "crop_path": "sheets/cac4d473a728/crops/student_name.png",
+        "alternatives": [
+          "Sana Rauf ."
+        ],
+        "issues": [
+          "The two reading engines disagree on the student name; both readings are kept."
+        ],
+        "corrected_by_human": false
+      },
+      "father_name": {
+        "value": null,
+        "raw": "Aclam Perva z",
+        "status": "ambiguous",
+        "confidence": 0.412,
+        "method": "easyocr",
+        "box": [
+          636,
+          264,
+          1145,
+          321
+        ],
+        "crop_path": "sheets/cac4d473a728/crops/father_name.png",
+        "alternatives": [
+          "Aslam Pervaz"
+        ],
+        "issues": [
+          "The two reading engines disagree on the father name; both readings are kept."
+        ],
+        "corrected_by_human": false
+      },
+      "registration_number": {
+        "value": null,
+        "raw": "2026-GC0-26434",
+        "status": "ambiguous",
+        "confidence": 0.62,
+        "method": "easyocr",
+        "box": [
+          116,
+          352,
+          625,
+          407
+        ],
+        "crop_path": "sheets/cac4d473a728/crops/registration_number.png",
+        "alternatives": [
+          "2026-GCO-26434"
+        ],
+        "issues": [
+          "Read a look-alike character in part 2; changed it to fit the format.",
+          "The registration number was read with low confidence; check it."
+        ],
+        "corrected_by_human": false
+      },
+      "class": {
+        "value": null,
+        "raw": null,
+        "status": "absent",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "semester": {
+        "value": null,
+        "raw": "St",
+        "status": "unreadable",
+        "confidence": 0.66,
+        "method": "tesseract",
+        "box": [
+          116,
+          435,
+          625,
+          493
+        ],
+        "crop_path": "sheets/cac4d473a728/crops/semester.png",
+        "alternatives": [],
+        "issues": [
+          "The semester was read, but it does not look like a valid semester."
+        ],
+        "corrected_by_human": false
+      },
+      "section": {
+        "value": "C",
+        "raw": "C",
+        "status": "ok",
+        "confidence": 0.82,
+        "method": "tesseract",
+        "box": [
+          636,
+          435,
+          1145,
+          493
+        ],
+        "crop_path": "sheets/cac4d473a728/crops/section.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_name": {
+        "value": "Chemistry",
+        "raw": "Chemistry",
+        "status": "ok",
+        "confidence": 0.93,
+        "method": "tesseract",
+        "box": [
+          116,
+          524,
+          625,
+          579
+        ],
+        "crop_path": "sheets/cac4d473a728/crops/subject_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_code": {
+        "value": "CHH-110",
+        "raw": "CHH-110",
+        "status": "ok",
+        "confidence": 0.994,
+        "method": "easyocr",
+        "box": [
+          636,
+          525,
+          1145,
+          579
+        ],
+        "crop_path": "sheets/cac4d473a728/crops/subject_code.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "exam_date": {
+        "value": "2026-05-14",
+        "raw": "14/05/2026",
+        "status": "ok",
+        "confidence": 0.99,
+        "method": "easyocr",
+        "box": [
+          116,
+          607,
+          625,
+          665
+        ],
+        "crop_path": "sheets/cac4d473a728/crops/exam_date.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      }
+    },
+    "other_fields": {},
+    "timings_ms": {
+      "quality": 23.8,
+      "rectify": 45.8,
+      "orientation": 1470.6,
+      "omr": 92.9,
+      "locate": 5630.1,
+      "cross_check": 57.2,
+      "total": 7330.3,
+      "validate": 9.9
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "sheet_id": "663bf8438462",
+    "source": {
+      "filename": "sheet_B_01.jpg",
+      "sha256": "663bf8438462154b569873271633e720d00f6126ef31977edc5f8ec70add90ca",
+      "width": 1240,
+      "height": 1754,
+      "page_number": 1
+    },
+    "processed_at": "2026-12-23T09:44:43.675935Z",
+    "pipeline_version": "0.1.0",
+    "status": "review_not_required",
+    "review_reasons": [],
+    "quality": {
+      "blur": 2581.7,
+      "brightness": 1.0,
+      "warnings": []
+    },
+    "rectification": {
+      "method": "markers",
+      "rotation_deg": 0,
+      "confidence": 1.0,
+      "flat_to_image": [
+        [
+          0.9991848530022004,
+          -9.718384410412336e-06,
+          0.5009138096824959
+        ],
+        [
+          -3.0173551600538375e-06,
+          0.9994344791697591,
+          0.4798659475716608
+        ],
+        [
+          -4.842071214078281e-09,
+          -9.966081940533727e-09,
+          0.9999999927874337
+        ]
+      ]
+    },
+    "fields": {
+      "roll_number": {
+        "value": "17848564",
+        "raw": "17848564",
+        "status": "ok",
+        "confidence": 0.665,
+        "method": "omr",
+        "box": [
+          169,
+          794,
+          445,
+          1138
+        ],
+        "crop_path": "sheets/663bf8438462/crops/roll_number.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "student_name": {
+        "value": "Hassan Farooq",
+        "raw": "Hassan Farooq",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          116,
+          263,
+          625,
+          321
+        ],
+        "crop_path": "sheets/663bf8438462/crops/student_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "father_name": {
+        "value": "Zafar Ullah",
+        "raw": "Zafar Ullah",
+        "status": "ok",
+        "confidence": 0.798,
+        "method": "easyocr",
+        "box": [
+          636,
+          264,
+          1145,
+          321
+        ],
+        "crop_path": "sheets/663bf8438462/crops/father_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "registration_number": {
+        "value": "2024-FAST-55307",
+        "raw": "2024-FAST-55307",
+        "status": "ok",
+        "confidence": 0.997,
+        "method": "easyocr",
+        "box": [
+          116,
+          353,
+          625,
+          407
+        ],
+        "crop_path": "sheets/663bf8438462/crops/registration_number.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "class": {
+        "value": null,
+        "raw": null,
+        "status": "absent",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "semester": {
+        "value": "3rd",
+        "raw": "3rd",
+        "status": "ok",
+        "confidence": 0.96,
+        "method": "tesseract",
+        "box": [
+          116,
+          435,
+          625,
+          493
+        ],
+        "crop_path": "sheets/663bf8438462/crops/semester.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "section": {
+        "value": "D",
+        "raw": "D",
+        "status": "ok",
+        "confidence": 0.91,
+        "method": "tesseract",
+        "box": [
+          636,
+          435,
+          1145,
+          493
+        ],
+        "crop_path": "sheets/663bf8438462/crops/section.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_name": {
+        "value": "Biology",
+        "raw": "Biology",
+        "status": "ok",
+        "confidence": 0.95,
+        "method": "tesseract",
+        "box": [
+          116,
+          525,
+          625,
+          579
+        ],
+        "crop_path": "sheets/663bf8438462/crops/subject_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_code": {
+        "value": "BIO-150",
+        "raw": "BIO-150",
+        "status": "ok",
+        "confidence": 0.938,
+        "method": "easyocr",
+        "box": [
+          636,
+          525,
+          1145,
+          579
+        ],
+        "crop_path": "sheets/663bf8438462/crops/subject_code.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "exam_date": {
+        "value": "2024-07-18",
+        "raw": "18/07/2024",
+        "status": "ok",
+        "confidence": 0.982,
+        "method": "easyocr",
+        "box": [
+          116,
+          607,
+          625,
+          665
+        ],
+        "crop_path": "sheets/663bf8438462/crops/exam_date.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      }
+    },
+    "other_fields": {},
+    "timings_ms": {
+      "quality": 22.7,
+      "rectify": 40.0,
+      "orientation": 1094.3,
+      "omr": 61.2,
+      "locate": 5953.9,
+      "cross_check": 74.1,
+      "total": 7259.7,
+      "validate": 13.5
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "sheet_id": "bf8467a0c9b2",
+    "source": {
+      "filename": "sheet_A_08.jpg",
+      "sha256": "bf8467a0c9b22e6448151a583aeecc5f1c831d893d073a9bbed63f1bb0e3eef6",
+      "width": 1500,
+      "height": 2000,
+      "page_number": 1
+    },
+    "processed_at": "2026-12-23T09:44:36.264643Z",
+    "pipeline_version": "0.1.0",
+    "status": "review_required",
+    "review_reasons": [
+      "The image is dark. Retake it in better light if fields are hard to read.",
+      "The two reading engines disagree on the student name; both readings are kept.",
+      "The two reading engines disagree on the father name; both readings are kept.",
+      "The registration number was read, but it does not look like a valid registration number.",
+      "The semester was read, but it does not look like a valid semester."
+    ],
+    "quality": {
+      "blur": 140.8,
+      "brightness": 0.561,
+      "warnings": [
+        "The image is dark. Retake it in better light if fields are hard to read."
+      ]
+    },
+    "rectification": {
+      "method": "markers",
+      "rotation_deg": 0,
+      "confidence": 0.822,
+      "flat_to_image": [
+        [
+          0.8276578323990437,
+          -0.042174817472710784,
+          292.43757541283685
+        ],
+        [
+          0.02937928799695914,
+          0.906954614365419,
+          201.66188663437853
+        ],
+        [
+          -6.688016803155835e-05,
+          6.332399148931982e-05,
+          0.9889848878814886
+        ]
+      ]
+    },
+    "fields": {
+      "roll_number": {
+        "value": "09848578",
+        "raw": "09848578",
+        "status": "ok",
+        "confidence": 0.686,
+        "method": "omr",
+        "box": [
+          868,
+          333,
+          1146,
+          679
+        ],
+        "crop_path": "sheets/bf8467a0c9b2/crops/roll_number.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "student_name": {
+        "value": null,
+        "raw": "Hira Saeed",
+        "status": "ambiguous",
+        "confidence": 0.703,
+        "method": "easyocr",
+        "box": [
+          333,
+          253,
+          798,
+          303
+        ],
+        "crop_path": "sheets/bf8467a0c9b2/crops/student_name.png",
+        "alternatives": [
+          "hirasaed"
+        ],
+        "issues": [
+          "The two reading engines disagree on the student name; both readings are kept."
+        ],
+        "corrected_by_human": false
+      },
+      "father_name": {
+        "value": null,
+        "raw": "Ridz Ahmed",
+        "status": "ambiguous",
+        "confidence": 0.573,
+        "method": "easyocr",
+        "box": [
+          333,
+          325,
+          797,
+          375
+        ],
+        "crop_path": "sheets/bf8467a0c9b2/crops/father_name.png",
+        "alternatives": [
+          "Riaz Ahmed"
+        ],
+        "issues": [
+          "The two reading engines disagree on the father name; both readings are kept."
+        ],
+        "corrected_by_human": false
+      },
+      "registration_number": {
+        "value": null,
+        "raw": "3-J4JET34791",
+        "status": "unreadable",
+        "confidence": 0.368,
+        "method": "easyocr",
+        "box": [
+          333,
+          397,
+          797,
+          447
+        ],
+        "crop_path": "sheets/bf8467a0c9b2/crops/registration_number.png",
+        "alternatives": [],
+        "issues": [
+          "The registration number was read, but it does not look like a valid registration number."
+        ],
+        "corrected_by_human": false
+      },
+      "class": {
+        "value": null,
+        "raw": null,
+        "status": "absent",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "semester": {
+        "value": null,
+        "raw": "St",
+        "status": "unreadable",
+        "confidence": 0.57,
+        "method": "tesseract",
+        "box": [
+          333,
+          469,
+          797,
+          519
+        ],
+        "crop_path": "sheets/bf8467a0c9b2/crops/semester.png",
+        "alternatives": [],
+        "issues": [
+          "The semester was read, but it does not look like a valid semester."
+        ],
+        "corrected_by_human": false
+      },
+      "section": {
+        "value": "B",
+        "raw": "B",
+        "status": "ok",
+        "confidence": 0.92,
+        "method": "tesseract",
+        "box": [
+          333,
+          541,
+          797,
+          591
+        ],
+        "crop_path": "sheets/bf8467a0c9b2/crops/section.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_name": {
+        "value": "Computer Science",
+        "raw": "Computer Science",
+        "status": "ok",
+        "confidence": 0.955,
+        "method": "tesseract",
+        "box": [
+          333,
+          613,
+          797,
+          664
+        ],
+        "crop_path": "sheets/bf8467a0c9b2/crops/subject_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_code": {
+        "value": "CS-301",
+        "raw": "CS-301",
+        "status": "ok",
+        "confidence": 0.989,
+        "method": "easyocr",
+        "box": [
+          333,
+          686,
+          797,
+          736
+        ],
+        "crop_path": "sheets/bf8467a0c9b2/crops/subject_code.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "exam_date": {
+        "value": "2024-02-07",
+        "raw": "07/02/2024",
+        "status": "ok",
+        "confidence": 0.985,
+        "method": "easyocr",
+        "box": [
+          333,
+          758,
+          798,
+          808
+        ],
+        "crop_path": "sheets/bf8467a0c9b2/crops/exam_date.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      }
+    },
+    "other_fields": {},
+    "timings_ms": {
+      "quality": 20.0,
+      "rectify": 52.5,
+      "orientation": 1488.2,
+      "omr": 77.7,
+      "locate": 4528.0,
+      "cross_check": 34.9,
+      "total": 6212.0,
+      "validate": 10.7
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "sheet_id": "7d9edd1cd3f7",
+    "source": {
+      "filename": "sheet_A_07.jpg",
+      "sha256": "7d9edd1cd3f7ed35ee93906463c98fbc732366807f210cf2dac441909e55c80f",
+      "width": 1500,
+      "height": 2000,
+      "page_number": 1
+    },
+    "processed_at": "2026-12-23T09:44:29.860492Z",
+    "pipeline_version": "0.1.0",
+    "status": "review_required",
+    "review_reasons": [
+      "Roll number column 2 has no filled bubble.",
+      "The registration number was read with low confidence; check it.",
+      "The roll number needs checking."
+    ],
+    "quality": {
+      "blur": 1961.9,
+      "brightness": 0.847,
+      "warnings": []
+    },
+    "rectification": {
+      "method": "markers",
+      "rotation_deg": 0,
+      "confidence": 0.678,
+      "flat_to_image": [
+        [
+          0.9023715279043834,
+          -0.1424633266353767,
+          282.3576187492048
+        ],
+        [
+          0.13935723323740443,
+          0.8805609736998984,
+          137.62268467847153
+        ],
+        [
+          -2.7928212964404254e-05,
+          2.845832493986595e-05,
+          0.9937662072259711
+        ]
+      ]
+    },
+    "fields": {
+      "roll_number": {
+        "value": null,
+        "raw": "1?896929",
+        "status": "ambiguous",
+        "confidence": 0.011,
+        "method": "omr",
+        "box": [
+          869,
+          333,
+          1146,
+          678
+        ],
+        "crop_path": "sheets/7d9edd1cd3f7/crops/roll_number.png",
+        "alternatives": [],
+        "issues": [
+          "Roll number column 2 has no filled bubble."
+        ],
+        "corrected_by_human": false
+      },
+      "student_name": {
+        "value": "Bilal Ahmed",
+        "raw": "Bilal Ahmed",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          333,
+          253,
+          798,
+          304
+        ],
+        "crop_path": "sheets/7d9edd1cd3f7/crops/student_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "father_name": {
+        "value": "Rashid Ali",
+        "raw": "Rashid Ali",
+        "status": "ok",
+        "confidence": 0.79,
+        "method": "easyocr",
+        "box": [
+          333,
+          325,
+          798,
+          376
+        ],
+        "crop_path": "sheets/7d9edd1cd3f7/crops/father_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "registration_number": {
+        "value": null,
+        "raw": "2025-GCU-27852",
+        "status": "ambiguous",
+        "confidence": 0.737,
+        "method": "easyocr",
+        "box": [
+          333,
+          397,
+          798,
+          448
+        ],
+        "crop_path": "sheets/7d9edd1cd3f7/crops/registration_number.png",
+        "alternatives": [
+          "2025-GCU-27852"
+        ],
+        "issues": [
+          "The registration number was read with low confidence; check it."
+        ],
+        "corrected_by_human": false
+      },
+      "class": {
+        "value": null,
+        "raw": null,
+        "status": "absent",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "semester": {
+        "value": "3rd",
+        "raw": "3rd",
+        "status": "ok",
+        "confidence": 0.96,
+        "method": "tesseract",
+        "box": [
+          333,
+          469,
+          798,
+          520
+        ],
+        "crop_path": "sheets/7d9edd1cd3f7/crops/semester.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "section": {
+        "value": "D",
+        "raw": "D",
+        "status": "ok",
+        "confidence": 0.93,
+        "method": "tesseract",
+        "box": [
+          333,
+          541,
+          798,
+          592
+        ],
+        "crop_path": "sheets/7d9edd1cd3f7/crops/section.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_name": {
+        "value": "Physics",
+        "raw": "Physics",
+        "status": "ok",
+        "confidence": 0.96,
+        "method": "tesseract",
+        "box": [
+          333,
+          613,
+          798,
+          664
+        ],
+        "crop_path": "sheets/7d9edd1cd3f7/crops/subject_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_code": {
+        "value": "PHY-101",
+        "raw": "PHY-101",
+        "status": "ok",
+        "confidence": 0.923,
+        "method": "easyocr",
+        "box": [
+          333,
+          685,
+          798,
+          736
+        ],
+        "crop_path": "sheets/7d9edd1cd3f7/crops/subject_code.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "exam_date": {
+        "value": "2025-11-22",
+        "raw": "22/11/2025",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          333,
+          757,
+          798,
+          808
+        ],
+        "crop_path": "sheets/7d9edd1cd3f7/crops/exam_date.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      }
+    },
+    "other_fields": {},
+    "timings_ms": {
+      "quality": 21.9,
+      "rectify": 51.8,
+      "orientation": 1556.0,
+      "omr": 89.1,
+      "locate": 5046.9,
+      "cross_check": 40.9,
+      "total": 6816.6,
+      "validate": 10.0
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "sheet_id": "d8c14de2043a",
+    "source": {
+      "filename": "sheet_A_06.jpg",
+      "sha256": "d8c14de2043ac81cebf41120fe38129e051ef79e67e05ae9badb4a4ca5de6cc1",
+      "width": 1240,
+      "height": 1754,
+      "page_number": 1
+    },
+    "processed_at": "2026-12-23T09:44:22.853691Z",
+    "pipeline_version": "0.1.0",
+    "status": "review_required",
+    "review_reasons": [
+      "The semester was read, but it does not look like a valid semester.",
+      "The subject name was read with low confidence; check it."
+    ],
+    "quality": {
+      "blur": 2456.0,
+      "brightness": 0.996,
+      "warnings": []
+    },
+    "rectification": {
+      "method": "markers",
+      "rotation_deg": 180,
+      "confidence": 0.997,
+      "flat_to_image": [
+        [
+          -0.9991182313077518,
+          0.021257258644629514,
+          1219.845867288288
+        ],
+        [
+          -0.021235669881499088,
+          -0.999135313045367,
+          1765.37345703945
+        ],
+        [
+          -1.919148537544346e-08,
+          5.7730412781681226e-09,
+          1.0000140958130967
+        ]
+      ]
+    },
+    "fields": {
+      "roll_number": {
+        "value": "25708931",
+        "raw": "25708931",
+        "status": "ok",
+        "confidence": 0.707,
+        "method": "omr",
+        "box": [
+          868,
+          333,
+          1144,
+          677
+        ],
+        "crop_path": "sheets/d8c14de2043a/crops/roll_number.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "student_name": {
+        "value": "Zainab Iqbal",
+        "raw": "Zainab Iqbal",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          332,
+          252,
+          797,
+          302
+        ],
+        "crop_path": "sheets/d8c14de2043a/crops/student_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "father_name": {
+        "value": "kamran Haider",
+        "raw": "kamran Haider",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          332,
+          324,
+          797,
+          375
+        ],
+        "crop_path": "sheets/d8c14de2043a/crops/father_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "registration_number": {
+        "value": "2024-PU-22330",
+        "raw": "2024-PU-22330",
+        "status": "ok",
+        "confidence": 0.926,
+        "method": "easyocr",
+        "box": [
+          332,
+          396,
+          797,
+          447
+        ],
+        "crop_path": "sheets/d8c14de2043a/crops/registration_number.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "class": {
+        "value": null,
+        "raw": null,
+        "status": "absent",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "semester": {
+        "value": null,
+        "raw": "Sth",
+        "status": "unreadable",
+        "confidence": 0.89,
+        "method": "tesseract",
+        "box": [
+          332,
+          468,
+          797,
+          519
+        ],
+        "crop_path": "sheets/d8c14de2043a/crops/semester.png",
+        "alternatives": [],
+        "issues": [
+          "The semester was read, but it does not look like a valid semester."
+        ],
+        "corrected_by_human": false
+      },
+      "section": {
+        "value": "B",
+        "raw": "B",
+        "status": "ok",
+        "confidence": 0.93,
+        "method": "tesseract",
+        "box": [
+          332,
+          540,
+          797,
+          591
+        ],
+        "crop_path": "sheets/d8c14de2043a/crops/section.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_name": {
+        "value": null,
+        "raw": "Ctatjetics",
+        "status": "ambiguous",
+        "confidence": 0.49,
+        "method": "tesseract",
+        "box": [
+          332,
+          612,
+          797,
+          663
+        ],
+        "crop_path": "sheets/d8c14de2043a/crops/subject_name.png",
+        "alternatives": [
+          "Ctatjetics"
+        ],
+        "issues": [
+          "The subject name was read with low confidence; check it."
+        ],
+        "corrected_by_human": false
+      },
+      "subject_code": {
+        "value": "STA-220",
+        "raw": "STA-220",
+        "status": "ok",
+        "confidence": 0.994,
+        "method": "easyocr",
+        "box": [
+          332,
+          684,
+          797,
+          735
+        ],
+        "crop_path": "sheets/d8c14de2043a/crops/subject_code.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "exam_date": {
+        "value": "2024-04-01",
+        "raw": "01/04/2024",
+        "status": "ok",
+        "confidence": 0.944,
+        "method": "easyocr",
+        "box": [
+          332,
+          756,
+          797,
+          807
+        ],
+        "crop_path": "sheets/d8c14de2043a/crops/exam_date.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      }
+    },
+    "other_fields": {},
+    "timings_ms": {
+      "quality": 25.3,
+      "rectify": 55.7,
+      "orientation": 1665.9,
+      "omr": 88.4,
+      "locate": 5644.3,
+      "cross_check": 34.3,
+      "total": 7524.2,
+      "validate": 10.3
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "sheet_id": "d1caa6fc5b71",
+    "source": {
+      "filename": "sheet_A_05.jpg",
+      "sha256": "d1caa6fc5b71303732777ac79b2afd3d68936eac7b5818689cb79abc600c6018",
+      "width": 1240,
+      "height": 1754,
+      "page_number": 1
+    },
+    "processed_at": "2026-12-23T09:44:15.219351Z",
+    "pipeline_version": "0.1.0",
+    "status": "review_required",
+    "review_reasons": [
+      "Roll number column 3 has two filled bubbles (0 and 5).",
+      "The two reading engines disagree on the father name; both readings are kept.",
+      "The section box is empty.",
+      "The registration number was read with low confidence; check it.",
+      "The subject name was read with low confidence; check it.",
+      "The subject code was read, but it does not look like a valid subject code.",
+      "The roll number needs checking."
+    ],
+    "quality": {
+      "blur": 3350.1,
+      "brightness": 1.0,
+      "warnings": []
+    },
+    "rectification": {
+      "method": "markers",
+      "rotation_deg": 0,
+      "confidence": 1.0,
+      "flat_to_image": [
+        [
+          0.9991848530022004,
+          -9.718384410412336e-06,
+          0.5009138096824959
+        ],
+        [
+          -3.0173551600538375e-06,
+          0.9994344791697591,
+          0.4798659475716608
+        ],
+        [
+          -4.842071214078281e-09,
+          -9.966081940533727e-09,
+          0.9999999927874337
+        ]
+      ]
+    },
+    "fields": {
+      "roll_number": {
+        "value": null,
+        "raw": "56?49566",
+        "status": "ambiguous",
+        "confidence": 0.0,
+        "method": "omr",
+        "box": [
+          869,
+          334,
+          1145,
+          678
+        ],
+        "crop_path": "sheets/d1caa6fc5b71/crops/roll_number.png",
+        "alternatives": [],
+        "issues": [
+          "Roll number column 3 has two filled bubbles (0 and 5)."
+        ],
+        "corrected_by_human": false
+      },
+      "student_name": {
+        "value": "usman Raza",
+        "raw": "usman Raza",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          333,
+          253,
+          798,
+          303
+        ],
+        "crop_path": "sheets/d1caa6fc5b71/crops/student_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "father_name": {
+        "value": null,
+        "raw": "Zafar ullah",
+        "status": "ambiguous",
+        "confidence": 0.766,
+        "method": "easyocr",
+        "box": [
+          333,
+          325,
+          798,
+          376
+        ],
+        "crop_path": "sheets/d1caa6fc5b71/crops/father_name.png",
+        "alternatives": [
+          "zafar uljah"
+        ],
+        "issues": [
+          "The two reading engines disagree on the father name; both readings are kept."
+        ],
+        "corrected_by_human": false
+      },
+      "registration_number": {
+        "value": null,
+        "raw": "2025-GCU-47681",
+        "status": "ambiguous",
+        "confidence": 0.733,
+        "method": "easyocr",
+        "box": [
+          333,
+          397,
+          798,
+          448
+        ],
+        "crop_path": "sheets/d1caa6fc5b71/crops/registration_number.png",
+        "alternatives": [
+          "2025-GCU-47681"
+        ],
+        "issues": [
+          "The registration number was read with low confidence; check it."
+        ],
+        "corrected_by_human": false
+      },
+      "class": {
+        "value": null,
+        "raw": null,
+        "status": "absent",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "semester": {
+        "value": "4th",
+        "raw": "4th",
+        "status": "ok",
+        "confidence": 0.79,
+        "method": "tesseract",
+        "box": [
+          333,
+          469,
+          798,
+          520
+        ],
+        "crop_path": "sheets/d1caa6fc5b71/crops/semester.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "section": {
+        "value": null,
+        "raw": null,
+        "status": "empty",
+        "confidence": 0.0,
+        "method": "ink",
+        "box": [
+          333,
+          541,
+          798,
+          592
+        ],
+        "crop_path": "sheets/d1caa6fc5b71/crops/section.png",
+        "alternatives": [],
+        "issues": [
+          "The section box is empty."
+        ],
+        "corrected_by_human": false
+      },
+      "subject_name": {
+        "value": null,
+        "raw": "computeY Science",
+        "status": "ambiguous",
+        "confidence": 0.65,
+        "method": "tesseract",
+        "box": [
+          333,
+          613,
+          798,
+          664
+        ],
+        "crop_path": "sheets/d1caa6fc5b71/crops/subject_name.png",
+        "alternatives": [
+          "computeY Science"
+        ],
+        "issues": [
+          "The subject name was read with low confidence; check it."
+        ],
+        "corrected_by_human": false
+      },
+      "subject_code": {
+        "value": null,
+        "raw": "CS-30",
+        "status": "unreadable",
+        "confidence": 0.648,
+        "method": "easyocr",
+        "box": [
+          333,
+          685,
+          798,
+          736
+        ],
+        "crop_path": "sheets/d1caa6fc5b71/crops/subject_code.png",
+        "alternatives": [],
+        "issues": [
+          "The subject code was read, but it does not look like a valid subject code."
+        ],
+        "corrected_by_human": false
+      },
+      "exam_date": {
+        "value": "2025-12-13",
+        "raw": "13/12/2025",
+        "status": "ok",
+        "confidence": 0.99,
+        "method": "easyocr",
+        "box": [
+          333,
+          757,
+          798,
+          808
+        ],
+        "crop_path": "sheets/d1caa6fc5b71/crops/exam_date.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      }
+    },
+    "other_fields": {},
+    "timings_ms": {
+      "quality": 20.9,
+      "rectify": 43.0,
+      "orientation": 1256.6,
+      "omr": 79.2,
+      "locate": 5072.8,
+      "cross_check": 40.6,
+      "total": 6524.8,
+      "validate": 11.7
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "sheet_id": "a527bab26498",
+    "source": {
+      "filename": "sheet_A_04.jpg",
+      "sha256": "a527bab264984a7b6466c79c8642f2c2a13aaf97f97ebd003968717e8e9ae3a7",
+      "width": 1500,
+      "height": 2000,
+      "page_number": 1
+    },
+    "processed_at": "2026-12-23T09:44:08.531390Z",
+    "pipeline_version": "0.1.0",
+    "status": "review_required",
+    "review_reasons": [
+      "The image is dark. Retake it in better light if fields are hard to read.",
+      "The two reading engines disagree on the father name; both readings are kept."
+    ],
+    "quality": {
+      "blur": 238.4,
+      "brightness": 0.541,
+      "warnings": [
+        "The image is dark. Retake it in better light if fields are hard to read."
+      ]
+    },
+    "rectification": {
+      "method": "markers",
+      "rotation_deg": 0,
+      "confidence": 0.848,
+      "flat_to_image": [
+        [
+          0.8886100567638822,
+          0.23926460090020726,
+          95.98269150486105
+        ],
+        [
+          -0.17817798438235793,
+          0.9904704165860067,
+          365.9311447625582
+        ],
+        [
+          -8.255282299498058e-06,
+          5.9965250566748244e-05,
+          1.0221748905219887
+        ]
+      ]
+    },
+    "fields": {
+      "roll_number": {
+        "value": "07358735",
+        "raw": "07358735",
+        "status": "ok",
+        "confidence": 0.169,
+        "method": "omr",
+        "box": [
+          869,
+          333,
+          1146,
+          678
+        ],
+        "crop_path": "sheets/a527bab26498/crops/roll_number.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "student_name": {
+        "value": "Fatima Noor",
+        "raw": "Fatima Noor",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          333,
+          253,
+          798,
+          303
+        ],
+        "crop_path": "sheets/a527bab26498/crops/student_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "father_name": {
+        "value": null,
+        "raw": "Kamran Halder",
+        "status": "ambiguous",
+        "confidence": 0.997,
+        "method": "easyocr",
+        "box": [
+          333,
+          325,
+          798,
+          375
+        ],
+        "crop_path": "sheets/a527bab26498/crops/father_name.png",
+        "alternatives": [
+          "Kamran Haider"
+        ],
+        "issues": [
+          "The two reading engines disagree on the father name; both readings are kept."
+        ],
+        "corrected_by_human": false
+      },
+      "registration_number": {
+        "value": "2024-PU-96641",
+        "raw": "2024-PU-96641",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          333,
+          397,
+          798,
+          447
+        ],
+        "crop_path": "sheets/a527bab26498/crops/registration_number.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "class": {
+        "value": null,
+        "raw": null,
+        "status": "absent",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "semester": {
+        "value": "4th",
+        "raw": "4th",
+        "status": "ok",
+        "confidence": 0.95,
+        "method": "tesseract",
+        "box": [
+          333,
+          469,
+          798,
+          519
+        ],
+        "crop_path": "sheets/a527bab26498/crops/semester.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "section": {
+        "value": "D",
+        "raw": "D",
+        "status": "ok",
+        "confidence": 0.91,
+        "method": "tesseract",
+        "box": [
+          333,
+          541,
+          798,
+          591
+        ],
+        "crop_path": "sheets/a527bab26498/crops/section.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_name": {
+        "value": "Pakistan Studies",
+        "raw": "Pakistan Studies",
+        "status": "ok",
+        "confidence": 0.96,
+        "method": "tesseract",
+        "box": [
+          333,
+          613,
+          798,
+          663
+        ],
+        "crop_path": "sheets/a527bab26498/crops/subject_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_code": {
+        "value": "PST-100",
+        "raw": "PST-100",
+        "status": "ok",
+        "confidence": 0.732,
+        "method": "easyocr",
+        "box": [
+          333,
+          685,
+          798,
+          735
+        ],
+        "crop_path": "sheets/a527bab26498/crops/subject_code.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "exam_date": {
+        "value": "2024-11-01",
+        "raw": "01/11/2024",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          333,
+          757,
+          798,
+          807
+        ],
+        "crop_path": "sheets/a527bab26498/crops/exam_date.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      }
+    },
+    "other_fields": {},
+    "timings_ms": {
+      "quality": 19.3,
+      "rectify": 56.2,
+      "orientation": 1847.0,
+      "omr": 115.7,
+      "locate": 5243.6,
+      "cross_check": 37.7,
+      "total": 7332.5,
+      "validate": 13.0
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "sheet_id": "8025f9b4891e",
+    "source": {
+      "filename": "sheet_A_03.jpg",
+      "sha256": "8025f9b4891ea7c1bbd515b523e22f261de85aa94debdac0afda628dc75e4ba1",
+      "width": 1500,
+      "height": 2000,
+      "page_number": 1
+    },
+    "processed_at": "2026-12-23T09:44:01.022434Z",
+    "pipeline_version": "0.1.0",
+    "status": "review_required",
+    "review_reasons": [
+      "The registration number was read, but it does not look like a valid registration number.",
+      "The subject name was read, but it does not look like a valid subject name.",
+      "The subject code was read with low confidence; check it."
+    ],
+    "quality": {
+      "blur": 467.6,
+      "brightness": 0.796,
+      "warnings": []
+    },
+    "rectification": {
+      "method": "markers",
+      "rotation_deg": 0,
+      "confidence": 0.952,
+      "flat_to_image": [
+        [
+          0.7765287364221698,
+          -0.19391033281470632,
+          486.7414669515877
+        ],
+        [
+          0.18333880137267555,
+          0.7450817400262991,
+          139.71166842332775
+        ],
+        [
+          2.454070006074821e-06,
+          -2.2262988816480124e-05,
+          1.0008595696158251
+        ]
+      ]
+    },
+    "fields": {
+      "roll_number": {
+        "value": "24126906",
+        "raw": "24126906",
+        "status": "ok",
+        "confidence": 0.724,
+        "method": "omr",
+        "box": [
+          869,
+          333,
+          1146,
+          679
+        ],
+        "crop_path": "sheets/8025f9b4891e/crops/roll_number.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "student_name": {
+        "value": "Hamza Tariq",
+        "raw": "Hamza Tariq",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          333,
+          253,
+          798,
+          303
+        ],
+        "crop_path": "sheets/8025f9b4891e/crops/student_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "father_name": {
+        "value": "Imran Saleem",
+        "raw": "Imran Saleem",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          333,
+          325,
+          798,
+          375
+        ],
+        "crop_path": "sheets/8025f9b4891e/crops/father_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "registration_number": {
+        "value": null,
+        "raw": "J0264CU-39375",
+        "status": "unreadable",
+        "confidence": 0.384,
+        "method": "easyocr",
+        "box": [
+          333,
+          397,
+          798,
+          447
+        ],
+        "crop_path": "sheets/8025f9b4891e/crops/registration_number.png",
+        "alternatives": [],
+        "issues": [
+          "The registration number was read, but it does not look like a valid registration number."
+        ],
+        "corrected_by_human": false
+      },
+      "class": {
+        "value": null,
+        "raw": null,
+        "status": "absent",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "semester": {
+        "value": "3rd",
+        "raw": "3rd",
+        "status": "ok",
+        "confidence": 0.87,
+        "method": "tesseract",
+        "box": [
+          333,
+          469,
+          798,
+          519
+        ],
+        "crop_path": "sheets/8025f9b4891e/crops/semester.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "section": {
+        "value": "A",
+        "raw": "A",
+        "status": "ok",
+        "confidence": 0.96,
+        "method": "tesseract",
+        "box": [
+          333,
+          541,
+          798,
+          591
+        ],
+        "crop_path": "sheets/8025f9b4891e/crops/section.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_name": {
+        "value": null,
+        "raw": "EN9lish",
+        "status": "unreadable",
+        "confidence": 0.0,
+        "method": "tesseract",
+        "box": [
+          333,
+          613,
+          798,
+          663
+        ],
+        "crop_path": "sheets/8025f9b4891e/crops/subject_name.png",
+        "alternatives": [],
+        "issues": [
+          "The subject name was read, but it does not look like a valid subject name."
+        ],
+        "corrected_by_human": false
+      },
+      "subject_code": {
+        "value": null,
+        "raw": "ENG-104",
+        "status": "ambiguous",
+        "confidence": 0.421,
+        "method": "easyocr",
+        "box": [
+          333,
+          685,
+          798,
+          735
+        ],
+        "crop_path": "sheets/8025f9b4891e/crops/subject_code.png",
+        "alternatives": [
+          "ENG-104"
+        ],
+        "issues": [
+          "The subject code was read with low confidence; check it."
+        ],
+        "corrected_by_human": false
+      },
+      "exam_date": {
+        "value": "2026-04-21",
+        "raw": "21/04/2026",
+        "status": "ok",
+        "confidence": 0.789,
+        "method": "easyocr",
+        "box": [
+          333,
+          757,
+          798,
+          808
+        ],
+        "crop_path": "sheets/8025f9b4891e/crops/exam_date.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      }
+    },
+    "other_fields": {},
+    "timings_ms": {
+      "quality": 23.5,
+      "rectify": 57.8,
+      "orientation": 1523.7,
+      "omr": 81.4,
+      "locate": 5404.3,
+      "cross_check": 38.1,
+      "total": 7141.0,
+      "validate": 12.2
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "sheet_id": "02d27a1d941d",
+    "source": {
+      "filename": "sheet_A_02.jpg",
+      "sha256": "02d27a1d941dca58cb8e0abf6f59d4435981fb93f856d56c3b2cd230e323327d",
+      "width": 1240,
+      "height": 1754,
+      "page_number": 1
+    },
+    "processed_at": "2026-12-23T09:43:53.687850Z",
+    "pipeline_version": "0.1.0",
+    "status": "review_required",
+    "review_reasons": [
+      "The subject code was read, but it does not look like a valid subject code."
+    ],
+    "quality": {
+      "blur": 2450.7,
+      "brightness": 0.996,
+      "warnings": []
+    },
+    "rectification": {
+      "method": "markers",
+      "rotation_deg": 0,
+      "confidence": 1.0,
+      "flat_to_image": [
+        [
+          0.9953810317497338,
+          -0.08688594025816206,
+          79.05057718416614
+        ],
+        [
+          0.08685401957268178,
+          0.9956955401800328,
+          -50.10221686027867
+        ],
+        [
+          5.857956156342244e-09,
+          -2.0062578936365813e-08,
+          1.0000015760033318
+        ]
+      ]
+    },
+    "fields": {
+      "roll_number": {
+        "value": "13137215",
+        "raw": "13137215",
+        "status": "ok",
+        "confidence": 0.686,
+        "method": "omr",
+        "box": [
+          869,
+          334,
+          1146,
+          678
+        ],
+        "crop_path": "sheets/02d27a1d941d/crops/roll_number.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "student_name": {
+        "value": "Ayesha Khan",
+        "raw": "Ayesha Khan",
+        "status": "ok",
+        "confidence": 0.735,
+        "method": "easyocr",
+        "box": [
+          333,
+          253,
+          798,
+          304
+        ],
+        "crop_path": "sheets/02d27a1d941d/crops/student_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "father_name": {
+        "value": "Abdul Rauf",
+        "raw": "Abdul Rauf",
+        "status": "ok",
+        "confidence": 0.903,
+        "method": "easyocr",
+        "box": [
+          333,
+          325,
+          798,
+          376
+        ],
+        "crop_path": "sheets/02d27a1d941d/crops/father_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "registration_number": {
+        "value": "2025-GCU-13419",
+        "raw": "2025-GCU-13419",
+        "status": "ok",
+        "confidence": 0.939,
+        "method": "easyocr",
+        "box": [
+          333,
+          397,
+          798,
+          448
+        ],
+        "crop_path": "sheets/02d27a1d941d/crops/registration_number.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "class": {
+        "value": null,
+        "raw": null,
+        "status": "absent",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "semester": {
+        "value": "6th",
+        "raw": "6th",
+        "status": "ok",
+        "confidence": 0.92,
+        "method": "tesseract",
+        "box": [
+          333,
+          469,
+          798,
+          520
+        ],
+        "crop_path": "sheets/02d27a1d941d/crops/semester.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "section": {
+        "value": "A",
+        "raw": "a",
+        "status": "ok",
+        "confidence": 0.85,
+        "method": "tesseract",
+        "box": [
+          333,
+          541,
+          798,
+          592
+        ],
+        "crop_path": "sheets/02d27a1d941d/crops/section.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_name": {
+        "value": "Physics",
+        "raw": "Physics",
+        "status": "ok",
+        "confidence": 0.96,
+        "method": "tesseract",
+        "box": [
+          333,
+          613,
+          798,
+          664
+        ],
+        "crop_path": "sheets/02d27a1d941d/crops/subject_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_code": {
+        "value": null,
+        "raw": "PHY-I0",
+        "status": "unreadable",
+        "confidence": 0.566,
+        "method": "easyocr",
+        "box": [
+          333,
+          685,
+          798,
+          736
+        ],
+        "crop_path": "sheets/02d27a1d941d/crops/subject_code.png",
+        "alternatives": [],
+        "issues": [
+          "Read a look-alike character in part 2; changed it to fit the format.",
+          "The subject code was read, but it does not look like a valid subject code."
+        ],
+        "corrected_by_human": false
+      },
+      "exam_date": {
+        "value": "2025-03-19",
+        "raw": "19/03/2025",
+        "status": "ok",
+        "confidence": 0.697,
+        "method": "easyocr",
+        "box": [
+          333,
+          757,
+          798,
+          808
+        ],
+        "crop_path": "sheets/02d27a1d941d/crops/exam_date.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      }
+    },
+    "other_fields": {},
+    "timings_ms": {
+      "quality": 33.7,
+      "rectify": 73.5,
+      "orientation": 1766.0,
+      "omr": 92.7,
+      "locate": 5721.7,
+      "cross_check": 28.5,
+      "total": 7726.6,
+      "validate": 10.5
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "sheet_id": "cd5251e66a8b",
+    "source": {
+      "filename": "sheet_A_01.jpg",
+      "sha256": "cd5251e66a8bcd3c71c4a3b2291a942e86b53490287720d91cb53c0ec1fa30ca",
+      "width": 1240,
+      "height": 1754,
+      "page_number": 1
+    },
+    "processed_at": "2026-12-23T09:43:45.808486Z",
+    "pipeline_version": "0.1.0",
+    "status": "reviewed",
+    "review_reasons": [
+      "The registration number was read with low confidence; check it."
+    ],
+    "quality": {
+      "blur": 3405.8,
+      "brightness": 1.0,
+      "warnings": []
+    },
+    "rectification": {
+      "method": "markers",
+      "rotation_deg": 0,
+      "confidence": 1.0,
+      "flat_to_image": [
+        [
+          0.9991848530022004,
+          -9.718384410412336e-06,
+          0.5009138096824959
+        ],
+        [
+          -3.0173551600538375e-06,
+          0.9994344791697591,
+          0.4798659475716608
+        ],
+        [
+          -4.842071214078281e-09,
+          -9.966081940533727e-09,
+          0.9999999927874337
+        ]
+      ]
+    },
+    "fields": {
+      "roll_number": {
+        "value": "06613186",
+        "raw": "06613186",
+        "status": "ok",
+        "confidence": 0.694,
+        "method": "omr",
+        "box": [
+          869,
+          334,
+          1145,
+          678
+        ],
+        "crop_path": "sheets/cd5251e66a8b/crops/roll_number.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "student_name": {
+        "value": "Muhammad Ali",
+        "raw": "Muhammad Ali",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          333,
+          253,
+          798,
+          303
+        ],
+        "crop_path": "sheets/cd5251e66a8b/crops/student_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "father_name": {
+        "value": "Sohail Abbas",
+        "raw": "Sohail Abbas",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          333,
+          325,
+          798,
+          376
+        ],
+        "crop_path": "sheets/cd5251e66a8b/crops/father_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "registration_number": {
+        "value": "2024-GCU-74115",
+        "raw": "2024-GCU-74115",
+        "status": "ok",
+        "confidence": 0.746,
+        "method": "easyocr",
+        "box": [
+          333,
+          397,
+          798,
+          448
+        ],
+        "crop_path": "sheets/cd5251e66a8b/crops/registration_number.png",
+        "alternatives": [
+          "2024-GCU-74115"
+        ],
+        "issues": [
+          "The registration number was read with low confidence; check it."
+        ],
+        "corrected_by_human": true
+      },
+      "class": {
+        "value": null,
+        "raw": null,
+        "status": "absent",
+        "confidence": 0.0,
+        "method": "locate",
+        "box": null,
+        "crop_path": null,
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "semester": {
+        "value": "7th",
+        "raw": "7th",
+        "status": "ok",
+        "confidence": 0.94,
+        "method": "tesseract",
+        "box": [
+          333,
+          469,
+          798,
+          520
+        ],
+        "crop_path": "sheets/cd5251e66a8b/crops/semester.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "section": {
+        "value": "A",
+        "raw": "A",
+        "status": "ok",
+        "confidence": 0.96,
+        "method": "tesseract",
+        "box": [
+          333,
+          541,
+          798,
+          592
+        ],
+        "crop_path": "sheets/cd5251e66a8b/crops/section.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_name": {
+        "value": "Mathematics",
+        "raw": "Mathematics",
+        "status": "ok",
+        "confidence": 0.96,
+        "method": "tesseract",
+        "box": [
+          333,
+          613,
+          798,
+          664
+        ],
+        "crop_path": "sheets/cd5251e66a8b/crops/subject_name.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "subject_code": {
+        "value": "MTH-201",
+        "raw": "MTH-201",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          333,
+          685,
+          798,
+          736
+        ],
+        "crop_path": "sheets/cd5251e66a8b/crops/subject_code.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      },
+      "exam_date": {
+        "value": "2024-11-08",
+        "raw": "08/11/2024",
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "easyocr",
+        "box": [
+          333,
+          757,
+          798,
+          808
+        ],
+        "crop_path": "sheets/cd5251e66a8b/crops/exam_date.png",
+        "alternatives": [],
+        "issues": [],
+        "corrected_by_human": false
+      }
+    },
+    "other_fields": {},
+    "timings_ms": {
+      "quality": 41.2,
+      "rectify": 45.6,
+      "orientation": 1853.4,
+      "omr": 74.0,
+      "locate": 17690.1,
+      "cross_check": 57.1,
+      "total": 19794.1,
+      "validate": 32.7
+    }
+  }
+]

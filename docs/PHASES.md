@@ -50,10 +50,10 @@ The order and the "done when" test for each phase are in `MASTER_PROMPT.md` sect
 - [x] App: Extract, Review queue, Records
 
 ## Phase 7: Final evaluation and submission
-- [ ] Freeze, tag, get approval, run test once
-- [ ] `REPORT.md`, `DEMO.md`, `README.md`
-- [ ] Every item in `MASTER_PROMPT.md` section 10
-- [ ] Full rehearsal of the demo
+- [x] Freeze, tag, get approval, run test once (tag `v0.1.0-final-eval`, run `20261223-154253-test`)
+- [x] `REPORT.md`, `DEMO.md`, `README.md`
+- [x] Every item in `MASTER_PROMPT.md` section 10 (checklist in `PROGRESS.md`)
+- [ ] Full rehearsal of the demo: the user, on the demo laptop
 
 ## Phase 8: Real-world hardening
 - [ ] Resume, timeouts, structured logs
