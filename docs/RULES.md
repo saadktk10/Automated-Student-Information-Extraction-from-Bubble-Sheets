@@ -38,3 +38,4 @@ Short on purpose, because it loads in every session. Reasons and details are in 
 ## Working with the user
 24. One phase at a time. Stop at the end and wait for "continue".
 25. Ask before anything that deletes the user's files, costs money, changes scope or sends data off the machine.
+26. After each phase is committed, push it to GitHub (`origin`, as `saadktk10`), then report. This is the user's standing approval for pushing code, not for sending sheets or student data anywhere (rules 11 and 13 still apply).

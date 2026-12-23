@@ -53,4 +53,4 @@ A student who will demonstrate and explain this work to their lead. Use short, p
 ## Git
 - Commit as `saadktk10` (set in this repo's local git config). Do not change it.
 - Never add Claude or any AI tool as author, co-author or contributor. No `Co-Authored-By` lines in commits or PR descriptions.
-- Push over SSH to `git@github.com:saadktk10/Automated-Student-Information-Extraction-from-Bubble-Sheets.git` (remote `origin`). Push only when the user asks.
+- Push over SSH to `git@github.com:saadktk10/Automated-Student-Information-Extraction-from-Bubble-Sheets.git` (remote `origin`). Push every finished phase right after its commit (RULES.md rule 26).
