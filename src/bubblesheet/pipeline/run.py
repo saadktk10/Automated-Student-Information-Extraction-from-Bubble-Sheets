@@ -1,7 +1,8 @@
 """Run the pipeline stages on one file: image in, record (and pictures for the reviewer) out.
 
 Built so far: intake -> quality -> rectify -> upright (Phase 2) -> ID bubbles (Phase 3) -> field
-location (Phase 4). Text is read in Phase 5, so records always ask for review until then.
+location (Phase 4) -> text reading and the written-roll cross-check (Phase 5). Format checks come in
+Phase 6, so records always ask for review until then.
 """
 
 from __future__ import annotations
@@ -15,7 +16,8 @@ from pathlib import Path
 import numpy as np
 
 from bubblesheet import __version__
-from bubblesheet.config import AppConfig
+from bubblesheet.config import AppConfig, Hint
+from bubblesheet.evaluation.metrics import to_iso_date
 from bubblesheet.models import (
     FieldResult,
     FieldStatus,
@@ -26,10 +28,10 @@ from bubblesheet.models import (
     Source,
 )
 from bubblesheet.ocr.base import Word
-from bubblesheet.pipeline import annotate, enhance, intake, locate, omr, quality, rectify
+from bubblesheet.pipeline import annotate, enhance, intake, locate, omr, quality, recognise, rectify
 from bubblesheet.pipeline.errors import EngineError, PipelineError
 
-NOT_BUILT = "Only the roll number is read so far; the other fields are found but not read yet."
+NOT_BUILT = "Values are read but not checked yet: format checks are built in Phase 6."
 NOT_READ = "Found on the page but not read yet: text reading is built in Phase 5."
 
 
@@ -39,6 +41,27 @@ class Engines:
     def __init__(self, cfg: AppConfig) -> None:
         self._cfg = cfg
         self._tesseract = None
+        self._others: dict[str, object] = {}
+
+    def preload(self) -> None:
+        """Load every engine the config uses now, so timings of the first sheet exclude loading."""
+        r = self._cfg.settings.recognise
+        for name in {*r.engine_for.values(), *r.second_for.values(), "tesseract"}:
+            self.get(name)
+
+    def get(self, name: str):
+        """An engine by name (easyocr, tesseract, trocr), loaded on first use."""
+        if name == "tesseract":
+            return self.tesseract
+        if name not in self._others:
+            if name == "easyocr":
+                from bubblesheet.ocr.easyocr_engine import EasyOcrEngine as Engine
+            elif name == "trocr":
+                from bubblesheet.ocr.trocr_engine import TrOcrEngine as Engine
+            else:
+                raise ValueError(f"unknown OCR engine {name!r}")
+            self._others[name] = Engine(self._cfg.settings.ocr)
+        return self._others[name]
 
     @property
     def tesseract(self):
@@ -158,6 +181,154 @@ def located_fields(located: locate.Located, cfg: AppConfig) -> tuple[dict[str, F
     return results, reasons
 
 
+def read_text_fields(
+    norm: np.ndarray, results: dict[str, FieldResult], located: locate.Located, cfg: AppConfig, engines
+) -> list[str]:
+    """Read every located text field in place of its "not read yet" entry. Returns review sentences."""
+    s = cfg.settings.recognise
+    reasons: list[str] = []
+    for name, result in list(results.items()):
+        where = located.fields.get(name)
+        if where is None or result.box is None:
+            continue
+        spec = cfg.fields.fields[name]
+        readable = name.replace("_", " ")
+        prepared = recognise.prepare(norm, result.box, s)
+        doubts = [i for i in result.issues if i != NOT_READ]
+        if prepared.empty:
+            reason = f"The {readable} box is empty."
+            results[name] = FieldResult(
+                status=FieldStatus.EMPTY, method="ink", box=result.box, issues=[reason, *doubts]
+            )
+            reasons.append(reason)
+            continue
+        try:
+            primary = engines.get(s.engine_for[spec.hint])
+            second_name = s.second_for.get(spec.hint)
+            second = engines.get(second_name) if second_name else None
+            reading = recognise.read(prepared.image, spec.hint.value, primary, second, s.agree_bonus)
+        except (RuntimeError, OSError) as exc:
+            reason = f"The {readable} could not be read ({type(exc).__name__} in the OCR engine)."
+            results[name] = FieldResult(
+                status=FieldStatus.UNREADABLE, method="ocr", box=result.box, issues=[reason]
+            )
+            reasons.append(reason)
+            continue
+        common = dict(
+            raw=reading.text or None,
+            method=reading.engine,
+            box=result.box,
+            confidence=round(float(np.clip(reading.confidence, 0, 1)), 3),
+            alternatives=reading.alternatives,
+        )
+        if not reading.text:
+            reason = f"The {readable} has writing that could not be read."
+            results[name] = FieldResult(status=FieldStatus.UNREADABLE, issues=[reason], **common)
+        elif doubts:  # where the value sits is unclear: keep the reading only as a suggestion
+            results[name] = FieldResult(status=FieldStatus.UNREADABLE, issues=doubts, **common)
+            continue  # the doubt sentence is already among the review reasons
+        elif reading.agreed is False:
+            reason = f"The two reading engines disagree on the {readable}; both readings are kept."
+            results[name] = FieldResult(status=FieldStatus.AMBIGUOUS, issues=[reason], **common)
+        elif spec.date_format:
+            iso = to_iso_date(reading.text, spec.date_format)
+            if iso is None:
+                reason = f"The {readable} was read but is not a real date."
+                results[name] = FieldResult(status=FieldStatus.UNREADABLE, issues=[reason], **common)
+            else:
+                results[name] = FieldResult(status=FieldStatus.OK, value=iso, **common)
+                continue
+        else:
+            results[name] = FieldResult(status=FieldStatus.OK, value=reading.text, **common)
+            continue
+        reasons.append(reason)
+    return reasons
+
+
+WRITTEN_DIFFERS = "The handwritten roll number does not match the bubbles; check it."
+WRITTEN_UNREAD = "The handwritten roll number could not be read, so it was not compared with the bubbles."
+WRITTEN_SUGGESTION = (
+    "The handwritten roll number is offered as a suggestion only; it was not used to "
+    "fill the blank or double column."
+)
+
+
+def cross_check_roll(roll: RollReading, norm: np.ndarray, located, cfg: AppConfig, engines) -> list[str]:
+    """Read the handwritten roll number (the write-in boxes above the grid, and layout B's written
+    field) and compare it with the bubbles. It can only flag the bubbles or be offered as a
+    suggestion: a missing bubble digit is never filled from it (rule 7)."""
+    if roll is None or roll.grid is None or roll.result is None:
+        return []
+    s = cfg.settings.recognise
+    grid, oc = roll.grid, cfg.settings.omr
+    pitch = float(grid.ys[1] - grid.ys[0])
+    pad = oc.box_pad * grid.radius
+    band = (
+        int(grid.xs[0] - pad),
+        int(grid.ys[0] - s.writein_from * pitch),
+        int(grid.xs[-1] + pad),
+        int(grid.ys[0] - s.writein_to * pitch),
+    )
+    # Box separators sit inside the band, so every long run there is a rule (rule_edge covers all of it)
+    boxes = s.model_copy(
+        update={"rule_min_h": s.writein_rule_min_h, "rule_min_w": s.writein_rule_min_w, "rule_edge": 1.0}
+    )
+    regions = [(band, boxes)]
+    if located is not None:
+        where = next(
+            (
+                w
+                for n, w in located.fields.items()
+                if cfg.fields.fields[n].cross_check_of == roll.name and not w.doubtful
+            ),
+            None,
+        )
+        if where is not None:
+            regions.append((where.value_box, s))
+    try:
+        engine = engines.get(s.engine_for[Hint.DIGITS])
+    except (RuntimeError, OSError):
+        return [WRITTEN_UNREAD]
+    written = []
+    failed = False
+    for box, settings in regions:
+        prepared = recognise.prepare(norm, box, settings)
+        if prepared.empty:
+            continue
+        try:
+            text, conf = engine.recognise(prepared.image, "digits")
+        except (RuntimeError, OSError):
+            failed = True
+            continue
+        digits = "".join(ch for ch in text if ch.isdigit())
+        if conf >= s.writein_min_conf and len(digits) == len(roll.result.raw):
+            written.append(digits)
+    if not written:
+        return [WRITTEN_UNREAD] if failed else []
+    field_now = roll.field
+    if field_now.status is FieldStatus.OK:
+        different = sorted({d for d in written if d != field_now.value})
+        if not different:
+            return []
+        roll.field = FieldResult(
+            status=FieldStatus.AMBIGUOUS,
+            raw=field_now.raw,
+            method="omr",
+            box=field_now.box,
+            confidence=field_now.confidence,
+            alternatives=different,
+            issues=[*field_now.issues, WRITTEN_DIFFERS],
+        )
+        return [WRITTEN_DIFFERS]
+    if not roll.result.complete:
+        suggestions = sorted(set(written))
+        roll.field = field_now.model_copy(
+            update={"alternatives": suggestions, "issues": [*field_now.issues, WRITTEN_SUGGESTION]}
+        )
+        return [WRITTEN_SUGGESTION]
+    return []
+
+
 def read_roll(
     norm: np.ndarray,
     words: list[Word],
@@ -272,6 +443,7 @@ def _process_page(page: intake.LoadedPage, cfg: AppConfig, engines: Engines) -> 
     try:
         located, layout = locate.locate(norm, circles, engines.block_words, cfg.fields, s.locate, s.omr)
         text_fields, locate_reasons = located_fields(located, cfg)
+        locate_reasons += read_text_fields(norm, text_fields, located, cfg, engines)
     except EngineError:
         located, layout = None, None
         failed = "Text reading failed, so the other fields were not located."
@@ -281,6 +453,8 @@ def _process_page(page: intake.LoadedPage, cfg: AppConfig, engines: Engines) -> 
         }
         locate_reasons = [failed]
     lap("locate")
+    cross_reasons = cross_check_roll(roll, norm, located, cfg, engines)
+    lap("cross_check")
     fields = {**({roll.name: roll.field} if roll else {}), **text_fields}
     images = {"flat": rect.flat, "omr": (norm * 255).astype(np.uint8)}
     debug: dict[str, object] = {}
@@ -306,6 +480,7 @@ def _process_page(page: intake.LoadedPage, cfg: AppConfig, engines: Engines) -> 
             *rect.issues,
             *qual.warnings,
             *(roll.reasons if roll else []),
+            *cross_reasons,
             *locate_reasons,
             NOT_BUILT,
         ],

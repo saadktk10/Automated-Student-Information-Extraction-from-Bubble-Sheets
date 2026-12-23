@@ -36,11 +36,11 @@ The order and the "done when" test for each phase are in `MASTER_PROMPT.md` sect
 - [x] Layout test: third layout through config only
 
 ## Phase 5: Read the text
-- [ ] Write-in digit cross-check for the roll number (moved from Phase 3, DECISIONS 47): flag a confident disagreement, offer the reading as a suggestion, never fill a digit
-- [ ] Engine adapters and fake engine
-- [ ] Line removal and blank detection
-- [ ] Engine comparison table
-- [ ] Engine choice per field type
+- [x] Write-in digit cross-check for the roll number (moved from Phase 3, DECISIONS 47): flag a confident disagreement, offer the reading as a suggestion, never fill a digit
+- [x] Engine adapters and fake engine
+- [x] Line removal and blank detection
+- [x] Engine comparison table
+- [x] Engine choice per field type
 
 ## Phase 6: Complete product
 - [ ] Validation and review reasons

@@ -3,15 +3,15 @@
 For the next person or Claude session. Keep it short enough to read in two minutes, and rewrite the first three sections at the end of every session.
 
 ## Current state
-- **Phase:** 4 built. Waiting for the user's "continue" to start Phase 5.
-- **Works:** `make check` (ruff + 166 fast tests), slow tests (`uv run pytest -m slow`, 12), `make eval`, `python -m bubblesheet.cli extract IMAGE [--json] [--annotate] [--debug]`, `scripts/{contact_sheet,annotate_dev,layout_test}.py`.
-- **Built:** Phases 1 to 3 (evaluator, flat page, roll number) and Phase 4 `pipeline/locate.py`: text lines read in one stacked Tesseract call, label matching, value regions, one-to-one assignment. Records hold the roll number and the box of every other field, each `unreadable` with "not read yet".
+- **Phase:** 5 built. Waiting for the user's "continue" to start Phase 6.
+- **Works:** `make check` (ruff + 192 fast tests), slow tests (`uv run pytest -m slow`, 14), `make eval`, `python -m bubblesheet.cli extract IMAGE [--json] [--annotate] [--debug]`, `scripts/{contact_sheet,annotate_dev,layout_test,compare_engines}.py`.
+- **Built:** Phases 1 to 3 (evaluator, flat page, roll number) and Phase 4 `pipeline/locate.py`: text lines read in one stacked Tesseract call, label matching, value regions, one-to-one assignment. Phase 5 reads every field (`pipeline/recognise.py`, `ocr/*_engine.py`) and cross-checks the handwritten roll number. Records hold values but always say "not checked yet" until Phase 6.
 - **Git:** commits as `saadktk10`, no AI co-author lines; pushed over SSH to `github.com:saadktk10/...` (public). Push only when the user asks.
-- **Measured so far:** 24/24 pages flat and upright; roll number 19/19, refusals 5/5; field detection 213/216; about 2.3 s per sheet. See `PROGRESS.md`.
+- **Measured so far:** pages 24/24; roll 19/19, refusals 5/5; detection 213/216; student names 16/24, CER printed 14.8%, handwritten 32.8%; 6.4 s per sheet. See `PROGRESS.md`.
 - **Watch:** OMR rules use the fill score minus the grid median, at 0.10 (not the spec's raw 0.25; DECISIONS 42). A roll reading is trusted only with a roll label beside the grid (DECISIONS 49). A `doubtful` field location (DECISIONS 60) must never be read as `ok` in Phase 5.
 
 ## Next action
-Phase 5: OCR adapters behind one interface (EasyOCR, Tesseract with character limits, TrOCR) plus a fake engine; remove rules and the label from each value crop; ink measure for `empty` (set `recognise.ink_empty_max` from dev); compare the three engines on the labelled boxes (printed and handwritten, by field type); choose an engine per field type; the write-in roll cross-check. Done when the comparison table with CER is in `REPORT.md`. Watch TrOCR's invented trailing digits (trim crops to the ink).
+Phase 6: `validate.py` (trim, normalise, look-alike swaps only where the format fixes the type, format checks from `fields.yaml`, calendar dates, cross-checks, confidence thresholds chosen from dev as in EVALUATION.md), review reasons, then remove the "not checked yet" hold; SQLite storage with corrections kept; CSV/JSON/XLSX export (leading zeros, formula protection); batch mode; the Streamlit app. Watch: 40 wrong `ok` values on dev today (registration 11, subject code 9...) must become review, not silent errors.
 
 ## Open questions
 
@@ -38,6 +38,12 @@ Answered: the demo runs on the user's laptop, AMD Ryzen 5 7430U, 7.4 GB RAM, no 
 
 ## Session log
 Newest first. Three to five lines each.
+
+### 2026-12-23, Phase 5
+Done: EasyOCR, Tesseract, TrOCR and fake engines; crop cleaning and blank detection; engine comparison (REPORT section 6) and choice; reading in the pipeline; written-roll cross-check; 27 new tests.
+Measured: names 16/24 and 11/23, CER printed 14.8%, handwritten 32.8%, silent 0/24; make check 192 passed, slow 14.
+Problems: name charset lacked the space; quoted Tesseract limits were ignored on Windows; line erasing could erase a tall "1"; thin strokes vanished in speck removal. All fixed test-first.
+Next: Phase 6 on "continue".
 
 ### 2026-12-23, Phase 4
 Done: locate stage (layout from rules, stacked text-line OCR, label matching, regions, assignment), annotated images, layout test; 20 new tests.

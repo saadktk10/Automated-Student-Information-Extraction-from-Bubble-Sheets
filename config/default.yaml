@@ -58,6 +58,17 @@ ocr:
   tesseract_cmd: "C:/Program Files/Tesseract-OCR/tesseract.exe"   # override with env TESSERACT_CMD
   trocr_model: models/trocr-base-handwritten   # local copy of microsoft/trocr-base-handwritten (relative to repo root)
   easyocr_languages: [en]
+  easyocr_model_dir: null     # null: EasyOCR's own folder (~/.EasyOCR/model), filled by `make models`
+  max_new_tokens: 32          # TrOCR: longest reading, in tokens
+  # Characters each kind of field may contain, given to Tesseract and EasyOCR (TrOCR cannot be limited).
+  # null: no limit. Names keep the space: without it EasyOCR joined every dev name into one word.
+  # Tesseract gets no limit for a set with a space (it cannot be passed on Windows; see tesseract_engine).
+  charset:
+    name: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz .'-"
+    digits: "0123456789"
+    code: "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-"
+    date: "0123456789/"
+    text: null
 omr:
   # Both rules apply to the fill score minus the grid's median score (the empty-bubble level on this
   # sheet; at most 10% of ID bubbles are filled). Raw scores of empty bubbles reached 0.26 on a blurry
@@ -116,13 +127,35 @@ locate:
   underline_value_h: 0.03     # height of the writing area above an underline, share of the page height
   margin: 0.05                # page margin, share of the width
 recognise:
-  ink_empty_max: null         # set from dev data in Phase 5
+  ink_empty_max: 0.0005       # ink share at or below this is an empty box. Dev: empty 0.0 (3 boxes), smallest writing 0.002 (one letter)
+  ink_level: 0.6              # darker than this share of the paper counts as ink in a value crop
+  rule_min_w: 0.15            # horizontal runs this share of the crop width can be rules (photos break underlines)...
+  rule_min_h: 0.8             # ...and vertical runs this share of the crop height,
+  rule_edge: 0.2              # but only at the crop's edge (this share of its height) where borders and
+  rule_span: 0.6              # underlines sit, or spanning this share of its width. Inside, it is writing
+  rule_grow: 3                # pixels around an erased rule also erased (anti-aliased edges)
+  keep_grow: 5                # pixels around the ink kept from the page's gray image
+  speck_max: 6                # ink blobs smaller than this many pixels are noise
+  text_height: 48             # crops are enlarged so the writing is at least this many pixels high
+  margin: 0.25                # white border around a crop, share of its height
+  writein_from: 1.95          # write-in roll digits: band from 1.95 to 0.75 bubble-row spacings above
+  writein_to: 0.75            # row 0 (dev: box edges at 0.85 and 1.85 on all three layouts)
+  writein_rule_min_h: 0.6     # vertical runs this share of the band are box separators, not digits
+  writein_rule_min_w: 0.08    # horizontal runs this share of the band are box edges (a box is about 0.11 wide)
+  agree_bonus: 0.1            # confidence added when the second engine reads the same text
+  writein_min_conf: 0.9       # a written reading this confident can flag the bubbles. Dev band: correct 13/24 (lowest 0.64), wrong up to 0.87
+  # Chosen in Phase 5 from scripts/compare_engines.py on dev (exact readings, printed + handwritten):
+  # name EasyOCR 34/47 (TrOCR 34/47, Tesseract 22/47); code EasyOCR 27/48 (Tesseract 22/48);
+  # date EasyOCR 21/24 (Tesseract 18/24); text Tesseract 49/70 (EasyOCR 49/70, higher CER); digits EasyOCR 6/8
+  # (TrOCR 8/8 but 50 times slower; digits are only the written-roll cross-check).
   engine_for:
     name: easyocr
-    digits: tesseract
+    digits: easyocr
     code: easyocr
-    date: tesseract
-    text: easyocr
+    date: easyocr
+    text: tesseract
+  second_for:
+    name: trocr               # names: a second reading; disagreement keeps both and asks for review
 review:
   min_confidence: {}          # set per field and engine from dev data in Phase 6
 batch:

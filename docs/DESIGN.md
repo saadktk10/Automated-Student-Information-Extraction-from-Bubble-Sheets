@@ -57,7 +57,7 @@ Built in Phase 1 (`src/bubblesheet/models.py`). Two more checks beyond the one a
 | `locate` | `find_fields(words, lines, fields_cfg)` | `dict[str, Region]`: label box, value box, score |
 | `omr` | `find_id_grid(gray, words, cfg)` | `Grid` or `None` |
 | `omr` | `decode(gray, grid, cfg)` | `OmrResult`: digits, scores per column, issues |
-| `recognise` | `read_field(name, crop, cfg)` | `Reading`: text, confidence, engine, alternatives |
+| `recognise` | `prepare(norm, box, cfg)`, then `read(crop, hint, primary, second, agree_bonus)` | `Prepared` (clean crop, ink, empty); `Reading`: text, confidence, engine, alternatives, agreed |
 | `validate` | `check_field(name, reading, cfg)` | `FieldResult` |
 | `validate` | `review_reasons(record, cfg)` | `list[str]` |
 | `annotate` | `draw(flat, record)` | Annotated image |
@@ -131,6 +131,12 @@ As built in Phase 3 (`pipeline/omr.py`, `pipeline/enhance.py`):
 - Measure ink after removing the box border and underline. A leftover line looks like writing.
 - Add a small white margin around crops and scale up small text before OCR.
 - Tesseract character limits: digits for roll numbers, digits and `/` for dates, capitals with digits and `-` for codes.
+
+As built in Phase 5 (`pipeline/recognise.py`, `ocr/*_engine.py`, settings under `ocr` and `recognise`):
+- **Engines:** `EasyOcrEngine` (recognition only, the whole crop as one line, downloads off), `TesseractEngine.recognise` (`--psm 7`), `TrOcrEngine` (local copy in `models/`), and `ocr/fake.py` for tests. Each kind of field has a character set (`ocr.charset`) given to Tesseract (whitelist, unquoted and without the space, because pytesseract on Windows keeps quotes inside the option) and EasyOCR (allowlist, with the space); TrOCR cannot be limited. `Engines.preload()` loads the configured engines before timing. `Engines.get(name)` loads each once per process.
+- **Crop:** cut from the darkness-normalised page; ink is below `ink_level`; horizontal runs of `rule_min_w` and vertical runs of `rule_min_h` of the crop are rules and are erased, but only at the crop's edge (`rule_edge` of its height) or, for horizontal runs, spanning `rule_span` of its width, so a tall "1" or a dash inside the crop stays (Phase 5 review); ink blobs under `speck_max` pixels are noise (removed by size, because removing by thickness erased one-pixel pen strokes; found by a test). Ink share at or below `ink_empty_max` is `empty`. Otherwise the crop is trimmed to the ink, kept in gray, enlarged to `text_height` and given a white `margin`.
+- **Statuses:** empty box gives `empty` and a sentence; no text from the engine gives `unreadable`; a doubtful location (Phase 4) keeps the reading in `raw` but stays `unreadable`; two engines that disagree (`second_for`), or a second engine that reads nothing, give `ambiguous` with both readings; agreement adds `agree_bonus` to the confidence; a date is stored as ISO in `value` with the text in `raw`, and an impossible date is `unreadable`. Names are only trimmed, never corrected.
+- **Written roll cross-check (`run.cross_check_roll`):** reads the band `writein_from..writein_to` bubble-row spacings above row 0 (box separators erased with `writein_rule_min_h`) and layout B's written-roll field, with the digits engine. Only a reading of the right length at `writein_min_conf` or more counts. If the bubbles gave a number and a written reading differs, the roll number becomes `ambiguous` with the written reading as an alternative. If a column was blank or double, the written reading is offered as a suggestion only. A digit is never filled from it (rule 7).
 
 ### Validate
 - Order: trim, normalise, allowed look-alike swaps, format check, cross-check, confidence.

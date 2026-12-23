@@ -105,6 +105,7 @@ def evaluate(
             from bubblesheet.pipeline.run import run as run_pipeline
 
             engines = Engines(cfg)
+            engines.preload()  # time per sheet excludes model loading (MASTER_PROMPT section 7)
 
             def run(path):
                 return run_pipeline(path, cfg, engines)[0].record

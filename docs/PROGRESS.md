@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 4, built, waiting for the user's "continue"
+**Current phase:** 5, built, waiting for the user's "continue"
 **Last updated:** 2026-12-23
 
 | Phase | Status | Key result | Commit |
@@ -10,7 +10,7 @@
 | 2 Flat page | Done | 24/24 dev pages flat and upright; corner error median 0.69 px, max 2.14 px (limit 8); 2.0 s per sheet | see `git log` |
 | 3 Roll number demo | Done | Roll number 19/19 on single-mark sheets, 5/5 blank or double refused; the ID grid found on all 24 is the real one (IoU 0.72 to 0.74 with the labelled box) | see `git log` |
 | 4 Find the fields | Done | Field detection 213/216 (98.6%, target 95%): A 72/72, B 72/72, C 69/72; the 3 misses are flagged, not silent. Layout test: C 16/64 without its label words, 69/72 with them, A and B unchanged | see `git log` |
-| 5 Read the text | Not started | | |
+| 5 Read the text | Done | Engine comparison in REPORT section 6; engines chosen per field type. Dev: student name 16/24, father 11/23, CER printed 14.8%, handwritten 32.8%, silent errors 0/24 (records still held for review) | see `git log` |
 | 6 Complete product | Not started | | |
 | 7 Final evaluation | Not started | | |
 | 8 Hardening | Not started | | |
@@ -91,6 +91,21 @@ Rerun with `make eval`, `uv run python scripts/annotate_dev.py` (annotated pages
 
 Label reading tried on dev (labels found of 200): page OCR psm 3 179, psm 11 140, both merged 190, page at 2x 186; stacked text lines 192, and 197/200 value boxes once matched.
 
+## Phase 5 measurements
+Rerun with `uv run python scripts/compare_engines.py` (table in `docs/REPORT.md` section 6) and `make eval`.
+
+| Check | Result |
+|---|---|
+| Engines chosen | name EasyOCR + TrOCR second reading, code EasyOCR, date EasyOCR, text Tesseract, digits EasyOCR |
+| Student name / father name exact | 16/24 / 11/23; every other name refused (engines disagreed), none wrong |
+| Roll number / refusals | 19/19 / 5/5 |
+| CER printed / handwritten (final values) | 14.8% (122/822) / 32.8% (268/816) |
+| Wrong values still marked `ok` | registration 11, subject code 9, subject 6, semester 5, section 5, class 3, date 1: Phase 6 format checks must catch them |
+| Empty boxes | 3 dev boxes: ink 0.0 after rules are erased; smallest writing 0.002; threshold 0.0005 |
+| Written roll (write-in band) | 13/24 read right; used only at confidence 0.9 or more (wrong readings reached 0.87); no false flags on dev |
+| Silent errors | 0/24, because every record still says "not checked yet" |
+| Time per sheet | mean 6.4 s with models preloaded (TrOCR's second reading of names is about 3.5 s) |
+
 ## Dev metrics over time
 Add a row after each `make eval` of the real pipeline. Use counts, such as 19/19.
 
@@ -99,6 +114,7 @@ Add a row after each `make eval` of the real pipeline. Use counts, such as 19/19
 | 2026-12-23 | Phase 2 | 24/24 | 0/19 (not built) | 0/5 (not built) | 0/216 (not built) | n/a | n/a | 0/24 (all flagged) |
 | 2026-12-23 | Phase 3 | 24/24 | 19/19 | 5/5 | 24/216 (roll grid only) | n/a | n/a | 0/24 (all flagged) |
 | 2026-12-23 | Phase 4 | 24/24 | 19/19 | 5/5 | 213/216 | n/a | n/a | 0/24 (all flagged) |
+| 2026-12-23 | Phase 5 | 24/24 | 19/19 | 5/5 | 213/216 | 14.8% (122/822) | 32.8% (268/816) | 0/24 (all flagged) |
 
 ## Known problems
 
@@ -108,3 +124,5 @@ Add a row after each `make eval` of the real pipeline. Use counts, such as 19/19
 | TrOCR adds made-up digits after a name, probably from the empty space right of the writing | A_01, A_03 smoke crops | Phase 5: trim crops to the ink before TrOCR, then measure |
 | Windows Application Control blocks the `bubblesheet.exe` launcher each time uv rebuilds it | n/a | Run `uv run python -m bubblesheet.cli ...`; the Makefile does |
 | `make models` checks only that files exist, not their hashes | n/a | Phase 8: verify SHA-256 after download |
+| Look-alike characters in codes (`I`/`1`, `O`/`0`, `S`/`5`) and junk on dark C photos | registration, subject code | Phase 6: format checks, swaps only where the format fixes the character type |
+| Handwritten free text (semester, class, section) is weak for every engine: CER about 50% | short fields | Phase 6 one_of lists and patterns turn these into review, not wrong values |

@@ -113,6 +113,9 @@ class OcrCfg(_Strict):
     tesseract_cmd: str | None = None
     trocr_model: str
     easyocr_languages: list[str] = Field(min_length=1)
+    easyocr_model_dir: str | None = None
+    max_new_tokens: int = Field(gt=0)
+    charset: dict[str, str | None]
 
 
 class OmrCfg(_Strict):
@@ -182,7 +185,25 @@ class LocateCfg(_Strict):
 
 class RecogniseCfg(_Strict):
     ink_empty_max: float | None = None
+    ink_level: float = Field(gt=0, lt=1)
+    rule_min_w: float = Field(gt=0, le=1)
+    rule_min_h: float = Field(gt=0, le=1)
+    rule_edge: float = Field(ge=0)
+    rule_span: float = Field(gt=0, le=1)
+    rule_grow: int = Field(ge=1)
+    keep_grow: int = Field(ge=1)
+    agree_bonus: float = Field(ge=0, le=1)
+    speck_max: int = Field(ge=0)
+    text_height: int = Field(gt=0)
+    margin: float = Field(ge=0)
     engine_for: dict[Hint, Literal["easyocr", "tesseract", "trocr"]]
+    # A second engine per kind of field: agreement raises confidence, disagreement keeps both readings
+    second_for: dict[Hint, Literal["easyocr", "tesseract", "trocr"]] = Field(default_factory=dict)
+    writein_from: float = Field(gt=0)  # write-in roll boxes: from this many row spacings above row 0...
+    writein_to: float = Field(ge=0)  # ...to this many
+    writein_rule_min_h: float = Field(gt=0, le=1)  # box separators: vertical runs this share of the band
+    writein_rule_min_w: float = Field(gt=0, le=1)  # box edges: horizontal runs this share of the band
+    writein_min_conf: float = Field(ge=0, le=1)  # a written roll reading counts as confident from here
 
 
 class ReviewCfg(_Strict):
