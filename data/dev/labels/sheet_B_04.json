@@ -1,0 +1,192 @@
+{
+  "file": "images/sheet_B_04.jpg",
+  "clean_file": "clean/sheet_B_04.png",
+  "sheet_id": "sheet_B_04",
+  "layout": "B",
+  "capture": "photo_dark",
+  "writing": "printed",
+  "field_modes": {
+    "student_name": "print",
+    "father_name": "print",
+    "roll_number": "print",
+    "registration_number": "print",
+    "section": "print",
+    "subject_name": "print",
+    "subject_code": "print",
+    "exam_date": "print",
+    "semester": "print"
+  },
+  "ground_truth": {
+    "student_name": "Amna Yousaf",
+    "father_name": "Riaz Ahmed",
+    "roll_number": "05541025",
+    "registration_number": "2026-FAST-03851",
+    "section": "C",
+    "subject_name": "Pakistan Studies",
+    "subject_code": "PST-100",
+    "exam_date": "25/02/2026",
+    "semester": "2nd",
+    "class": null
+  },
+  "omr": {
+    "field": "roll_number",
+    "column_marks": [
+      [
+        0
+      ],
+      [
+        5
+      ],
+      [
+        5
+      ],
+      [
+        4
+      ],
+      [
+        1
+      ],
+      [
+        0
+      ],
+      [
+        2
+      ],
+      [
+        5
+      ]
+    ],
+    "decoded": "05541025",
+    "condition": "normal"
+  },
+  "expected_review": true,
+  "empty_fields": [],
+  "field_boxes_clean": {
+    "student_name": {
+      "label": "Name of Candidate",
+      "label_text": "Name of Candidate",
+      "box": [
+        114,
+        266,
+        626,
+        322
+      ]
+    },
+    "father_name": {
+      "label": "Father / Guardian Name",
+      "label_text": "Father / Guardian Name",
+      "box": [
+        634,
+        266,
+        1146,
+        322
+      ]
+    },
+    "registration_number": {
+      "label": "Registration #",
+      "label_text": "Registration #",
+      "box": [
+        114,
+        352,
+        626,
+        408
+      ]
+    },
+    "roll_number_written": {
+      "label": "Roll # (in words/digits)",
+      "label_text": "Roll # (in words/digits)",
+      "box": [
+        634,
+        352,
+        1146,
+        408
+      ]
+    },
+    "semester": {
+      "label": "Semester",
+      "label_text": "Semester",
+      "box": [
+        114,
+        438,
+        626,
+        494
+      ]
+    },
+    "section": {
+      "label": "Section",
+      "label_text": "Section",
+      "box": [
+        634,
+        438,
+        1146,
+        494
+      ]
+    },
+    "subject_name": {
+      "label": "Paper / Subject",
+      "label_text": "Paper / Subject",
+      "box": [
+        114,
+        524,
+        626,
+        580
+      ]
+    },
+    "subject_code": {
+      "label": "Paper Code",
+      "label_text": "Paper Code",
+      "box": [
+        634,
+        524,
+        1146,
+        580
+      ]
+    },
+    "exam_date": {
+      "label": "Date of Exam",
+      "label_text": "Date of Exam",
+      "box": [
+        114,
+        610,
+        626,
+        666
+      ]
+    },
+    "roll_number": {
+      "label": "ROLL NO. (fill bubbles)",
+      "label_text": "ROLL NO.",
+      "box": [
+        154,
+        716,
+        460,
+        1142
+      ],
+      "type": "omr"
+    }
+  },
+  "ignore_regions_clean": {
+    "mcq_answers": [
+      510,
+      740,
+      1060,
+      1510
+    ]
+  },
+  "clean_to_image_homography": [
+    [
+      0.8347274023945389,
+      0.07819462602264383,
+      129.93002319335938
+    ],
+    [
+      -0.07126284656225366,
+      0.8445595146815018,
+      359.496826171875
+    ],
+    [
+      -1.5065090405195728e-06,
+      3.650250997148822e-05,
+      1.0
+    ]
+  ]
+}

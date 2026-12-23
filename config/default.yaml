@@ -1,0 +1,34 @@
+# Thresholds, paths and engine choices. No pixel positions for fields live here.
+# Values marked "set from dev" are filled in by the phase that measures them.
+
+page:
+  width: 1240
+  height: 1754
+intake:
+  max_file_mb: 25
+  max_megapixels: 60
+ocr:
+  device: cpu                 # "auto" would use a GPU if one exists; this laptop has none
+  tesseract_cmd: "C:/Program Files/Tesseract-OCR/tesseract.exe"   # override with env TESSERACT_CMD
+  trocr_model: models/trocr-base-handwritten   # local copy of microsoft/trocr-base-handwritten (relative to repo root)
+  easyocr_languages: [en]
+omr:
+  filled_min: 0.25            # below this the column counts as blank
+  second_mark_max: 0.25       # second-highest at or above this means a double mark
+  expected_rows: 10
+recognise:
+  ink_empty_max: null         # set from dev data in Phase 5
+  engine_for:
+    name: easyocr
+    digits: tesseract
+    code: easyocr
+    date: tesseract
+    text: easyocr
+review:
+  min_confidence: {}          # set per field and engine from dev data in Phase 6
+batch:
+  workers: 1                  # 7.4 GB RAM: each worker loads its own OCR models
+  sheet_timeout_s: 120
+storage:
+  root: outputs
+  retention_days: null        # null keeps records until deleted

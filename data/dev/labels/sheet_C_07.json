@@ -1,0 +1,182 @@
+{
+  "file": "images/sheet_C_07.jpg",
+  "clean_file": "clean/sheet_C_07.png",
+  "sheet_id": "sheet_C_07",
+  "layout": "C",
+  "capture": "photo",
+  "writing": "printed",
+  "field_modes": {
+    "student_name": "print",
+    "father_name": "print",
+    "roll_number": "print",
+    "registration_number": "print",
+    "section": "print",
+    "subject_name": "print",
+    "subject_code": "print",
+    "exam_date": "print",
+    "class": "print"
+  },
+  "ground_truth": {
+    "student_name": "Taha Rehman",
+    "father_name": "Yousaf Khan",
+    "roll_number": "25425556",
+    "registration_number": "2024-FAST-79287",
+    "section": "B",
+    "subject_name": "Physics",
+    "subject_code": "PHY-101",
+    "exam_date": "05/03/2024",
+    "class": "11th",
+    "semester": null
+  },
+  "omr": {
+    "field": "roll_number",
+    "column_marks": [
+      [
+        2
+      ],
+      [
+        5
+      ],
+      [
+        4
+      ],
+      [
+        2
+      ],
+      [
+        5
+      ],
+      [
+        5
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ]
+    ],
+    "decoded": "25425556",
+    "condition": "normal"
+  },
+  "expected_review": false,
+  "empty_fields": [],
+  "field_boxes_clean": {
+    "roll_number": {
+      "label": "Seat / Roll No.",
+      "label_text": "Seat / Roll No.",
+      "box": [
+        124,
+        246,
+        414,
+        650
+      ],
+      "type": "omr"
+    },
+    "student_name": {
+      "label": "Candidate:",
+      "label_text": "Candidate:",
+      "box": [
+        601,
+        276,
+        1130,
+        330
+      ]
+    },
+    "father_name": {
+      "label": "S/O, D/O:",
+      "label_text": "S/O, D/O:",
+      "box": [
+        583,
+        342,
+        1130,
+        396
+      ]
+    },
+    "class": {
+      "label": "Class:",
+      "label_text": "Class:",
+      "box": [
+        546,
+        408,
+        1130,
+        462
+      ]
+    },
+    "section": {
+      "label": "Sec:",
+      "label_text": "Sec:",
+      "box": [
+        527,
+        474,
+        1130,
+        528
+      ]
+    },
+    "registration_number": {
+      "label": "Reg. No:",
+      "label_text": "Reg. No:",
+      "box": [
+        577,
+        540,
+        1130,
+        594
+      ]
+    },
+    "subject_name": {
+      "label": "Subject:",
+      "label_text": "Subject:",
+      "box": [
+        571,
+        606,
+        1130,
+        660
+      ]
+    },
+    "subject_code": {
+      "label": "Code:",
+      "label_text": "Code:",
+      "box": [
+        544,
+        672,
+        1130,
+        726
+      ]
+    },
+    "exam_date": {
+      "label": "Date:",
+      "label_text": "Date:",
+      "box": [
+        540,
+        738,
+        1130,
+        792
+      ]
+    }
+  },
+  "ignore_regions_clean": {
+    "mcq_answers": [
+      110,
+      880,
+      1200,
+      1620
+    ]
+  },
+  "clean_to_image_homography": [
+    [
+      0.8031858842257783,
+      -0.01589415776836929,
+      209.82554626464844
+    ],
+    [
+      -0.02539816431238218,
+      0.7663644310862204,
+      207.50405883789062
+    ],
+    [
+      -6.014300335793653e-05,
+      -2.326966059429046e-05,
+      1.0
+    ]
+  ]
+}

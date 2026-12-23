@@ -1,0 +1,180 @@
+{
+  "file": "images/sheet_A_07.jpg",
+  "clean_file": "clean/sheet_A_07.png",
+  "sheet_id": "sheet_A_07",
+  "layout": "A",
+  "capture": "photo",
+  "writing": "printed",
+  "field_modes": {
+    "student_name": "print",
+    "father_name": "print",
+    "roll_number": "print",
+    "registration_number": "print",
+    "section": "print",
+    "subject_name": "print",
+    "subject_code": "print",
+    "exam_date": "print",
+    "semester": "print"
+  },
+  "ground_truth": {
+    "student_name": "Bilal Ahmed",
+    "father_name": "Rashid Ali",
+    "roll_number": "18896929",
+    "registration_number": "2025-GCU-27852",
+    "section": "D",
+    "subject_name": "Physics",
+    "subject_code": "PHY-101",
+    "exam_date": "22/11/2025",
+    "semester": "3rd",
+    "class": null
+  },
+  "omr": {
+    "field": "roll_number",
+    "column_marks": [
+      [
+        1
+      ],
+      [],
+      [
+        8
+      ],
+      [
+        9
+      ],
+      [
+        6
+      ],
+      [
+        9
+      ],
+      [
+        2
+      ],
+      [
+        9
+      ]
+    ],
+    "decoded": "1?896929",
+    "condition": "blank"
+  },
+  "expected_review": true,
+  "empty_fields": [],
+  "field_boxes_clean": {
+    "student_name": {
+      "label": "Student Name",
+      "label_text": "Student Name",
+      "box": [
+        330,
+        250,
+        800,
+        306
+      ]
+    },
+    "father_name": {
+      "label": "Father's Name",
+      "label_text": "Father's Name",
+      "box": [
+        330,
+        322,
+        800,
+        378
+      ]
+    },
+    "registration_number": {
+      "label": "Registration No.",
+      "label_text": "Registration No.",
+      "box": [
+        330,
+        394,
+        800,
+        450
+      ]
+    },
+    "semester": {
+      "label": "Semester",
+      "label_text": "Semester",
+      "box": [
+        330,
+        466,
+        800,
+        522
+      ]
+    },
+    "section": {
+      "label": "Section",
+      "label_text": "Section",
+      "box": [
+        330,
+        538,
+        800,
+        594
+      ]
+    },
+    "subject_name": {
+      "label": "Subject",
+      "label_text": "Subject",
+      "box": [
+        330,
+        610,
+        800,
+        666
+      ]
+    },
+    "subject_code": {
+      "label": "Subject Code",
+      "label_text": "Subject Code",
+      "box": [
+        330,
+        682,
+        800,
+        738
+      ]
+    },
+    "exam_date": {
+      "label": "Exam Date",
+      "label_text": "Exam Date",
+      "box": [
+        330,
+        754,
+        800,
+        810
+      ]
+    },
+    "roll_number": {
+      "label": "ROLL NUMBER",
+      "label_text": "ROLL NUMBER",
+      "box": [
+        854,
+        256,
+        1160,
+        682
+      ],
+      "type": "omr"
+    }
+  },
+  "ignore_regions_clean": {
+    "mcq_answers": [
+      110,
+      940,
+      1200,
+      1560
+    ]
+  },
+  "clean_to_image_homography": [
+    [
+      0.9087220099320893,
+      -0.14350991488284887,
+      283.8512268066406
+    ],
+    [
+      0.14050414069518533,
+      0.8865673347216471,
+      137.9077606201172
+    ],
+    [
+      -2.8100936228509203e-05,
+      2.8660190937326524e-05,
+      1.0
+    ]
+  ]
+}

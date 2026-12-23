@@ -1,0 +1,46 @@
+# Bubble Sheet Student Information Extraction
+
+Reads student details from scanned or photographed bubble sheets and returns one structured record per sheet. Doubtful values go to a person for review. MCQ answers are never read or graded.
+
+**Status:** Phase 0 (environment, dataset split, test-split guard) built. See `docs/PROGRESS.md`.
+
+## Build it with Claude Code
+1. Put `bubble_sheet_dataset.zip` in this folder, if it is not here already.
+2. Open Claude Code in this folder and type:
+
+   `Read MASTER_PROMPT.md and follow it. Start with Phase 0 only.`
+
+3. Check the results after each phase, then type `continue`.
+4. Before the final test in Phase 7, create an empty file named `.final_eval_approved` yourself.
+
+In a new session, type: `Read docs/HANDOVER.md and continue from there.`
+
+## Documents
+
+| File | Contents |
+|---|---|
+| `MASTER_PROMPT.md` | Full specification and build phases |
+| `AGENTS.md`, `CLAUDE.md` | Instructions that Claude loads |
+| `docs/RULES.md` | Rules that are never broken |
+| `docs/ARCHITECTURE.md`, `docs/DESIGN.md`, `docs/UI.md` | How it is built |
+| `docs/DATA.md`, `docs/EVALUATION.md`, `docs/TESTING.md` | Data, scoring, tests |
+| `docs/SECURITY.md`, `docs/OPERATIONS.md` | Safe and daily use |
+| `docs/PHASES.md`, `docs/PROGRESS.md`, `docs/DECISIONS.md`, `docs/HANDOVER.md` | Project tracking |
+| `docs/REPORT.md`, `docs/DEMO.md` | Submission, filled in during Phase 7 |
+| `docs/API.md` | Later backend, on hold |
+| `docs/GLOSSARY.md` | Terms in plain language |
+
+## Install and run
+Claude completes this section as the phases are built.
+
+### One-time setup (Windows)
+1. Install the tools: `winget install Git.Git UB-Mannheim.TesseractOCR ezwinports.make astral-sh.uv`
+2. Install the Python packages at the locked versions: `make setup` (or `uv sync --frozen`). uv downloads Python 3.12 if needed.
+3. Download the OCR models once (about 1.4 GB, resumes after a dropped connection): `make models`
+4. Unpack the dataset into `data/dev/` and `data/test_locked/`: `make unpack`
+5. Check that everything works: `make check` (lint and fast tests) and `make smoke` (each OCR engine reads one dev crop, offline).
+
+Tesseract's location is set in `config/default.yaml` (`ocr.tesseract_cmd`). Set the `TESSERACT_CMD` environment variable to override it.
+
+### Status by phase
+- Phase 0: environment, dataset split, test-split guard, OCR smoke test. The pipeline does not exist yet.

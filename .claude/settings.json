@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./data/test_locked/**)",
+      "Read(**/test_locked/**)",
+      "Edit(./data/test_locked/**)",
+      "Write(./data/test_locked/**)",
+      "Write(./.final_eval_approved)",
+      "Edit(./.final_eval_approved)",
+      "Bash(*test_locked*)",
+      "PowerShell(*test_locked*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Edit|Write|Bash|PowerShell|Grep|Glob|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/guard_test_split.py"],
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

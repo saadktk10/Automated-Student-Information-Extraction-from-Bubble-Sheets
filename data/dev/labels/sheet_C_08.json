@@ -1,0 +1,182 @@
+{
+  "file": "images/sheet_C_08.jpg",
+  "clean_file": "clean/sheet_C_08.png",
+  "sheet_id": "sheet_C_08",
+  "layout": "C",
+  "capture": "photo_dark",
+  "writing": "handwritten",
+  "field_modes": {
+    "student_name": "hand",
+    "father_name": "hand",
+    "roll_number": "hand",
+    "registration_number": "hand",
+    "section": "hand",
+    "subject_name": "hand",
+    "subject_code": "hand",
+    "exam_date": "hand",
+    "class": "hand"
+  },
+  "ground_truth": {
+    "student_name": "Minahil Asif",
+    "father_name": "Rashid Ali",
+    "roll_number": "09290012",
+    "registration_number": "2026-PU-75208",
+    "section": "A",
+    "subject_name": "English",
+    "subject_code": "ENG-102",
+    "exam_date": "07/02/2026",
+    "class": "11th",
+    "semester": null
+  },
+  "omr": {
+    "field": "roll_number",
+    "column_marks": [
+      [
+        0
+      ],
+      [
+        9
+      ],
+      [
+        2
+      ],
+      [
+        9
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "decoded": "09290012",
+    "condition": "normal"
+  },
+  "expected_review": true,
+  "empty_fields": [],
+  "field_boxes_clean": {
+    "roll_number": {
+      "label": "Seat / Roll No.",
+      "label_text": "Seat / Roll No.",
+      "box": [
+        124,
+        246,
+        414,
+        650
+      ],
+      "type": "omr"
+    },
+    "student_name": {
+      "label": "Candidate:",
+      "label_text": "Candidate:",
+      "box": [
+        601,
+        276,
+        1130,
+        330
+      ]
+    },
+    "father_name": {
+      "label": "S/O, D/O:",
+      "label_text": "S/O, D/O:",
+      "box": [
+        583,
+        342,
+        1130,
+        396
+      ]
+    },
+    "class": {
+      "label": "Class:",
+      "label_text": "Class:",
+      "box": [
+        546,
+        408,
+        1130,
+        462
+      ]
+    },
+    "section": {
+      "label": "Sec:",
+      "label_text": "Sec:",
+      "box": [
+        527,
+        474,
+        1130,
+        528
+      ]
+    },
+    "registration_number": {
+      "label": "Reg. No:",
+      "label_text": "Reg. No:",
+      "box": [
+        577,
+        540,
+        1130,
+        594
+      ]
+    },
+    "subject_name": {
+      "label": "Subject:",
+      "label_text": "Subject:",
+      "box": [
+        571,
+        606,
+        1130,
+        660
+      ]
+    },
+    "subject_code": {
+      "label": "Code:",
+      "label_text": "Code:",
+      "box": [
+        544,
+        672,
+        1130,
+        726
+      ]
+    },
+    "exam_date": {
+      "label": "Date:",
+      "label_text": "Date:",
+      "box": [
+        540,
+        738,
+        1130,
+        792
+      ]
+    }
+  },
+  "ignore_regions_clean": {
+    "mcq_answers": [
+      110,
+      880,
+      1200,
+      1620
+    ]
+  },
+  "clean_to_image_homography": [
+    [
+      0.7133038070283781,
+      0.03104873014179317,
+      203.7694549560547
+    ],
+    [
+      -0.10426766395277687,
+      0.7715017850743557,
+      322.5167541503906
+    ],
+    [
+      -8.658211844278572e-05,
+      9.624373096914049e-06,
+      1.0
+    ]
+  ]
+}

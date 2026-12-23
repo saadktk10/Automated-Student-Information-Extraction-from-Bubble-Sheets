@@ -1,0 +1,279 @@
+# Design
+
+Detailed design for each module. `MASTER_PROMPT.md` section 6 gives the method for each stage; this file gives the interfaces, order of steps, storage and error handling. Signatures are a starting point. If you change one, update it here.
+
+## 1. Core types (`models.py`)
+
+```python
+from enum import StrEnum
+from pydantic import BaseModel, Field
+
+
+class FieldStatus(StrEnum):
+    OK = "ok"
+    EMPTY = "empty"
+    ABSENT = "absent"
+    UNREADABLE = "unreadable"
+    AMBIGUOUS = "ambiguous"
+
+
+class RecordStatus(StrEnum):
+    REVIEW_NOT_REQUIRED = "review_not_required"
+    REVIEW_REQUIRED = "review_required"
+    REVIEWED = "reviewed"
+    FAILED = "failed"
+
+
+class FieldResult(BaseModel):
+    value: str | None = None
+    raw: str | None = None
+    status: FieldStatus
+    confidence: float = Field(default=0.0, ge=0.0, le=1.0)
+    method: str | None = None
+    box: tuple[int, int, int, int] | None = None
+    crop_path: str | None = None
+    alternatives: list[str] = Field(default_factory=list)
+    issues: list[str] = Field(default_factory=list)
+    corrected_by_human: bool = False
+```
+
+Add a validator to `FieldResult`: `value` is set if, and only if, `status` is `ok`. This makes the "never guess" rule impossible to break by accident. `SheetRecord` follows the JSON in `MASTER_PROMPT.md` section 5.
+
+`exam_date` stores the ISO date in `value` and the text as written in `raw`.
+
+Boxes are `x0, y0, x1, y1` on the flat 1240 x 1754 page. The record also keeps the 3 x 3 matrix from flat page to original image inside `rectification`, so boxes can be drawn on the original.
+
+## 2. Stage interfaces
+
+| Module | Function | Returns |
+|---|---|---|
+| `intake` | `load(path, limits)` | `list[LoadedPage]`: image, filename, hash, page number, sheet_id |
+| `quality` | `assess(image, cfg)` | `Quality`: numbers and warnings |
+| `rectify` | `rectify(image, cfg)` | `Rectified`: flat image, matrix, method, confidence |
+| `rectify` | `make_upright(flat, read_words, cfg)` | `Rectified` with the right rotation |
+| `enhance` | `for_ocr(flat, cfg)`, `for_omr(flat, cfg)` | Gray images |
+| `locate` | `find_fields(words, lines, fields_cfg)` | `dict[str, Region]`: label box, value box, score |
+| `omr` | `find_id_grid(gray, words, cfg)` | `Grid` or `None` |
+| `omr` | `decode(gray, grid, cfg)` | `OmrResult`: digits, scores per column, issues |
+| `recognise` | `read_field(name, crop, cfg)` | `Reading`: text, confidence, engine, alternatives |
+| `validate` | `check_field(name, reading, cfg)` | `FieldResult` |
+| `validate` | `review_reasons(record, cfg)` | `list[str]` |
+| `annotate` | `draw(flat, record)` | Annotated image |
+| `run` | `run(path, cfg, engines)` | `list[PipelineOutput]`: record and images |
+
+A PDF can hold several sheets, which is why `load` and `run` return lists.
+
+**Sheet identity:** `sheet_id` is the first 12 characters of the SHA-256 of the file bytes. All pages of a PDF share those bytes, so for PDFs hash the bytes followed by `:page:<number>`.
+
+## 3. Stage details that are easy to get wrong
+
+### Rectify
+- Order the four corners by position before computing the homography. A wrong order gives a mirrored page.
+- Map each marker's inner corner to where that corner sits on the flat page, not to the page edge. The marker inset is a property of the sheet design, so keep it in config as a fraction of page size.
+- Reject a result with crossed corners, an area too small to be a page, or an extreme aspect ratio.
+- Sheets without markers fall through to the page outline method.
+
+### Orientation
+- Run label matching on a reduced image at each candidate rotation and compare the number of labels found.
+- If the best two are close, repeat at full size. If they are still close, add a review reason.
+
+### Locate
+- Compare labels in lower case with punctuation removed, but keep the original text for display.
+- One printed label can be split into several OCR words, and one OCR box can hold a label and its value (`Class: 9th`). Handle both.
+- Score = text similarity, then specificity of the synonym, then distance and alignment to the value region.
+- A field with no label found is `absent`. If a label should be there but was only weakly matched, mark the field `unreadable`, because `absent` would hide a detection failure.
+
+### OMR
+- Hough circles tend to miss dark filled bubbles or find false ones on text. Combine with contour detection, then fit the grid by row and column spacing.
+- Measure paper brightness near each bubble but outside its outline.
+- Bubbles have a digit printed inside, which is why empty ones do not score 0.
+- Save the 10 x N score table with `--debug`. It explains almost every decoding mistake.
+
+### Recognise
+- Measure ink after removing the box border and underline. A leftover line looks like writing.
+- Add a small white margin around crops and scale up small text before OCR.
+- Tesseract character limits: digits for roll numbers, digits and `/` for dates, capitals with digits and `-` for codes.
+
+### Validate
+- Order: trim, normalise, allowed look-alike swaps, format check, cross-check, confidence.
+- A failed format check gives `unreadable` with the text kept in `raw`.
+- A cross-check conflict gives `ambiguous` with both readings in `alternatives`.
+- A low-confidence reading that passes its format check also becomes `ambiguous`, with the text offered as an alternative.
+
+## 4. OCR engines (`ocr/base.py`)
+
+```python
+from typing import Protocol
+import numpy as np
+
+
+class OcrEngine(Protocol):
+    name: str
+
+    def recognise(self, crop: np.ndarray, hint: str) -> tuple[str, float]: ...
+
+    def read_page(self, image: np.ndarray) -> list["Word"]: ...
+```
+
+`hint` is one of `name`, `digits`, `code`, `date`, `text`. An engine without page reading (TrOCR) raises `NotImplementedError` in `read_page`. Engines load on first use and stay loaded.
+
+## 5. Config
+
+`config/default.yaml`, first version:
+
+```yaml
+page:
+  width: 1240
+  height: 1754
+intake:
+  max_file_mb: 25
+  max_megapixels: 60
+omr:
+  filled_min: 0.25          # below this the column counts as blank
+  second_mark_max: 0.25     # second-highest at or above this means a double mark
+  expected_rows: 10
+recognise:
+  ink_empty_max: null       # set from dev data in Phase 5
+  engine_for:
+    name: easyocr
+    digits: tesseract
+    code: easyocr
+    date: tesseract
+    text: easyocr
+review:
+  min_confidence: {}        # set per field and engine from dev data in Phase 6
+batch:
+  workers: 1
+  sheet_timeout_s: 120
+storage:
+  root: outputs
+  retention_days: null      # null keeps records until deleted
+```
+
+`config/fields.yaml`, one entry as the pattern:
+
+```yaml
+father_name:
+  labels: ["Father's Name", "Father / Guardian Name", "S/O, D/O"]
+  hint: name
+  pattern: "^[A-Za-z .'-]{2,}$"
+  required: true
+roll_number:
+  labels: ["ROLL NUMBER", "ROLL NO.", "Seat / Roll No."]
+  hint: digits
+  pattern: "^\\d{8}$"
+  source: omr
+  required: true
+class:
+  labels: ["Class"]
+  hint: text
+  one_of: ["9th", "10th", "11th", "12th"]
+  required: false
+```
+
+`required: false` means that a sheet without the field is normal. If its label is present but the box is blank, it is still `empty` and still needs review. Exactly one of `class` or `semester` is expected.
+
+## 6. Database (`storage/db.py`)
+
+```sql
+CREATE TABLE runs (
+    run_id           TEXT PRIMARY KEY,
+    started_at       TEXT NOT NULL,
+    finished_at      TEXT,
+    config_hash      TEXT NOT NULL,
+    pipeline_version TEXT NOT NULL,
+    total            INTEGER NOT NULL DEFAULT 0,
+    needs_review     INTEGER NOT NULL DEFAULT 0,
+    failed           INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE sheets (
+    sheet_id         TEXT PRIMARY KEY,
+    filename         TEXT NOT NULL,
+    page_number      INTEGER NOT NULL DEFAULT 1,
+    sha256           TEXT NOT NULL,
+    status           TEXT NOT NULL CHECK (status IN
+        ('review_not_required', 'review_required', 'reviewed', 'failed')),
+    review_reasons   TEXT NOT NULL DEFAULT '[]',
+    details          TEXT NOT NULL DEFAULT '{}',
+    run_id           TEXT REFERENCES runs(run_id),
+    processed_at     TEXT NOT NULL
+);
+
+CREATE TABLE fields (
+    sheet_id         TEXT NOT NULL REFERENCES sheets(sheet_id) ON DELETE CASCADE,
+    name             TEXT NOT NULL,
+    machine_value    TEXT,
+    machine_raw      TEXT,
+    machine_status   TEXT NOT NULL,
+    final_value      TEXT,
+    final_status     TEXT NOT NULL,
+    confidence       REAL NOT NULL DEFAULT 0,
+    method           TEXT,
+    details          TEXT NOT NULL DEFAULT '{}',
+    corrected        INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (sheet_id, name)
+);
+
+CREATE TABLE corrections (
+    id               INTEGER PRIMARY KEY AUTOINCREMENT,
+    sheet_id         TEXT NOT NULL REFERENCES sheets(sheet_id) ON DELETE CASCADE,
+    field_name       TEXT NOT NULL,
+    old_value        TEXT,
+    new_value        TEXT,
+    old_status       TEXT NOT NULL,
+    new_status       TEXT NOT NULL,
+    corrected_by     TEXT NOT NULL,
+    corrected_at     TEXT NOT NULL,
+    reason           TEXT
+);
+
+CREATE INDEX idx_sheets_status ON sheets(status);
+CREATE INDEX idx_fields_value ON fields(name, final_value);
+```
+
+- Run `PRAGMA foreign_keys = ON` on every connection, or the cascades do nothing.
+- `details` holds JSON: box, crop path, alternatives and issues for fields; quality, rectification and timings for sheets.
+- Exports use `final_value`. The JSON `value` is `final_value`, and `raw` is `machine_raw`.
+- Reprocess with an upsert that updates the machine columns, and the final columns only where `corrected = 0`. Do not use `INSERT OR REPLACE`: it deletes the old row first, and the cascade would remove the corrections.
+
+## 7. Service (`service.py`)
+
+```python
+class ExtractionService:
+    def process_image(self, path, run_id=None): ...
+    def process_batch(self, folder, workers=1, resume=False, on_progress=None): ...
+    def get_record(self, sheet_id): ...
+    def list_records(self, status=None, search=None): ...
+    def list_review_queue(self): ...
+    def apply_correction(self, sheet_id, field, value, status, user, reason=None): ...
+    def finish_review(self, sheet_id, user): ...
+    def export(self, fmt, path, statuses=None): ...
+    def delete_sheet(self, sheet_id): ...
+```
+
+- Batch workers return records. Only the main process writes to SQLite.
+- Each worker loads its own OCR models, so memory grows with the number of workers. The default is 1.
+- `resume` skips files whose sheet_id is already stored with the same pipeline version and config hash.
+- A human correction goes through the same format checks. If it fails, warn and let the user confirm, because real forms contain odd values.
+- `delete_sheet` removes the rows, crops, annotated image and stored copy of the original.
+- After a batch, look for the same roll number on different sheets and flag every sheet involved.
+
+## 8. Errors
+
+| Error | When | Result |
+|---|---|---|
+| `UnsupportedFile` | Wrong type, corrupt, too large | Sheet reported as failed, batch continues |
+| `PageNotFound` | No usable page | `failed`, with advice to retake the photo |
+| `GridNotFound` | Roll label present, no ID grid | Roll number `unreadable`, sheet needs review |
+| `EngineError` | An OCR engine crashes | Try the next engine, log it, flag the field |
+| `SheetTimeout` | Over the time limit | `failed`, batch continues |
+
+A file that cannot be decoded still gets a record: its hash comes from its bytes, so it is traceable. Messages shown to users say what happened and what to do next. Stack traces go to the log only.
+
+## 9. Export
+- CSV: UTF-8 with BOM so Excel shows names correctly, one row per sheet, reasons joined with `; `.
+- XLSX: ID columns have text format.
+- Formula protection: in CSV, put an apostrophe before a cell that starts with `=`, `+`, `-` or `@`. In XLSX, write it as a string cell.
+- JSON: a list of full records.
+- By default, export everything and include the status column, so unreviewed rows are visible.

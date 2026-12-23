@@ -1,0 +1,192 @@
+{
+  "file": "images/sheet_B_02.jpg",
+  "clean_file": "clean/sheet_B_02.png",
+  "sheet_id": "sheet_B_02",
+  "layout": "B",
+  "capture": "scan_skewed",
+  "writing": "handwritten",
+  "field_modes": {
+    "student_name": "hand",
+    "father_name": "hand",
+    "roll_number": "hand",
+    "registration_number": "hand",
+    "section": "hand",
+    "subject_name": "hand",
+    "subject_code": "hand",
+    "exam_date": "hand",
+    "semester": "hand"
+  },
+  "ground_truth": {
+    "student_name": "Sana Rauf",
+    "father_name": "Aslam Pervaiz",
+    "roll_number": "64347187",
+    "registration_number": "2026-GCU-26434",
+    "section": "C",
+    "subject_name": "Chemistry",
+    "subject_code": "CHM-110",
+    "exam_date": "14/05/2026",
+    "semester": "1st",
+    "class": null
+  },
+  "omr": {
+    "field": "roll_number",
+    "column_marks": [
+      [
+        6
+      ],
+      [
+        4
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        7
+      ],
+      [
+        1
+      ],
+      [
+        8
+      ],
+      [
+        7
+      ]
+    ],
+    "decoded": "64347187",
+    "condition": "faint"
+  },
+  "expected_review": false,
+  "empty_fields": [],
+  "field_boxes_clean": {
+    "student_name": {
+      "label": "Name of Candidate",
+      "label_text": "Name of Candidate",
+      "box": [
+        114,
+        266,
+        626,
+        322
+      ]
+    },
+    "father_name": {
+      "label": "Father / Guardian Name",
+      "label_text": "Father / Guardian Name",
+      "box": [
+        634,
+        266,
+        1146,
+        322
+      ]
+    },
+    "registration_number": {
+      "label": "Registration #",
+      "label_text": "Registration #",
+      "box": [
+        114,
+        352,
+        626,
+        408
+      ]
+    },
+    "roll_number_written": {
+      "label": "Roll # (in words/digits)",
+      "label_text": "Roll # (in words/digits)",
+      "box": [
+        634,
+        352,
+        1146,
+        408
+      ]
+    },
+    "semester": {
+      "label": "Semester",
+      "label_text": "Semester",
+      "box": [
+        114,
+        438,
+        626,
+        494
+      ]
+    },
+    "section": {
+      "label": "Section",
+      "label_text": "Section",
+      "box": [
+        634,
+        438,
+        1146,
+        494
+      ]
+    },
+    "subject_name": {
+      "label": "Paper / Subject",
+      "label_text": "Paper / Subject",
+      "box": [
+        114,
+        524,
+        626,
+        580
+      ]
+    },
+    "subject_code": {
+      "label": "Paper Code",
+      "label_text": "Paper Code",
+      "box": [
+        634,
+        524,
+        1146,
+        580
+      ]
+    },
+    "exam_date": {
+      "label": "Date of Exam",
+      "label_text": "Date of Exam",
+      "box": [
+        114,
+        610,
+        626,
+        666
+      ]
+    },
+    "roll_number": {
+      "label": "ROLL NO. (fill bubbles)",
+      "label_text": "ROLL NO.",
+      "box": [
+        154,
+        716,
+        460,
+        1142
+      ],
+      "type": "omr"
+    }
+  },
+  "ignore_regions_clean": {
+    "mcq_answers": [
+      510,
+      740,
+      1060,
+      1510
+    ]
+  },
+  "clean_to_image_homography": [
+    [
+      0.9999856793181011,
+      0.005351743521111234,
+      -4.684600245237245
+    ],
+    [
+      -0.005351743521111234,
+      0.9999856793181011,
+      3.3306402211142854
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ]
+}

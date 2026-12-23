@@ -1,0 +1,34 @@
+# Outputs, databases and personal data never go in git
+outputs/
+data/real/
+# Locked test split: kept out of git so `git grep` or `git show` cannot read the answers.
+# Recreate it with `make unpack` from the dataset zip.
+data/test_locked/
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+
+# Dataset archive and the unpacked original folder (the split copies live in data/)
+bubble_sheet_dataset.zip
+/dataset/
+
+# Downloaded OCR model weights (1.3 GB), fetched by setup
+models/
+
+# Approval file for the final test run is created by the user, locally
+.final_eval_approved
+
+# Claude Code personal settings
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/

@@ -1,0 +1,192 @@
+{
+  "file": "images/sheet_B_06.jpg",
+  "clean_file": "clean/sheet_B_06.png",
+  "sheet_id": "sheet_B_06",
+  "layout": "B",
+  "capture": "scan_skewed",
+  "writing": "handwritten",
+  "field_modes": {
+    "student_name": "hand",
+    "father_name": "hand",
+    "roll_number": "hand",
+    "registration_number": "hand",
+    "section": "hand",
+    "subject_name": "hand",
+    "subject_code": "hand",
+    "exam_date": "hand",
+    "semester": "hand"
+  },
+  "ground_truth": {
+    "student_name": "Rabia Aslam",
+    "father_name": "Nadeem Akhtar",
+    "roll_number": "60523097",
+    "registration_number": "2025-GCU-58901",
+    "section": "C",
+    "subject_name": "Computer Science",
+    "subject_code": "CS-301",
+    "exam_date": "28/01/2025",
+    "semester": "8th",
+    "class": null
+  },
+  "omr": {
+    "field": "roll_number",
+    "column_marks": [
+      [
+        6
+      ],
+      [
+        0
+      ],
+      [
+        5
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        0
+      ],
+      [
+        9
+      ],
+      [
+        7
+      ]
+    ],
+    "decoded": "60523097",
+    "condition": "normal"
+  },
+  "expected_review": false,
+  "empty_fields": [],
+  "field_boxes_clean": {
+    "student_name": {
+      "label": "Name of Candidate",
+      "label_text": "Name of Candidate",
+      "box": [
+        114,
+        266,
+        626,
+        322
+      ]
+    },
+    "father_name": {
+      "label": "Father / Guardian Name",
+      "label_text": "Father / Guardian Name",
+      "box": [
+        634,
+        266,
+        1146,
+        322
+      ]
+    },
+    "registration_number": {
+      "label": "Registration #",
+      "label_text": "Registration #",
+      "box": [
+        114,
+        352,
+        626,
+        408
+      ]
+    },
+    "roll_number_written": {
+      "label": "Roll # (in words/digits)",
+      "label_text": "Roll # (in words/digits)",
+      "box": [
+        634,
+        352,
+        1146,
+        408
+      ]
+    },
+    "semester": {
+      "label": "Semester",
+      "label_text": "Semester",
+      "box": [
+        114,
+        438,
+        626,
+        494
+      ]
+    },
+    "section": {
+      "label": "Section",
+      "label_text": "Section",
+      "box": [
+        634,
+        438,
+        1146,
+        494
+      ]
+    },
+    "subject_name": {
+      "label": "Paper / Subject",
+      "label_text": "Paper / Subject",
+      "box": [
+        114,
+        524,
+        626,
+        580
+      ]
+    },
+    "subject_code": {
+      "label": "Paper Code",
+      "label_text": "Paper Code",
+      "box": [
+        634,
+        524,
+        1146,
+        580
+      ]
+    },
+    "exam_date": {
+      "label": "Date of Exam",
+      "label_text": "Date of Exam",
+      "box": [
+        114,
+        610,
+        626,
+        666
+      ]
+    },
+    "roll_number": {
+      "label": "ROLL NO. (fill bubbles)",
+      "label_text": "ROLL NO.",
+      "box": [
+        154,
+        716,
+        460,
+        1142
+      ],
+      "type": "omr"
+    }
+  },
+  "ignore_regions_clean": {
+    "mcq_answers": [
+      510,
+      740,
+      1060,
+      1510
+    ]
+  },
+  "clean_to_image_homography": [
+    [
+      0.9986404918078059,
+      0.05212646277912484,
+      -44.87201277813214
+    ],
+    [
+      -0.05212646277912484,
+      0.9986404918078059,
+      33.51069560761163
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ]
+}

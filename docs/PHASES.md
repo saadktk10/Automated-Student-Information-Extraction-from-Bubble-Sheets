@@ -1,0 +1,65 @@
+# Phase task list
+
+The order and the "done when" test for each phase are in `MASTER_PROMPT.md` section 8. This is the working checklist. Tick a box only after checking the result.
+
+## Phase 0: Harness and setup
+- [x] Read all documents in this starter pack and report any conflict
+- [x] Repository, environment, lock file, Makefile, `.gitignore`
+- [x] Confirm that EasyOCR works with the chosen OpenCV version (4.14.0, headless)
+- [x] Unpack and split the dataset, then ask the user to move the zip away (asked; waiting for the user)
+- [x] Guard hook, deny rules, and a demonstration of both
+- [ ] Each OCR engine reads one dev crop (Tesseract and EasyOCR done; TrOCR waiting for its download)
+
+## Phase 1: Contracts and evaluation
+- [ ] Types, including the rule that only `ok` has a value
+- [ ] Config loading with clear errors
+- [ ] Metrics and hand-worked tests
+- [ ] Evaluator on a dummy pipeline
+
+## Phase 2: Flat page
+- [ ] Intake and quality
+- [ ] Markers, page outline, deskew, clear failure
+- [ ] Orientation
+- [ ] Contact sheet of 24 pages, corner error table
+
+## Phase 3: Roll number demo
+- [ ] Grid detection that rejects MCQ blocks
+- [ ] Fill scores and decoding
+- [ ] `extract` command and annotated image
+- [ ] 19 of 19 single-mark sheets correct, 5 of 5 others refused
+
+## Phase 4: Find the fields
+- [ ] Synonyms and label matching
+- [ ] Value regions for the three styles
+- [ ] Annotated images for all dev sheets
+- [ ] Layout test: third layout through config only
+
+## Phase 5: Read the text
+- [ ] Engine adapters and fake engine
+- [ ] Line removal and blank detection
+- [ ] Engine comparison table
+- [ ] Engine choice per field type
+
+## Phase 6: Complete product
+- [ ] Validation and review reasons
+- [ ] SQLite, corrections, reprocessing
+- [ ] CSV, JSON and XLSX export
+- [ ] Batch mode
+- [ ] App: Extract, Review queue, Records
+
+## Phase 7: Final evaluation and submission
+- [ ] Freeze, tag, get approval, run test once
+- [ ] `REPORT.md`, `DEMO.md`, `README.md`
+- [ ] Every item in `MASTER_PROMPT.md` section 10
+- [ ] Full rehearsal of the demo
+
+## Phase 8: Real-world hardening
+- [ ] Resume, timeouts, structured logs
+- [ ] Retention, delete and purge commands
+- [ ] Checks in `SECURITY.md`
+- [ ] Docker image tested without network
+- [ ] Monitoring page and corrections export
+- [ ] Bad-input batch
+
+## Phase 9: Backend, only on request
+- [ ] Agree the open questions in `API.md` first

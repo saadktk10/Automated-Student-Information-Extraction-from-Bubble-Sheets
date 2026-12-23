@@ -1,0 +1,182 @@
+{
+  "file": "images/sheet_A_06.jpg",
+  "clean_file": "clean/sheet_A_06.png",
+  "sheet_id": "sheet_A_06",
+  "layout": "A",
+  "capture": "scan_skewed",
+  "writing": "handwritten",
+  "field_modes": {
+    "student_name": "hand",
+    "father_name": "hand",
+    "roll_number": "hand",
+    "registration_number": "hand",
+    "section": "hand",
+    "subject_name": "hand",
+    "subject_code": "hand",
+    "exam_date": "hand",
+    "semester": "hand"
+  },
+  "ground_truth": {
+    "student_name": "Zainab Iqbal",
+    "father_name": "Kamran Haider",
+    "roll_number": "25708931",
+    "registration_number": "2024-PU-22330",
+    "section": "B",
+    "subject_name": "Statistics",
+    "subject_code": "STA-220",
+    "exam_date": "01/09/2024",
+    "semester": "5th",
+    "class": null
+  },
+  "omr": {
+    "field": "roll_number",
+    "column_marks": [
+      [
+        2
+      ],
+      [
+        5
+      ],
+      [
+        7
+      ],
+      [
+        0
+      ],
+      [
+        8
+      ],
+      [
+        9
+      ],
+      [
+        3
+      ],
+      [
+        1
+      ]
+    ],
+    "decoded": "25708931",
+    "condition": "normal"
+  },
+  "expected_review": false,
+  "empty_fields": [],
+  "field_boxes_clean": {
+    "student_name": {
+      "label": "Student Name",
+      "label_text": "Student Name",
+      "box": [
+        330,
+        250,
+        800,
+        306
+      ]
+    },
+    "father_name": {
+      "label": "Father's Name",
+      "label_text": "Father's Name",
+      "box": [
+        330,
+        322,
+        800,
+        378
+      ]
+    },
+    "registration_number": {
+      "label": "Registration No.",
+      "label_text": "Registration No.",
+      "box": [
+        330,
+        394,
+        800,
+        450
+      ]
+    },
+    "semester": {
+      "label": "Semester",
+      "label_text": "Semester",
+      "box": [
+        330,
+        466,
+        800,
+        522
+      ]
+    },
+    "section": {
+      "label": "Section",
+      "label_text": "Section",
+      "box": [
+        330,
+        538,
+        800,
+        594
+      ]
+    },
+    "subject_name": {
+      "label": "Subject",
+      "label_text": "Subject",
+      "box": [
+        330,
+        610,
+        800,
+        666
+      ]
+    },
+    "subject_code": {
+      "label": "Subject Code",
+      "label_text": "Subject Code",
+      "box": [
+        330,
+        682,
+        800,
+        738
+      ]
+    },
+    "exam_date": {
+      "label": "Exam Date",
+      "label_text": "Exam Date",
+      "box": [
+        330,
+        754,
+        800,
+        810
+      ]
+    },
+    "roll_number": {
+      "label": "ROLL NUMBER",
+      "label_text": "ROLL NUMBER",
+      "box": [
+        854,
+        256,
+        1160,
+        682
+      ],
+      "type": "omr"
+    }
+  },
+  "ignore_regions_clean": {
+    "mcq_answers": [
+      110,
+      940,
+      1200,
+      1560
+    ]
+  },
+  "clean_to_image_homography": [
+    [
+      -0.999773975125471,
+      0.021260260153964938,
+      1221.2146164227647
+    ],
+    [
+      -0.021260260153964938,
+      -0.999773975125471,
+      1766.9831374804962
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ]
+}
