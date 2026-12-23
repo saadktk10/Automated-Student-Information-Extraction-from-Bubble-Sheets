@@ -49,3 +49,8 @@ If `make` is not available (common on Windows), run the command inside the Makef
 
 ## The user
 A student who will demonstrate and explain this work to their lead. Use short, plain explanations, and define a technical term the first time you use it.
+
+## Git
+- Commit as `saadktk10` (set in this repo's local git config). Do not change it.
+- Never add Claude or any AI tool as author, co-author or contributor. No `Co-Authored-By` lines in commits or PR descriptions.
+- Push over SSH to `git@github.com:saadktk10/Automated-Student-Information-Extraction-from-Bubble-Sheets.git` (remote `origin`). Push only when the user asks.
