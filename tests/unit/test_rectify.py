@@ -8,11 +8,16 @@ from tests.unit.drawn_pages import blank_form, photo_matrix, place
 
 from bubblesheet.config import load_config
 from bubblesheet.evaluation.metrics import corner_error
+from bubblesheet.ocr.base import Word
 from bubblesheet.pipeline import rectify as r
 from bubblesheet.pipeline.errors import PageNotFound
 
 CFG = load_config()
 PAGE, RC, OC = CFG.settings.page, CFG.settings.rectify, CFG.settings.orientation
+
+
+def _words(texts):
+    return [Word(t, 0.9, (0, 0, 10, 10)) for t in texts]
 
 
 def error(rect: r.Rectified, truth: np.ndarray) -> float:
@@ -59,7 +64,7 @@ def test_upside_down_page_is_turned_by_make_upright(form):
     assert error(rect, truth) > 100  # the markers alone cannot tell which way is up
 
     def reader(image):  # a fake OCR: label words only when the page is upright
-        return ["Student", "Name", "Section"] if image[150:170, 150:400].mean() < 250 else ["xqz"]
+        return _words(["Student", "Name", "Section"] if image[150:170, 150:400].mean() < 250 else ["xqz"])
 
     upright, counts = r.make_upright(rect, reader, CFG.fields, PAGE, OC)
     assert counts == {0: 0, 180: 3}
@@ -77,7 +82,7 @@ def test_page_turned_90_degrees_becomes_portrait(form):
 
 def test_unclear_orientation_asks_for_review(form):
     rect = r.rectify(form, PAGE, RC)
-    upright, counts = r.make_upright(rect, lambda image: ["noise"], CFG.fields, PAGE, OC)
+    upright, counts = r.make_upright(rect, lambda image: _words(["noise"]), CFG.fields, PAGE, OC)
     assert counts == {0: 0, 180: 0}
     assert upright.rotation_deg == 0
     assert any("which way up" in issue for issue in upright.issues)
@@ -152,7 +157,7 @@ def test_deskew_never_stretches_an_image_that_is_not_page_shaped():
 
 def test_sideways_photo_is_made_upright_and_reports_the_turn(form):
     def reader(image):
-        return ["Student", "Name", "Section"] if image[150:170, 150:400].mean() < 250 else ["xqz"]
+        return _words(["Student", "Name", "Section"] if image[150:170, 150:400].mean() < 250 else ["xqz"])
 
     for angle in (90 + 3, 270 - 4):
         truth = photo_matrix(PAGE, angle, 0.75, (1000, 750))

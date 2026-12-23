@@ -14,9 +14,11 @@ from unpack_dataset import unpack  # noqa: E402
 
 def make_zip(path: Path) -> None:
     splits = "sheet_id,layout,split\nsheet_A_01,A,dev\nsheet_A_09,A,test\n"
-    gt = ("sheet_id,file,roll_number\n"
-          "sheet_A_01,images/sheet_A_01.jpg,06613186\n"
-          "sheet_A_09,images/sheet_A_09.jpg,01234567\n")
+    gt = (
+        "sheet_id,file,roll_number\n"
+        "sheet_A_01,images/sheet_A_01.jpg,06613186\n"
+        "sheet_A_09,images/sheet_A_09.jpg,01234567\n"
+    )
     with zipfile.ZipFile(path, "w") as zf:
         zf.writestr("dataset/splits.csv", splits)
         zf.writestr("dataset/ground_truth.csv", gt)

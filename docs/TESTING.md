@@ -20,11 +20,11 @@ Mark tests that load OCR models with `@pytest.mark.slow`. `make test` skips them
 - [x] Blank page and unrelated photo give a clear result and no invented fields
 
 **ID bubbles** (draw small test grids in code)
-- [ ] Every digit 0 to 9, and a leading zero
-- [ ] Blank, double and faint columns
-- [ ] Some circles missing from detection
-- [ ] A grid with a different number of columns
-- [ ] An MCQ block is rejected
+- [x] Every digit 0 to 9, and a leading zero
+- [x] Blank, double and faint columns
+- [x] Some circles missing from detection
+- [x] A grid with a different number of columns
+- [x] An MCQ block is rejected
 
 **Labels**
 - [ ] `Subject` and `Subject Code` on the same page

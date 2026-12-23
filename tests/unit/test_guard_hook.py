@@ -24,11 +24,21 @@ def project(tmp_path: Path) -> Path:
 
 
 def run_hook(project: Path, tool_name: str, tool_input: dict) -> subprocess.CompletedProcess:
-    event = {"hook_event_name": "PreToolUse", "tool_name": tool_name, "tool_input": tool_input,
-             "cwd": str(project)}
+    event = {
+        "hook_event_name": "PreToolUse",
+        "tool_name": tool_name,
+        "tool_input": tool_input,
+        "cwd": str(project),
+    }
     env = {**os.environ, "CLAUDE_PROJECT_DIR": str(project)}
-    return subprocess.run([sys.executable, str(HOOK)], input=json.dumps(event), capture_output=True,
-                          text=True, env=env, timeout=30)
+    return subprocess.run(
+        [sys.executable, str(HOOK)],
+        input=json.dumps(event),
+        capture_output=True,
+        text=True,
+        env=env,
+        timeout=30,
+    )
 
 
 @pytest.mark.parametrize(
@@ -78,6 +88,7 @@ def test_approval_file_opens_the_split(project: Path) -> None:
 
 def test_unreadable_input_is_blocked(project: Path) -> None:
     env = {**os.environ, "CLAUDE_PROJECT_DIR": str(project)}
-    result = subprocess.run([sys.executable, str(HOOK)], input="{not json", capture_output=True,
-                            text=True, env=env, timeout=30)
+    result = subprocess.run(
+        [sys.executable, str(HOOK)], input="{not json", capture_output=True, text=True, env=env, timeout=30
+    )
     assert result.returncode == 2

@@ -118,7 +118,23 @@ class OcrCfg(_Strict):
 class OmrCfg(_Strict):
     filled_min: float = Field(ge=0, le=1)
     second_mark_max: float = Field(ge=0, le=1)
-    expected_rows: int = Field(gt=0)
+    expected_rows: int = Field(gt=1)
+    paper_kernel: float = Field(gt=0, lt=1)
+    dark_levels: list[float] = Field(min_length=1)
+    radius_min: float = Field(gt=0, lt=1)
+    radius_max: float = Field(gt=0, lt=1)
+    circle_aspect_max: float = Field(ge=1)
+    circle_fill_min: float = Field(gt=0, le=1)
+    link_factor: float = Field(gt=0)
+    spacing_tolerance: float = Field(gt=0, lt=0.5)
+    pitch_ratio_tolerance: float = Field(gt=0, lt=1)
+    baseline_max: float = Field(gt=0, lt=1)
+    box_pad: float = Field(ge=0)
+    min_found_share: float = Field(gt=0, le=1)
+    inner_radius: float = Field(gt=0, le=1)
+    label_word_min_len: int = Field(ge=1)
+    label_similarity: float = Field(gt=0, le=100)
+    label_max_distance: float = Field(gt=0, le=1)
 
 
 class Hint(StrEnum):

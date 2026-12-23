@@ -2,7 +2,7 @@
 
 Reads student details from scanned or photographed bubble sheets and returns one structured record per sheet. Doubtful values go to a person for review. MCQ answers are never read or graded.
 
-**Status:** Phase 0 (environment, dataset split, test-split guard) built. See `docs/PROGRESS.md`.
+**Status:** Phases 0 to 3 built: the page is made flat and upright, and the roll number is read from the ID bubbles. See `docs/PROGRESS.md`.
 
 ## Build it with Claude Code
 1. Put `bubble_sheet_dataset.zip` in this folder, if it is not here already.
@@ -42,5 +42,19 @@ Claude completes this section as the phases are built.
 
 Tesseract's location is set in `config/default.yaml` (`ocr.tesseract_cmd`). Set the `TESSERACT_CMD` environment variable to override it.
 
+### Read a sheet
+```
+uv run python -m bubblesheet.cli extract data/dev/images/sheet_A_01.jpg --json out.json --annotate out.png
+```
+Prints the roll number, or `none` with the reason when a column is blank or double-marked. `--debug` saves the image from every stage and the bubble score table under `outputs/debug/<sheet_id>/`.
+
+(`uv run python -m bubblesheet.cli` is used instead of `uv run bubblesheet` because Windows Application Control can block the generated launcher.)
+
+### Measure it
+`make eval` scores the pipeline on the 24 dev sheets and writes `outputs/eval/<run>/summary.md`.
+
 ### Status by phase
-- Phase 0: environment, dataset split, test-split guard, OCR smoke test. The pipeline does not exist yet.
+- Phase 0: environment, dataset split, test-split guard, OCR smoke test.
+- Phase 1: record format, settings, evaluator.
+- Phase 2: intake, quality check, flat and upright page (24/24 dev).
+- Phase 3: roll number from the ID bubbles (19/19 read, 5/5 refused on dev). Other fields come in Phases 4 and 5.

@@ -24,7 +24,7 @@ def _edit(path: Path, change) -> None:
 
 def test_real_config_loads():
     cfg = load_config()
-    assert cfg.settings.omr.filled_min == 0.25
+    assert cfg.settings.omr.filled_min == 0.10
     assert cfg.fields.fields["roll_number"].source == "omr"
     assert "roll_number_written" not in cfg.fields.output_fields
     assert cfg.fields.output_fields[0] == "student_name"

@@ -107,6 +107,16 @@ As built in Phase 2: images are resized to `quality.work_width`. Blur is the Lap
 - Bubbles have a digit printed inside, which is why empty ones do not score 0.
 - Save the 10 x N score table with `--debug`. It explains almost every decoding mistake.
 
+As built in Phase 3 (`pipeline/omr.py`, `pipeline/enhance.py`):
+- `enhance.for_omr` divides the flat page by its local paper brightness (grey closing over `omr.paper_kernel` of the width), so 1 is paper and 0 is black.
+- **Circles:** contours at each of `omr.dark_levels`, kept when bubble-sized (`radius_min..max` of the width), round (`circle_aspect_max`, `circle_fill_min`), and not already found at an earlier level. One level cannot serve all sheets: on clean scans loose levels merge neighbours into blobs, and on dark photos strict levels lose the faint outlines.
+- **Blocks and grids:** circles closer than `link_factor` radii form a block. Rows and columns are clustered and must sit on even spacing (`spacing_tolerance`), with row and column spacing about equal (`pitch_ratio_tolerance`); gaps are filled in, and at least `min_found_share` of the grid must be seen. A block is an ID grid only with exactly `expected_rows` rows. With several, the one nearest a roll label word (orientation's OCR words, within `label_max_distance` of the page height) wins; with none near, `GridNotFound` rather than a guess.
+- **Scores:** `1 - mean` inside `inner_radius` of the bubble radius, then **minus the grid's median score**, which is the empty-bubble level on that sheet. The printed digit inside each bubble looks darker on blurry photos (raw empty scores reached 0.26), so the rules apply to this adjusted score, with `filled_min` and `second_mark_max` at 0.10 (DECISIONS row 42).
+- **Trust checks** (added after the Phase 3 review): the reading is `unreadable` (kept in `raw`) when the empty-bubble level is above `baseline_max` (the grid looks shaded all over, so subtracting it could hide marks), or when no roll label is within `label_max_distance` of the grid. The label is looked for first among orientation's page words, then by reading the area around the grid again at full size, because the quick page pass misses it on some dark photos (dev B_04).
+- `run.read_roll` turns the result into the roll field: complete and matching the `fields.yaml` pattern gives `ok`; a `?` gives `ambiguous` with the raw reading; the wrong digit count gives `unreadable`; no grid gives `unreadable`. Each problem adds a plain sentence to the review reasons, without the number itself.
+- `annotate.draw_roll` circles counted marks (green, or amber in a problem column), boxes problem columns, and writes the result in words above the grid.
+- `ExtractionService.process_image(path, debug_dir)` (`service.py`) runs the pipeline; with `--debug` it saves `flat.png`, `omr.png`, `annotated.png`, `omr_scores.csv` and `record.json` per sheet.
+
 ### Recognise
 - Measure ink after removing the box border and underline. A leftover line looks like writing.
 - Add a small white margin around crops and scale up small text before OCR.

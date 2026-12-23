@@ -23,10 +23,11 @@ The order and the "done when" test for each phase are in `MASTER_PROMPT.md` sect
 - [x] Contact sheet of 24 pages, corner error table
 
 ## Phase 3: Roll number demo
-- [ ] Grid detection that rejects MCQ blocks
-- [ ] Fill scores and decoding
-- [ ] `extract` command and annotated image
-- [ ] 19 of 19 single-mark sheets correct, 5 of 5 others refused
+- [x] Grid detection that rejects MCQ blocks
+- [x] Fill scores and decoding
+- [x] `extract` command and annotated image
+- [x] 19 of 19 single-mark sheets correct, 5 of 5 others refused
+- [ ] Write-in digit cross-check (spec 6.5 step 7): needs field OCR, moved to Phase 5
 
 ## Phase 4: Find the fields
 - [ ] Synonyms and label matching
@@ -35,6 +36,7 @@ The order and the "done when" test for each phase are in `MASTER_PROMPT.md` sect
 - [ ] Layout test: third layout through config only
 
 ## Phase 5: Read the text
+- [ ] Write-in digit cross-check for the roll number (moved from Phase 3, DECISIONS 47): flag a confident disagreement, offer the reading as a suggestion, never fill a digit
 - [ ] Engine adapters and fake engine
 - [ ] Line removal and blank detection
 - [ ] Engine comparison table

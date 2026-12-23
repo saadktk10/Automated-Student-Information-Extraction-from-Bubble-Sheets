@@ -1,12 +1,13 @@
 """Run the pipeline stages on one file: image in, record (and pictures for the reviewer) out.
 
-Built so far (Phase 2): intake -> quality -> rectify -> upright. Field location and reading come in
-Phases 3 to 5, so records carry no fields yet and always ask for review.
+Built so far: intake -> quality -> rectify -> upright (Phase 2) -> ID bubbles (Phase 3). The other
+fields come in Phases 4 and 5, so records always ask for review until then.
 """
 
 from __future__ import annotations
 
 import hashlib
+import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -15,11 +16,20 @@ import numpy as np
 
 from bubblesheet import __version__
 from bubblesheet.config import AppConfig
-from bubblesheet.models import Quality, RecordStatus, Rectification, SheetRecord, Source
-from bubblesheet.pipeline import intake, quality, rectify
+from bubblesheet.models import (
+    FieldResult,
+    FieldStatus,
+    Quality,
+    RecordStatus,
+    Rectification,
+    SheetRecord,
+    Source,
+)
+from bubblesheet.ocr.base import Word
+from bubblesheet.pipeline import annotate, enhance, intake, omr, quality, rectify
 from bubblesheet.pipeline.errors import EngineError, PipelineError
 
-NOT_BUILT = "Fields are not read yet: this version stops after making the page flat and upright."
+NOT_BUILT = "Only the roll number is read so far; the other fields are not read yet."
 
 
 class Engines:
@@ -37,9 +47,9 @@ class Engines:
             self._tesseract = TesseractEngine(self._cfg.settings.ocr)
         return self._tesseract
 
-    def page_words(self, image: np.ndarray) -> list[str]:
+    def page_words(self, image: np.ndarray) -> list[Word]:
         try:
-            return [w.text for w in self.tesseract.read_page(image)]
+            return self.tesseract.read_page(image)
         except (RuntimeError, OSError) as exc:  # pytesseract.TesseractError is a RuntimeError
             raise EngineError(f"Tesseract failed: {type(exc).__name__}") from exc
 
@@ -47,7 +57,112 @@ class Engines:
 @dataclass
 class PipelineOutput:
     record: SheetRecord
-    images: dict[str, np.ndarray] = field(default_factory=dict)  # "flat": the upright flat page
+    # "flat": upright flat page; "annotated": with what was read; "omr": darkness-normalised page
+    images: dict[str, np.ndarray] = field(default_factory=dict)
+    # extra tables for --debug, such as the ID bubble scores
+    debug: dict[str, object] = field(default_factory=dict)
+
+
+@dataclass
+class RollReading:
+    name: str
+    field: FieldResult
+    grid: omr.Grid | None
+    result: omr.OmrResult | None
+    reasons: list[str]
+
+
+NO_LABEL = "No roll number label was found next to the bubbles, so they may not be the roll number."
+SHADED = "Many roll number bubbles look shaded, so filled marks cannot be told apart. Check the sheet."
+
+
+def _label_near(grid: omr.Grid, words: list[Word], flat, read_words, cfg: AppConfig) -> bool:
+    """A roll label near the grid: first among the page words, else by reading the area around the
+    grid again at full size (the quick page pass works on a shrunken page and can miss it)."""
+    oc = cfg.settings.omr
+    targets = omr._label_targets(cfg.fields, oc.label_word_min_len)
+    reach = oc.label_max_distance * cfg.settings.page.height
+    if omr.label_distance(grid, words, targets, oc.label_similarity) <= reach:
+        return True
+    if flat is None or read_words is None:
+        return False
+    x0, y0, x1, y1 = grid.box
+    h, w = flat.shape[:2]
+    cx0, cy0 = max(0, int(x0 - reach)), max(0, int(y0 - reach))
+    cx1, cy1 = min(w, int(x1 + reach)), min(h, int(y1 + reach))
+    try:
+        found = read_words(flat[cy0:cy1, cx0:cx1])
+    except EngineError:
+        return False
+    shifted = [
+        Word(wd.text, wd.confidence, (wd.box[0] + cx0, wd.box[1] + cy0, wd.box[2] + cx0, wd.box[3] + cy0))
+        for wd in found
+    ]
+    return omr.label_distance(grid, shifted, targets, oc.label_similarity) <= reach
+
+
+def read_roll(
+    norm: np.ndarray, words: list[Word], cfg: AppConfig, flat: np.ndarray | None = None, read_words=None
+) -> RollReading | None:
+    """Decode the ID bubbles into the roll number field. None if no field is read from bubbles.
+
+    The reading is only trusted (`ok`) when the grid is not shaded all over and a roll label sits
+    next to it; otherwise it is kept in `raw` for the reviewer."""
+    name = next((n for n, spec in cfg.fields.fields.items() if spec.source == "omr"), None)
+    if name is None:
+        return None
+    spec, oc = cfg.fields.fields[name], cfg.settings.omr
+    try:
+        grid = omr.find_id_grid(norm, words, cfg.fields, oc)
+    except omr.GridNotFound:
+        reason = "The roll number bubbles could not be found on the page."
+        return RollReading(
+            name,
+            FieldResult(status=FieldStatus.UNREADABLE, method="omr", issues=[reason]),
+            None,
+            None,
+            [reason],
+        )
+    result = omr.decode(omr.fill_scores(norm, grid, oc), oc)
+    confidence = round(float(np.clip(result.confidence, 0, 1)), 3)
+    common = dict(raw=result.raw, confidence=confidence, method="omr", box=grid.box)
+    if result.baseline > oc.baseline_max:
+        return RollReading(
+            name,
+            FieldResult(status=FieldStatus.UNREADABLE, issues=[SHADED], **common),
+            grid,
+            result,
+            [SHADED],
+        )
+    if not _label_near(grid, words, flat, read_words, cfg):
+        return RollReading(
+            name,
+            FieldResult(status=FieldStatus.UNREADABLE, issues=[NO_LABEL], **common),
+            grid,
+            result,
+            [NO_LABEL],
+        )
+    if not result.complete:
+        return RollReading(
+            name,
+            FieldResult(status=FieldStatus.AMBIGUOUS, issues=result.issues, **common),
+            grid,
+            result,
+            list(result.issues),
+        )
+    if spec.pattern and not re.fullmatch(spec.pattern, result.raw):
+        reason = (
+            f"The roll number bubbles give {len(result.raw)} digits, which does not match the "
+            "expected format."
+        )
+        return RollReading(
+            name,
+            FieldResult(status=FieldStatus.UNREADABLE, issues=[reason], **common),
+            grid,
+            result,
+            [reason],
+        )
+    return RollReading(name, FieldResult(status=FieldStatus.OK, value=result.raw, **common), grid, result, [])
 
 
 def _failed(source: Source, sheet_id: str, message: str, timings: dict[str, float]) -> SheetRecord:
@@ -88,13 +203,25 @@ def _process_page(page: intake.LoadedPage, cfg: AppConfig, engines: Engines) -> 
         record = _failed(source, page.sheet_id, str(exc), timings)
         return PipelineOutput(record.model_copy(update={"quality": qual}))
 
+    norm = enhance.for_omr(rect.flat, s.omr)
+    roll = read_roll(norm, rect.words, cfg, rect.flat, engines.page_words)
+    lap("omr")
+    fields = {roll.name: roll.field} if roll else {}
+    images = {"flat": rect.flat, "omr": (norm * 255).astype(np.uint8)}
+    debug: dict[str, object] = {}
+    if roll is not None:
+        images["annotated"] = annotate.draw_roll(rect.flat, roll.grid, roll.result, s.omr.filled_min)
+        if roll.result is not None:
+            debug["omr_scores"] = roll.result.scores
+            debug["omr_baseline"] = roll.result.baseline
+
     timings["total"] = round(sum(timings.values()), 1)
     record = SheetRecord(
         sheet_id=page.sheet_id,
         source=source,
         pipeline_version=__version__,
         status=RecordStatus.REVIEW_REQUIRED,
-        review_reasons=[*rect.issues, *qual.warnings, NOT_BUILT],
+        review_reasons=[*rect.issues, *qual.warnings, *(roll.reasons if roll else []), NOT_BUILT],
         quality=qual,
         rectification=Rectification(
             method=rect.method,
@@ -102,9 +229,10 @@ def _process_page(page: intake.LoadedPage, cfg: AppConfig, engines: Engines) -> 
             confidence=round(rect.confidence, 3),
             flat_to_image=rect.flat_to_image.tolist(),
         ),
+        fields=fields,
         timings_ms=timings,
     )
-    return PipelineOutput(record, {"flat": rect.flat})
+    return PipelineOutput(record, images, debug)
 
 
 def run(path: str | Path, cfg: AppConfig, engines: Engines) -> list[PipelineOutput]:

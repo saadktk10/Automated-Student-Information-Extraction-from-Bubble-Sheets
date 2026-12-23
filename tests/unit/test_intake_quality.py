@@ -147,6 +147,7 @@ def test_page_not_found_gives_failed_record_with_advice(tmp_path):
 
 
 def test_readable_page_is_flat_and_flagged_until_fields_exist(tmp_path):
+    # The drawn form has one block of bubbles with 12 rows: not an ID grid, so no roll number.
     path = Path(tmp_path / "form.png")
     cv2.imwrite(str(path), blank_form(PAGE))
     (output,) = run(path, CFG, _FakeEngines())
@@ -154,9 +155,14 @@ def test_readable_page_is_flat_and_flagged_until_fields_exist(tmp_path):
     assert record.rectification.method == "markers"
     assert output.images["flat"].shape == (PAGE.height, PAGE.width, 3)
     assert record.status is RecordStatus.REVIEW_REQUIRED
-    assert record.fields == {}
+    assert list(record.fields) == ["roll_number"]
+    assert record.fields["roll_number"].status.value == "unreadable"
+    assert record.fields["roll_number"].value is None
+    assert any("could not be found" in reason for reason in record.review_reasons)
 
 
 class _FakeEngines:
     def page_words(self, image):
-        return ["Student", "Name", "Registration"]
+        from bubblesheet.ocr.base import Word
+
+        return [Word(t, 0.9, (0, 0, 10, 10)) for t in ("Student", "Name", "Registration")]

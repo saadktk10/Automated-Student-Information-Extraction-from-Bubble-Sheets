@@ -23,6 +23,7 @@ import numpy as np
 from rapidfuzz import fuzz
 
 from bubblesheet.config import FieldsCfg, OrientationCfg, PageCfg, RectifyCfg
+from bubblesheet.ocr.base import Word
 from bubblesheet.pipeline.errors import EngineError, PageNotFound
 
 __all__ = ["EngineError", "PageNotFound", "Rectified", "make_upright", "rectify"]
@@ -38,6 +39,7 @@ class Rectified:
     confidence: float
     rotation_deg: int = 0
     issues: list[str] = field(default_factory=list)  # sentences for the reviewer
+    words: list[Word] = field(default_factory=list)  # OCR words of the upright flat page, flat-page boxes
 
 
 # ---------- shared helpers ----------
@@ -386,7 +388,7 @@ def _resize_width(image: np.ndarray, width: int) -> np.ndarray:
 
 def make_upright(
     rect: Rectified,
-    read_words: Callable[[np.ndarray], list[str]],
+    read_words: Callable[[np.ndarray], list[Word]],
     fields: FieldsCfg,
     page: PageCfg,
     cfg: OrientationCfg,
@@ -401,15 +403,20 @@ def make_upright(
     targets = label_words(fields, cfg.word_min_len)
     candidates = {0: rect, 180: rotate_180(rect, page)}
 
+    words_at: dict[int, list[Word]] = {}
+
     def counts_at(width: int | None) -> dict[int, int]:
-        return {
-            deg: count_label_words(
-                read_words(c.flat if width is None else _resize_width(c.flat, width)),
-                targets,
-                cfg.word_similarity,
-            )
-            for deg, c in candidates.items()
-        }
+        counts = {}
+        for deg, c in candidates.items():
+            image = c.flat if width is None else _resize_width(c.flat, width)
+            scale = c.flat.shape[1] / image.shape[1]
+            words = [
+                Word(w.text, w.confidence, tuple(int(round(v * scale)) for v in w.box))
+                for w in read_words(image)
+            ]
+            words_at[deg] = words  # boxes in flat-page pixels, kept for later stages
+            counts[deg] = count_label_words([w.text for w in words], targets, cfg.word_similarity)
+        return counts
 
     try:
         counts = counts_at(cfg.work_width)
@@ -420,6 +427,7 @@ def make_upright(
         return rect, {}
     best = max(counts, key=lambda deg: (counts[deg], deg == 0))
     chosen = candidates[best]
+    chosen.words = words_at[best]
     other = counts[180 - best]
     if abs(counts[best] - other) < cfg.margin:
         chosen.issues.append("It is not clear which way up the page is; check that it is not upside down.")

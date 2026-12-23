@@ -59,9 +59,29 @@ ocr:
   trocr_model: models/trocr-base-handwritten   # local copy of microsoft/trocr-base-handwritten (relative to repo root)
   easyocr_languages: [en]
 omr:
-  filled_min: 0.25            # below this the column counts as blank
-  second_mark_max: 0.25       # second-highest at or above this means a double mark
-  expected_rows: 10
+  # Both rules apply to the fill score minus the grid's median score (the empty-bubble level on this
+  # sheet; at most 10% of ID bubbles are filled). Raw scores of empty bubbles reached 0.26 on a blurry
+  # photo, above the spec's starting 0.25. Adjusted on dev: empty at most 0.041, faint marks from 0.177,
+  # normal marks from 0.628 (Phase 3), so 0.10 sits in the gap.
+  filled_min: 0.10            # below this the column counts as blank
+  second_mark_max: 0.10       # second-highest at or above this means a double mark
+  expected_rows: 10           # digits 0 to 9: the ID pattern. Answer blocks have more rows
+  paper_kernel: 0.05          # local paper brightness is measured over this share of the page width
+  dark_levels: [0.6, 0.7, 0.8, 0.85]  # darkness levels tried for bubble outlines (faint on dark photos)
+  radius_min: 0.0065          # bubble radius range, share of the page width (about 8 to 18 px)
+  radius_max: 0.0145
+  circle_aspect_max: 1.3      # bounding box longer side / shorter side
+  circle_fill_min: 0.7        # outline area / enclosing circle area
+  link_factor: 3.4            # circles closer than this many radii belong to the same block
+  spacing_tolerance: 0.25     # a row or column may sit this share of a step off the even spacing
+  pitch_ratio_tolerance: 0.2  # row and column spacing of an ID grid may differ by this share
+  baseline_max: 0.3           # empty-bubble level above this: the grid looks shaded, so refuse. Dev 0.11 to 0.22
+  box_pad: 1.5                # the grid's box reaches this many bubble radii beyond the outer bubbles
+  min_found_share: 0.5        # at least this share of a grid's bubbles must be found, not filled in
+  inner_radius: 0.6           # fill is measured inside this share of the bubble radius
+  label_word_min_len: 4       # roll label words used to choose between several 10-row blocks
+  label_similarity: 85
+  label_max_distance: 0.1     # share of the page height. A roll label must be this close to the grid
 recognise:
   ink_empty_max: null         # set from dev data in Phase 5
   engine_for:

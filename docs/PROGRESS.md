@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 2, built, waiting for the user's "continue"
+**Current phase:** 3, built, waiting for the user's "continue"
 **Last updated:** 2026-12-23
 
 | Phase | Status | Key result | Commit |
@@ -8,7 +8,7 @@
 | 0 Harness and setup | Done | `make check` 20/20 fast tests pass; guard blocks test reads and allows dev reads; Tesseract and EasyOCR read a dev crop correctly; TrOCR runs | see `git log` |
 | 1 Contracts and evaluation | Done | `make check` 91/91 fast tests pass. The evaluator scores the `nothing` stand-in at 0/19 roll, 0/5 refusals, 0/216 boxes, and the `oracle` stand-in at 19/19 roll, 5/5 refusals, 216/216 boxes, 0/24 silent errors | see `git log` |
 | 2 Flat page | Done | 24/24 dev pages flat and upright; corner error median 0.69 px, max 2.14 px (limit 8); 2.0 s per sheet | see `git log` |
-| 3 Roll number demo | Not started | | |
+| 3 Roll number demo | Done | Roll number 19/19 on single-mark sheets, 5/5 blank or double refused; the ID grid found on all 24 is the real one (IoU 0.72 to 0.74 with the labelled box) | see `git log` |
 | 4 Find the fields | Not started | | |
 | 5 Read the text | Not started | | |
 | 6 Complete product | Not started | | |
@@ -59,12 +59,28 @@ Orientation: the right rotation showed 6 to 15 label words, the wrong one 0, on 
 Time per sheet (mean / median / p95): 2035 / 1996 / 2439 ms, almost all of it the two Tesseract passes for orientation.
 Quality on dev: blur 58 to 3406 (no warning at 50); paper brightness dark photos 0.44 to 0.56, other photos 0.69 to 0.86, scans 1.0 (warning below 0.6, so the 6 dark photos warn).
 
+## Phase 3 measurements
+Rerun with `make eval`; one sheet with `uv run python -m bubblesheet.cli extract <image> --debug`.
+
+| Check | Result |
+|---|---|
+| Roll number, one mark per column (b) | 19/19 |
+| Correct refusal, blank or double | 5/5 (A_05, A_07, B_07, B_08, C_05) |
+| Roll number, all sheets (a) | 19/24 (the 5 refusals count as not correct) |
+| ID grid found, 10 x 8, on the labelled roll box | 24/24, IoU 0.717 to 0.738; no answer block chosen |
+| Roll label next to the grid | 23/24 in the quick page words; B_04 found by the full-size local read |
+| Fill scores (raw, spec's definition) | empty up to 0.264, faint marks from 0.321, normal from 0.816 |
+| Fill scores minus the grid's median | empty up to 0.041, faint marks from 0.177, normal from 0.628; rule at 0.10 |
+| Empty-bubble level per sheet | 0.11 to 0.22 (refuse above 0.3) |
+| Time per sheet | 1.5 to 3.5 s across runs (orientation Tesseract varies with laptop load; OMR about 0.16 s) |
+
 ## Dev metrics over time
 Add a row after each `make eval` of the real pipeline. Use counts, such as 19/19.
 
 | Date | Commit | Pages upright | Roll (single mark) | Refusals | Field detection | CER printed | CER handwritten | Silent errors |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-23 | Phase 2 | 24/24 | 0/19 (not built) | 0/5 (not built) | 0/216 (not built) | n/a | n/a | 0/24 (all flagged) |
+| 2026-12-23 | Phase 3 | 24/24 | 19/19 | 5/5 | 24/216 (roll grid only) | n/a | n/a | 0/24 (all flagged) |
 
 ## Known problems
 
