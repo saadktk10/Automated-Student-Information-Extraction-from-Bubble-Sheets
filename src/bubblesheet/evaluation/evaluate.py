@@ -479,6 +479,8 @@ def write_per_sheet(evals: list[SheetEval], path: Path) -> None:
                 "coverage",
                 "record_status",
                 "corner_error_px",
+                "confidence",
+                "alternatives",
             ]
         )
         for ev in evals:
@@ -503,6 +505,8 @@ def write_per_sheet(evals: list[SheetEval], path: Path) -> None:
                         f"{det[1]:.3f}" if det else "",
                         ev.record.status.value,
                         "" if ev.corner_error_px is None else f"{ev.corner_error_px:.2f}",
+                        f"{result.confidence:.3f}" if result else "",
+                        "; ".join(result.alternatives) if result else "",
                     ]
                 )
 

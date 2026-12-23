@@ -43,11 +43,11 @@ The order and the "done when" test for each phase are in `MASTER_PROMPT.md` sect
 - [x] Engine choice per field type
 
 ## Phase 6: Complete product
-- [ ] Validation and review reasons
-- [ ] SQLite, corrections, reprocessing
-- [ ] CSV, JSON and XLSX export
-- [ ] Batch mode
-- [ ] App: Extract, Review queue, Records
+- [x] Validation and review reasons
+- [x] SQLite, corrections, reprocessing
+- [x] CSV, JSON and XLSX export
+- [x] Batch mode
+- [x] App: Extract, Review queue, Records
 
 ## Phase 7: Final evaluation and submission
 - [ ] Freeze, tag, get approval, run test once

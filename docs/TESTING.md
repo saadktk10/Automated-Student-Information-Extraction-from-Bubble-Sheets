@@ -34,21 +34,21 @@ Mark tests that load OCR models with `@pytest.mark.slow`. `make test` skips them
 - [x] A label and value in one OCR box are split
 
 **Validation**
-- [ ] Each format rule: one valid case and two invalid
-- [ ] 31/02/2026 is rejected, 29/02/2024 is accepted
-- [ ] `O` to `0` only where a digit is required
+- [x] Each format rule: one valid case and two invalid
+- [x] 31/02/2026 is rejected, 29/02/2024 is accepted
+- [x] `O` to `0` only where a digit is required
 - [x] A value with any status other than `ok` raises an error
 
 **Storage and export**
-- [ ] `06613186` survives CSV, XLSX and JSON, and reading back
-- [ ] The same file twice gives one record
-- [ ] Reprocessing a reviewed sheet keeps the corrections and their history
-- [ ] A cell starting with `=` does not run as a formula
-- [ ] Deleting a sheet removes rows, crops and files
+- [x] `06613186` survives CSV, XLSX and JSON, and reading back
+- [x] The same file twice gives one record
+- [x] Reprocessing a reviewed sheet keeps the corrections and their history
+- [x] A cell starting with `=` does not run as a formula
+- [x] Deleting a sheet removes rows, crops and files
 
 **Batch and evaluation**
-- [ ] One bad file does not stop the batch
-- [ ] Resume skips finished files
+- [x] One bad file does not stop the batch
+- [x] Resume skips finished files
 - [x] Metrics match hand-worked examples
 - [x] The guard blocks a test read and allows a dev read
 

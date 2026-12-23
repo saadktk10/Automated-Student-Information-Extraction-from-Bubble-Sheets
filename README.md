@@ -2,7 +2,7 @@
 
 Reads student details from scanned or photographed bubble sheets and returns one structured record per sheet. Doubtful values go to a person for review. MCQ answers are never read or graded.
 
-**Status:** Phases 0 to 3 built: the page is made flat and upright, and the roll number is read from the ID bubbles. See `docs/PROGRESS.md`.
+**Status:** Phases 0 to 6 built: a complete local product (pipeline, review app, storage, exports). Phase 7 is the one final test run. See `docs/PROGRESS.md`.
 
 ## Build it with Claude Code
 1. Put `bubble_sheet_dataset.zip` in this folder, if it is not here already.
@@ -50,6 +50,15 @@ Prints the roll number, or `none` with the reason when a column is blank or doub
 
 (`uv run python -m bubblesheet.cli` is used instead of `uv run bubblesheet` because Windows Application Control can block the generated launcher.)
 
+### Process a folder, review, export
+```
+uv run python -m bubblesheet.cli batch data/dev/images        # add --resume to skip finished files
+uv run python -m bubblesheet.cli review-list
+uv run python -m bubblesheet.cli export --format xlsx --out records.xlsx   # or csv, json
+make app                                                       # the review app, on http://localhost:8501
+```
+Records, crops and the database live in `outputs/` on this computer (git-ignored). The app has three pages: Extract (upload and process), Review queue (fix flagged fields, with your name in the audit trail) and Records (search, export, delete).
+
 ### Measure it
 `make eval` scores the pipeline on the 24 dev sheets and writes `outputs/eval/<run>/summary.md`.
 
@@ -57,4 +66,7 @@ Prints the roll number, or `none` with the reason when a column is blank or doub
 - Phase 0: environment, dataset split, test-split guard, OCR smoke test.
 - Phase 1: record format, settings, evaluator.
 - Phase 2: intake, quality check, flat and upright page (24/24 dev).
-- Phase 3: roll number from the ID bubbles (19/19 read, 5/5 refused on dev). Other fields come in Phases 4 and 5.
+- Phase 3: roll number from the ID bubbles (19/19 read, 5/5 refused on dev).
+- Phase 4: fields found from their labels (213/216 on dev).
+- Phase 5: text read by EasyOCR, Tesseract and TrOCR, chosen per field type (comparison in `docs/REPORT.md`).
+- Phase 6: format checks and review reasons, SQLite with corrections, CSV/JSON/XLSX export, batch mode, review app.

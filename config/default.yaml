@@ -156,13 +156,26 @@ recognise:
     text: tesseract
   second_for:
     name: trocr               # names: a second reading; disagreement keeps both and asks for review
+lookalike:
+  # Look-alike swaps, used only in a part of a value whose format fixes the character type
+  to_digit: {"O": "0", "o": "0", "D": "0", "Q": "0", "I": "1", "l": "1", "i": "1", "|": "1", "Z": "2", "z": "2", "S": "5", "s": "5", "G": "6", "b": "6", "B": "8", "g": "9", "q": "9"}
+  to_letter: {"0": "O", "1": "I", "2": "Z", "5": "S", "6": "G", "8": "B"}
 review:
-  min_confidence: {}          # set per field and engine from dev data in Phase 6
+  # Below these, a reading that passed its format check still goes to review. Chosen on dev with
+  # scripts/choose_thresholds.py (fewest wrong readings left, then fewest right ones sent): see
+  # outputs/phase6/thresholds.md. 24 sheets is a small sample, so the values are round.
+  min_confidence:
+    registration_number: 0.9  # catches 4/4 wrong, sends 8 right
+    subject_code: 0.7         # catches 2/3 wrong, sends 4 right
+    subject_name: 0.7         # catches 3/3 wrong, sends 1 right
+  quality_warnings_need_review: true   # a dark, blurred, small or almost-white image always goes to a person
 batch:
   workers: 1                  # 7.4 GB RAM: each worker loads its own OCR models
   sheet_timeout_s: 120
 storage:
   root: outputs
+  database: bubblesheet.db    # inside the storage root
+  crop_margin: 0.15           # share of a field box's height shown around its crop for the reviewer
   retention_days: null        # null keeps records until deleted
 evaluation:
   iou_min: 0.5                # a detected value box counts as found at this IoU or more

@@ -1,8 +1,8 @@
 """Run the pipeline stages on one file: image in, record (and pictures for the reviewer) out.
 
 Built so far: intake -> quality -> rectify -> upright (Phase 2) -> ID bubbles (Phase 3) -> field
-location (Phase 4) -> text reading and the written-roll cross-check (Phase 5). Format checks come in
-Phase 6, so records always ask for review until then.
+location (Phase 4) -> text reading and the written-roll cross-check (Phase 5). -> validation and
+review reasons (Phase 6).
 """
 
 from __future__ import annotations
@@ -17,7 +17,6 @@ import numpy as np
 
 from bubblesheet import __version__
 from bubblesheet.config import AppConfig, Hint
-from bubblesheet.evaluation.metrics import to_iso_date
 from bubblesheet.models import (
     FieldResult,
     FieldStatus,
@@ -28,10 +27,9 @@ from bubblesheet.models import (
     Source,
 )
 from bubblesheet.ocr.base import Word
-from bubblesheet.pipeline import annotate, enhance, intake, locate, omr, quality, recognise, rectify
+from bubblesheet.pipeline import annotate, enhance, intake, locate, omr, quality, recognise, rectify, validate
 from bubblesheet.pipeline.errors import EngineError, PipelineError
 
-NOT_BUILT = "Values are read but not checked yet: format checks are built in Phase 6."
 NOT_READ = "Found on the page but not read yet: text reading is built in Phase 5."
 
 
@@ -230,14 +228,6 @@ def read_text_fields(
         elif reading.agreed is False:
             reason = f"The two reading engines disagree on the {readable}; both readings are kept."
             results[name] = FieldResult(status=FieldStatus.AMBIGUOUS, issues=[reason], **common)
-        elif spec.date_format:
-            iso = to_iso_date(reading.text, spec.date_format)
-            if iso is None:
-                reason = f"The {readable} was read but is not a real date."
-                results[name] = FieldResult(status=FieldStatus.UNREADABLE, issues=[reason], **common)
-            else:
-                results[name] = FieldResult(status=FieldStatus.OK, value=iso, **common)
-                continue
         else:
             results[name] = FieldResult(status=FieldStatus.OK, value=reading.text, **common)
             continue
@@ -471,19 +461,17 @@ def _process_page(page: intake.LoadedPage, cfg: AppConfig, engines: Engines) -> 
     images["annotated"] = annotated
 
     timings["total"] = round(sum(timings.values()), 1)
+    reasons = list(
+        dict.fromkeys(
+            [*rect.issues, *qual.warnings, *(roll.reasons if roll else []), *cross_reasons, *locate_reasons]
+        )
+    )
     record = SheetRecord(
         sheet_id=page.sheet_id,
         source=source,
         pipeline_version=__version__,
-        status=RecordStatus.REVIEW_REQUIRED,
-        review_reasons=[
-            *rect.issues,
-            *qual.warnings,
-            *(roll.reasons if roll else []),
-            *cross_reasons,
-            *locate_reasons,
-            NOT_BUILT,
-        ],
+        status=RecordStatus.REVIEW_REQUIRED if reasons else RecordStatus.REVIEW_NOT_REQUIRED,
+        review_reasons=reasons,
         quality=qual,
         rectification=Rectification(
             method=rect.method,
@@ -494,22 +482,33 @@ def _process_page(page: intake.LoadedPage, cfg: AppConfig, engines: Engines) -> 
         fields=fields,
         timings_ms=timings,
     )
+    record = validate.check_record(record, cfg)
+    lap("validate")
+    record = record.model_copy(
+        update={
+            "timings_ms": {**timings, "total": round(sum(v for k, v in timings.items() if k != "total"), 1)}
+        }
+    )
     return PipelineOutput(record, images, debug)
 
 
-def run(path: str | Path, cfg: AppConfig, engines: Engines) -> list[PipelineOutput]:
-    """Process every page in a file. A file that cannot be read gives one failed record, traceable by
-    the hash of its bytes (docs/DESIGN.md section 8)."""
+def failed_output(path: str | Path, message: str) -> PipelineOutput:
+    """A failed record for a whole file, traceable by the hash of its bytes (DESIGN section 8)."""
     path = Path(path)
+    if path.is_file():
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        sheet_id = digest[:12]
+    else:  # nothing was read: no image hash to record
+        digest = "0" * 64
+        sheet_id = hashlib.sha256(str(path).encode()).hexdigest()[:12]
+    source = Source(filename=path.name, sha256=digest, width=0, height=0)
+    return PipelineOutput(_failed(source, sheet_id, message, {}))
+
+
+def run(path: str | Path, cfg: AppConfig, engines: Engines) -> list[PipelineOutput]:
+    """Process every page in a file. A file that cannot be read gives one failed record."""
     try:
         pages = intake.load(path, cfg.settings.intake)
     except PipelineError as exc:
-        if path.is_file():
-            digest = hashlib.sha256(path.read_bytes()).hexdigest()
-            sheet_id = digest[:12]
-        else:  # nothing was read: no image hash to record
-            digest = "0" * 64
-            sheet_id = hashlib.sha256(str(path).encode()).hexdigest()[:12]
-        source = Source(filename=path.name, sha256=digest, width=0, height=0)
-        return [PipelineOutput(_failed(source, sheet_id, str(exc), {}))]
+        return [failed_output(path, str(exc))]
     return [_process_page(page, cfg, engines) for page in pages]

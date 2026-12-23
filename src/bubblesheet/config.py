@@ -206,8 +206,14 @@ class RecogniseCfg(_Strict):
     writein_min_conf: float = Field(ge=0, le=1)  # a written roll reading counts as confident from here
 
 
+class LookalikeCfg(_Strict):
+    to_digit: dict[str, str]
+    to_letter: dict[str, str]
+
+
 class ReviewCfg(_Strict):
     min_confidence: dict[str, float] = Field(default_factory=dict)
+    quality_warnings_need_review: bool = True
 
 
 class BatchCfg(_Strict):
@@ -217,6 +223,8 @@ class BatchCfg(_Strict):
 
 class StorageCfg(_Strict):
     root: str
+    database: str = "bubblesheet.db"
+    crop_margin: float = Field(default=0.15, ge=0)
     retention_days: int | None = Field(default=None, ge=1)
 
 
@@ -240,6 +248,7 @@ class Settings(_Strict):
     ocr: OcrCfg
     omr: OmrCfg
     recognise: RecogniseCfg
+    lookalike: LookalikeCfg
     review: ReviewCfg
     batch: BatchCfg
     storage: StorageCfg

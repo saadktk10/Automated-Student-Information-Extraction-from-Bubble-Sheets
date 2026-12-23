@@ -3,15 +3,15 @@
 For the next person or Claude session. Keep it short enough to read in two minutes, and rewrite the first three sections at the end of every session.
 
 ## Current state
-- **Phase:** 5 built. Waiting for the user's "continue" to start Phase 6.
-- **Works:** `make check` (ruff + 192 fast tests), slow tests (`uv run pytest -m slow`, 14), `make eval`, `python -m bubblesheet.cli extract IMAGE [--json] [--annotate] [--debug]`, `scripts/{contact_sheet,annotate_dev,layout_test,compare_engines}.py`.
-- **Built:** Phases 1 to 3 (evaluator, flat page, roll number) and Phase 4 `pipeline/locate.py`: text lines read in one stacked Tesseract call, label matching, value regions, one-to-one assignment. Phase 5 reads every field (`pipeline/recognise.py`, `ocr/*_engine.py`) and cross-checks the handwritten roll number. Records hold values but always say "not checked yet" until Phase 6.
+- **Phase:** 6 built. Waiting for the user's "continue" to start Phase 7 (the one final test run).
+- **Works:** `make check` (ruff + 232 fast tests), slow tests (`uv run pytest -m slow`, 17), `make eval`, `make app`, CLI `extract`, `batch [--resume] [--workers N]`, `review-list`, `export --format csv|json|xlsx --out FILE`, scripts in `scripts/`.
+- **Built:** Phases 1 to 3 (evaluator, flat page, roll number) and Phase 4 `pipeline/locate.py`: text lines read in one stacked Tesseract call, label matching, value regions, one-to-one assignment. Phase 5 reads every field and cross-checks the handwritten roll. Phase 6: `pipeline/validate.py`, `storage/{db,files,export}.py`, `service.py` (all methods), `app/streamlit_app.py`. Data lives in `outputs/` (`bubblesheet.db`, `sheets/<id>/`).
 - **Git:** commits as `saadktk10`, no AI co-author lines; pushed over SSH to `github.com:saadktk10/...` (public). Push only when the user asks.
-- **Measured so far:** pages 24/24; roll 19/19, refusals 5/5; detection 213/216; student names 16/24, CER printed 14.8%, handwritten 32.8%; 6.4 s per sheet. See `PROGRESS.md`.
+- **Measured so far (dev):** pages 24/24; roll 19/19, refusals 5/5; detection 213/216; silent errors 0/24; review rate 23/24; about 7 s per sheet. See `PROGRESS.md`.
 - **Watch:** OMR rules use the fill score minus the grid median, at 0.10 (not the spec's raw 0.25; DECISIONS 42). A roll reading is trusted only with a roll label beside the grid (DECISIONS 49). A `doubtful` field location (DECISIONS 60) must never be read as `ok` in Phase 5.
 
 ## Next action
-Phase 6: `validate.py` (trim, normalise, look-alike swaps only where the format fixes the type, format checks from `fields.yaml`, calendar dates, cross-checks, confidence thresholds chosen from dev as in EVALUATION.md), review reasons, then remove the "not checked yet" hold; SQLite storage with corrections kept; CSV/JSON/XLSX export (leading zeros, formula protection); batch mode; the Streamlit app. Watch: 40 wrong `ok` values on dev today (registration 11, subject code 9...) must become review, not silent errors.
+Phase 7: freeze code and config, tag the commit, and ask the user to create `.final_eval_approved` (never create it yourself). Then run the final test evaluation once (EVALUATION.md, "The final test run"), report the numbers as they are, and complete `REPORT.md` (results, failure cases with images, limitations, improvements) and `DEMO.md`. Do not tune after the test run.
 
 ## Open questions
 
@@ -38,6 +38,12 @@ Answered: the demo runs on the user's laptop, AMD Ryzen 5 7430U, 7.4 GB RAM, no 
 
 ## Session log
 Newest first. Three to five lines each.
+
+### 2026-12-23, Phase 6
+Done: validation with look-alike swaps per format part, review reasons, thresholds from dev, SQLite with corrections and audit, file store, CSV/JSON/XLSX export, batch (resume, duplicates, process pool), CLI commands, Streamlit app; 40 new tests.
+Measured: silent errors 0/24, review 23/24; batch of 24 dev sheets, a fix and its audit rows, 06613186 kept in all three formats.
+Problems: pattern split broke on `[A-Z]`; SQLite across Streamlit threads; review found the app dropping chosen values, corrections saved unchecked, and reviewed sheets changing silently. All fixed test-first.
+Next: Phase 7 on "continue" (needs the user's approval file).
 
 ### 2026-12-23, Phase 5
 Done: EasyOCR, Tesseract, TrOCR and fake engines; crop cleaning and blank detection; engine comparison (REPORT section 6) and choice; reading in the pipeline; written-roll cross-check; 27 new tests.

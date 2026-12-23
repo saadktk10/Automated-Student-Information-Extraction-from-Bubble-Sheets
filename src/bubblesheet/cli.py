@@ -79,6 +79,62 @@ def extract(
 
 
 @app.command()
+def batch(
+    folder: Path = typer.Argument(..., help="A folder of JPG, PNG, TIFF or PDF sheets"),
+    workers: int = typer.Option(1, help="Worker processes. Each loads its own OCR models (memory)"),
+    resume: bool = typer.Option(
+        False, "--resume", help="Skip files already done with this version and config"
+    ),
+) -> None:
+    """Process every sheet in a folder and store the records. A bad file never stops the batch."""
+    from bubblesheet.service import ExtractionService
+
+    service = ExtractionService()
+
+    def progress(done: int, total: int, name: str) -> None:
+        typer.echo(f"  {done}/{total} done")
+
+    result = service.process_batch(folder, workers=workers, resume=resume, on_progress=progress)
+    c = result.counts
+    typer.echo(
+        f"Batch {result.run_id}: {c['total']} sheets, {c['needs_review']} need review, {c['failed']} failed, "
+        f"{c['total'] - c['needs_review'] - c['failed']} do not."
+    )
+    if result.skipped:
+        typer.echo(f"Skipped {len(result.skipped)} files already done (--resume).")
+
+
+@app.command("review-list")
+def review_list() -> None:
+    """List the sheets that need review, with the reasons."""
+    from bubblesheet.service import ExtractionService
+
+    queue = ExtractionService().list_review_queue()
+    if not queue:
+        typer.echo("Nothing to review.")
+    for row in queue:
+        typer.echo(f"{row['sheet_id']}  {row['filename']}")
+        for reason in row["review_reasons"]:
+            typer.echo(f"  - {reason}")
+
+
+@app.command("export")
+def export_records(
+    fmt: str = typer.Option(..., "--format", help="csv, json or xlsx"),
+    out: Path = typer.Option(..., "--out", help="File to write"),
+) -> None:
+    """Export every stored record (final values, status and reasons)."""
+    from bubblesheet.service import ExtractionService
+
+    try:
+        path = ExtractionService().export(fmt, out)
+    except ValueError as exc:
+        typer.echo(f"Error: {exc}", err=True)
+        raise typer.Exit(1) from None
+    typer.echo(f"Wrote {path}")
+
+
+@app.command()
 def evaluate(
     split: str = typer.Option("dev", help="dev, or test for the one final run"),
     final: bool = typer.Option(False, "--final", help="Final test run. Needs the user's approval file"),

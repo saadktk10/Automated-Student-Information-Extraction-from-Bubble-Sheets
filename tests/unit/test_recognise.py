@@ -136,15 +136,9 @@ def test_a_read_name_is_ok_with_its_text():
     assert result.status is FieldStatus.OK and result.value == "Ali Raza" and reasons == []
 
 
-def test_a_date_is_stored_as_iso_with_the_written_text_in_raw():
+def test_a_date_is_passed_on_as_read_for_validation():
     result, _ = run_read("exam_date", "08/11/2024")
-    assert result.value == "2024-11-08" and result.raw == "08/11/2024"
-
-
-def test_an_impossible_date_is_unreadable():
-    result, reasons = run_read("exam_date", "31/02/2026")
-    assert result.status is FieldStatus.UNREADABLE and result.value is None and result.raw == "31/02/2026"
-    assert "not a real date" in reasons[0]
+    assert result.status is FieldStatus.OK and result.value == "08/11/2024"
 
 
 def test_an_empty_box_is_empty_and_asks_for_review():

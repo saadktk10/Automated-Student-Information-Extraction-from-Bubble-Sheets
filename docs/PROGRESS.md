@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 5, built, waiting for the user's "continue"
+**Current phase:** 6, built, waiting for the user's "continue"
 **Last updated:** 2026-12-23
 
 | Phase | Status | Key result | Commit |
@@ -11,7 +11,7 @@
 | 3 Roll number demo | Done | Roll number 19/19 on single-mark sheets, 5/5 blank or double refused; the ID grid found on all 24 is the real one (IoU 0.72 to 0.74 with the labelled box) | see `git log` |
 | 4 Find the fields | Done | Field detection 213/216 (98.6%, target 95%): A 72/72, B 72/72, C 69/72; the 3 misses are flagged, not silent. Layout test: C 16/64 without its label words, 69/72 with them, A and B unchanged | see `git log` |
 | 5 Read the text | Done | Engine comparison in REPORT section 6; engines chosen per field type. Dev: student name 16/24, father 11/23, CER printed 14.8%, handwritten 32.8%, silent errors 0/24 (records still held for review) | see `git log` |
-| 6 Complete product | Not started | | |
+| 6 Complete product | Done | Validation, SQLite with corrections, CSV/JSON/XLSX, batch, app. Dev: silent errors 0/24 (0/1 of unflagged), review rate 23/24. Done-when walked through: batch of 24, a flagged sheet fixed, audit rows, 06613186 kept in all three formats | see `git log` |
 | 7 Final evaluation | Not started | | |
 | 8 Hardening | Not started | | |
 | 9 Backend | Not now (user, 2026-12-22) | | |
@@ -106,6 +106,21 @@ Rerun with `uv run python scripts/compare_engines.py` (table in `docs/REPORT.md`
 | Silent errors | 0/24, because every record still says "not checked yet" |
 | Time per sheet | mean 6.4 s with models preloaded (TrOCR's second reading of names is about 3.5 s) |
 
+## Phase 6 measurements
+Rerun with `make eval`, `uv run python scripts/choose_thresholds.py outputs/eval/<run>/per_sheet.csv`, and the CLI walk-through below.
+
+| Check | Result |
+|---|---|
+| Silent errors: of unflagged / of all | 0/1 / 0/24 |
+| Review rate | 23/24. Main causes: name engines disagree (8 student, 12 father), values that fail their format, the confidence thresholds, dark photos |
+| Wrong values still marked `ok` | subject code 1, exam date 1, both on sheets flagged for other reasons |
+| Complete records | 2/24 |
+| CER on final values, printed / handwritten | 30.3% / 52.8%: values held for review count as fully missing, so refusing never improves CER |
+| Thresholds (dev) | registration 0.9, subject code 0.7, subject name 0.7 (`outputs/phase6/thresholds.md`) |
+| CLI walk-through | `batch data/dev/images`: 24 sheets, 23 need review, 0 failed. sheet_A_01 fixed (registration confirmed) and review finished: 2 audit rows; roll 06613186 kept in CSV, JSON and XLSX |
+| App | launches on localhost (health ok); AppTest: fix a flagged sheet, choose a suggestion, audit rows |
+| Time per sheet | about 7 s on this laptop, models preloaded |
+
 ## Dev metrics over time
 Add a row after each `make eval` of the real pipeline. Use counts, such as 19/19.
 
@@ -115,6 +130,7 @@ Add a row after each `make eval` of the real pipeline. Use counts, such as 19/19
 | 2026-12-23 | Phase 3 | 24/24 | 19/19 | 5/5 | 24/216 (roll grid only) | n/a | n/a | 0/24 (all flagged) |
 | 2026-12-23 | Phase 4 | 24/24 | 19/19 | 5/5 | 213/216 | n/a | n/a | 0/24 (all flagged) |
 | 2026-12-23 | Phase 5 | 24/24 | 19/19 | 5/5 | 213/216 | 14.8% (122/822) | 32.8% (268/816) | 0/24 (all flagged) |
+| 2026-12-23 | Phase 6 | 24/24 | 19/19 | 5/5 | 213/216 | 30.3% (249/822) final | 52.8% (431/816) final | 0/1 unflagged, 0/24 all |
 
 ## Known problems
 
