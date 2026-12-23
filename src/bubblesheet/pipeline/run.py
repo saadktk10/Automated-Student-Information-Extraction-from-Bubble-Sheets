@@ -424,6 +424,7 @@ def _process_page(page: intake.LoadedPage, cfg: AppConfig, engines: Engines) -> 
     except PipelineError as exc:
         timings["total"] = round(sum(timings.values()), 1)
         record = _failed(source, page.sheet_id, str(exc), timings)
+        record = record.model_copy(update={"review_reasons": [str(exc), *qual.warnings]})
         return PipelineOutput(record.model_copy(update={"quality": qual}))
 
     norm = enhance.for_omr(rect.flat, s.omr)

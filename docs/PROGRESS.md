@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 7, done, waiting for the user's "continue" (Phase 8 is optional hardening)
+**Current phase:** 8, built (Docker image not yet built: needs the user's decision), waiting for the user
 **Last updated:** 2026-12-23
 
 | Phase | Status | Key result | Commit |
@@ -13,7 +13,7 @@
 | 5 Read the text | Done | Engine comparison in REPORT section 6; engines chosen per field type. Dev: student name 16/24, father 11/23, CER printed 14.8%, handwritten 32.8%, silent errors 0/24 (records still held for review) | see `git log` |
 | 6 Complete product | Done | Validation, SQLite with corrections, CSV/JSON/XLSX, batch, app. Dev: silent errors 0/24 (0/1 of unflagged), review rate 23/24. Done-when walked through: batch of 24, a flagged sheet fixed, audit rows, 06613186 kept in all three formats | see `git log` |
 | 7 Final evaluation | Done | Test (12, run once on tag `v0.1.0-final-eval`): silent errors 0/12, review 11/12, pages 11/12, detection 96/108, roll single-mark 9/11, refusal 1/1. REPORT and DEMO complete | see `git log` |
-| 8 Hardening | Not started | | |
+| 8 Hardening | Done except Docker | Bad-input batch: 24 dev sheets stored, corrupt file, non-sheet photo and blank page failed with clear advice, duplicate kept once with a note. Time limits, crash handling, JSON logs without values, delete/purge, monitoring, corrections export. Dockerfile written, not built | see `git log` |
 | 9 Backend | Not now (user, 2026-12-22) | | |
 
 ## Phase 0 measurements
@@ -133,6 +133,19 @@ Run once, `outputs/eval/20261223-154253-test/`, on commit `c6b7800` (tag `v0.1.0
 | Silent errors | 0/24 | 0/12 |
 | Review rate | 23/24 | 11/12 |
 
+## Phase 8 measurements
+Rerun with `uv run python scripts/bad_input_batch.py` (writes `outputs/phase8/bad_input_batch.md`) and `uv run pytest -m slow`.
+
+| Input | Result | Reason given |
+|---|---|---|
+| 24 dev sheets | 24 stored, 0 failed | (as in the dev evaluation) |
+| Corrupt file | failed | "The image file is damaged and cannot be opened. Scan or photograph it again." |
+| Photo that is not a sheet | failed | "The page could not be found in the image. Retake the photo or scan with the whole sheet and all four corner squares visible." |
+| Duplicate of a dev sheet | not processed again | "The same file as sheet_A_01.jpg; one record is kept." |
+| Blank page | failed | page not found, plus "The image is almost white. Check that it is not blank or overexposed." (added after the run) |
+
+Batch time 2.6 minutes for 28 files with one worker process. Slow tests: a sheet past the time limit is stopped and the batch goes on; a crashed worker is reported as a crash; the same file twice gives one record; logs hold ids and timings, not values or file names. Docker: not installed, image size and memory not measured.
+
 ## Final deliverables (MASTER_PROMPT section 10)
 
 | Deliverable | Where |
@@ -162,9 +175,8 @@ Add a row after each `make eval` of the real pipeline. Use counts, such as 19/19
 
 | Problem | Sheets | Plan |
 |---|---|---|
-| Unstable internet: Python downloaders hang | n/a | Models fetched with resumable curl (`make models`), then used offline |
+| Unstable internet: Python downloaders hang | n/a | Models fetched with resumable curl (`make models`), then used offline; weights checked by SHA-256 (Phase 8) |
 | TrOCR adds made-up digits after a name, probably from the empty space right of the writing | A_01, A_03 smoke crops | Phase 5: trim crops to the ink before TrOCR, then measure |
 | Windows Application Control blocks the `bubblesheet.exe` launcher each time uv rebuilds it | n/a | Run `uv run python -m bubblesheet.cli ...`; the Makefile does |
-| `make models` checks only that files exist, not their hashes | n/a | Phase 8: verify SHA-256 after download |
 | Look-alike characters in codes (`I`/`1`, `O`/`0`, `S`/`5`) and junk on dark C photos | registration, subject code | Phase 6: format checks, swaps only where the format fixes the character type |
 | Handwritten free text (semester, class, section) is weak for every engine: CER about 50% | short fields | Phase 6 one_of lists and patterns turn these into review, not wrong values |

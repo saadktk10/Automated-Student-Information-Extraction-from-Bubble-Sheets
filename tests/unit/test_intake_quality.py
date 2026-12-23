@@ -144,6 +144,8 @@ def test_page_not_found_gives_failed_record_with_advice(tmp_path):
     assert output.record.status is RecordStatus.FAILED
     assert "Retake" in output.record.review_reasons[0]
     assert any("almost white" in w for w in output.record.quality.warnings)
+    # The reasons a person sees also say the page looks blank (Phase 8 bad-input batch)
+    assert any("almost white" in r for r in output.record.review_reasons)
 
 
 def test_readable_page_is_flat_and_flagged_until_fields_exist(tmp_path):

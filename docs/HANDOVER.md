@@ -3,15 +3,16 @@
 For the next person or Claude session. Keep it short enough to read in two minutes, and rewrite the first three sections at the end of every session.
 
 ## Current state
-- **Phase:** 7 done (the assignment is complete: Phases 0 to 7). Waiting for the user's "continue" for optional Phase 8 (hardening).
-- **Works:** `make check` (ruff + 232 fast tests), slow tests (`uv run pytest -m slow`, 17), `make eval`, `make app`, CLI `extract`, `batch [--resume] [--workers N]`, `review-list`, `export --format csv|json|xlsx --out FILE`, scripts in `scripts/`.
+- **Phase:** 8 built except the Docker image (Docker not installed; the user decides whether to install it). The assignment (Phases 0 to 7) is complete.
+- **Works:** `make check` (ruff + 252 fast tests), slow tests (`uv run pytest -m slow`, 22), `make eval`, `make app` (Extract, Review queue, Records, Monitoring), CLI `extract`, `batch [--resume] [--workers N]`, `review-list`, `export`, `stats`, `delete [SHEET_ID | --roll R]`, `purge`, `export-corrections`, scripts in `scripts/`.
+- **Phase 8:** batches run in worker processes with a 120 s per-sheet limit; crashes and timeouts are recorded per sheet; JSON logs in `outputs/logs/` hold ids and timings only; sheet folders accept only real sheet ids.
 - **Built:** the whole pipeline (`src/bubblesheet/pipeline/`), OCR engines, validation, SQLite storage with corrections, exports, service, CLI and the Streamlit review app. Data lives in `outputs/` (`bubblesheet.db`, `sheets/<id>/`).
 - **Git:** commits as `saadktk10`, no AI co-author lines; every finished phase is pushed over SSH (RULES.md rule 26). Frozen code for the test run: tag `v0.1.0-final-eval`.
 - **Final results:** test (12, run once): silent errors 0/12, review 11/12, pages 11/12, detection 96/108. Dev: silent errors 0/24, review 23/24. See `REPORT.md` sections 7 and 8.
 - **The final test run is spent.** Do not run it again or tune on it. If a real bug forces a rerun, report both runs.
 
 ## Next action
-The user rehearses the demo (`docs/DEMO.md`) on the demo laptop. Then, only on "continue": Phase 8 hardening (resume and timeouts, structured logs without names, retention and delete-one-student, upload limits, Dockerfile, monitoring page, corrections export), starting with the orientation fallback for C_10-like pages if the user wants it (REPORT section 10, item 2), measured on dev only.
+The user rehearses the demo (`docs/DEMO.md`). If the user wants the Docker image: install Docker Desktop (their decision), point torch at the CPU wheels for Linux and re-lock (DECISIONS 94 and the Dockerfile header), build, test with `--network none`, and record image size and memory. Possible improvements, measured on dev only: the orientation fallback for C_10-like pages (REPORT section 10, item 2). Phase 9 (FastAPI) only if the user asks.
 
 ## Open questions
 
@@ -38,6 +39,12 @@ Answered: the demo runs on the user's laptop, AMD Ryzen 5 7430U, 7.4 GB RAM, no 
 
 ## Session log
 Newest first. Three to five lines each.
+
+### 2026-12-23, Phase 8
+Done: worker pool with per-sheet time limit and crash detection, duplicate files, JSON logs, delete/purge/stats/export-corrections commands, Monitoring page, name escaping, Streamlit config, SHA-256 model check, Dockerfile (not built), bad-input batch.
+Measured: bad-input batch: 24 dev sheets stored, 3 bad files failed with advice, duplicate kept once; make check 252 passed, slow 22.
+Problems: review found `delete` could reach folders outside the data folder (fixed; the first test attempt would itself have deleted real folders and was blocked), `--roll` missing unread rolls, review rate falling as the queue cleared, crashes shown as timeouts. All fixed.
+Next: Docker on the user's decision.
 
 ### 2026-12-23, Phase 7
 Done: code frozen and tagged `v0.1.0-final-eval`; the user created the approval file; the final test evaluation ran once; REPORT, DEMO, README, architecture diagram completed; dev images and sample exports in `docs/`.

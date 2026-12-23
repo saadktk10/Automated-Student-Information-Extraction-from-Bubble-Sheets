@@ -162,6 +162,7 @@ def fake_run(path, cfg, engines):
 def service(tmp_path, monkeypatch):
     monkeypatch.setattr("bubblesheet.service.run", fake_run)
     svc = ExtractionService(CFG, root=tmp_path / "store", engines=object())
+    svc.sheet_timeout = None  # in this process, so the stand-in pipeline above is used
     yield svc
     svc.db.close()
 
@@ -313,3 +314,129 @@ def test_resume_retries_failed_files(service, tmp_path):
     service.process_batch(folder)
     result = service.process_batch(folder, resume=True)
     assert result.skipped == [] and len(result.processed) == 1
+
+
+# ---------- Phase 8: privacy, monitoring, improvement loop ----------
+
+
+def test_delete_one_student_by_roll_number(service, tmp_path):
+    folder = tmp_path / "in"
+    write(folder, "a.png", "sheet:06613186")
+    write(folder, "b.png", "sheet2:22222222")
+    service.process_batch(folder)
+    gone = service.delete_student("06613186")
+    assert len(gone) == 1
+    remaining = service.list_records()
+    assert [r["filename"] for r in remaining] == ["b.png"]
+    assert not service.files.folder(gone[0]).exists()
+
+
+def test_purge_removes_only_records_older_than_the_retention_period(service, tmp_path):
+    from datetime import UTC, datetime, timedelta
+
+    folder = tmp_path / "in"
+    write(folder, "a.png", "sheet:06613186")
+    service.process_batch(folder)
+    assert service.purge(days=30) == []  # processed just now
+    later = datetime.now(UTC) + timedelta(days=31)
+    assert len(service.purge(days=30, now=later)) == 1
+    assert service.list_records() == []
+
+
+def test_purge_without_a_retention_period_keeps_everything(service, tmp_path):
+    folder = tmp_path / "in"
+    write(folder, "a.png", "sheet:06613186")
+    service.process_batch(folder)
+    assert service.cfg.settings.storage.retention_days is None
+    assert service.purge() == [] and len(service.list_records()) == 1
+
+
+def test_stats_for_monitoring(service, tmp_path):
+    folder = tmp_path / "in"
+    write(folder, "a.png", "sheet:06613186")
+    write(folder, "b.png", "bad file")
+    service.process_batch(folder)
+    stats = service.stats()
+    assert stats["total"] == 2 and stats["failure_rate"] == 0.5
+    assert stats["top_reasons"][0][1] == 1
+
+
+def test_corrections_export_pairs_the_machine_reading_with_the_fix(service, tmp_path):
+    folder = tmp_path / "in"
+    write(folder, "a.png", "sheet:06613186")
+    sheet_id = service.process_batch(folder).processed[0]
+    service.apply_correction(sheet_id, "student_name", "Ali Raza Khan", FieldStatus.OK, "Reviewer One")
+    path = service.export_corrections(tmp_path / "corrections.csv")
+    rows = list(csv.DictReader(path.open(encoding="utf-8-sig")))
+    assert rows == [rows[0]] and rows[0]["machine_raw"] == "Ali Raza"
+    assert rows[0]["corrected_value"] == "Ali Raza Khan" and rows[0]["crop_path"].endswith("student_name.png")
+
+
+# ---------- found in the Phase 8 review ----------
+
+
+@pytest.mark.parametrize("bad_id", ["../..", "..", "../x", "a1b2c3d4e5f6/..", "", "A1B2C3D4E5F6", "xyz"])
+def test_only_a_real_sheet_id_names_a_storage_folder(tmp_path, bad_id):
+    # Checked on the path only: nothing is created or deleted
+    from bubblesheet.storage.files import FileStore
+
+    with pytest.raises(ValueError):
+        FileStore(tmp_path / "store").folder(bad_id)
+
+
+@pytest.mark.parametrize("bad_id", ["..", "../x", "a1b2c3d4e5f6/.."])
+def test_delete_with_a_bad_id_touches_nothing(service, tmp_path, bad_id):
+    # Every id here resolves inside this test's own temporary folder
+    target = tmp_path / "store" / "x"
+    target.mkdir(parents=True)
+    (target / "keep.txt").write_text("keep")
+    assert service.delete_sheet(bad_id) is False
+    assert (target / "keep.txt").is_file()
+
+
+def test_files_are_removed_only_for_a_stored_sheet(service):
+    folder = service.files.folder("abcdefabcdef")
+    folder.mkdir(parents=True)
+    assert service.delete_sheet("abcdefabcdef") is False
+    assert folder.is_dir()  # not in the database: nothing is touched
+
+
+def test_find_a_student_whose_bubbles_were_not_read(service, tmp_path):
+    folder = tmp_path / "in"
+    write(folder, "a.png", "sheet:06613186")
+    sheet_id = service.process_batch(folder).processed[0]
+    # the bubbles could not be read; the handwritten number is only a suggestion (rule 7)
+    service.db.conn.execute(
+        "UPDATE fields SET final_value = NULL, final_status = 'ambiguous', machine_value = NULL, "
+        "machine_raw = '0661?186', details = ? WHERE name = 'roll_number'",
+        ('{"alternatives": ["06613186"]}',),
+    )
+    assert service.find_student("06613186") == [sheet_id]
+    assert service.delete_student("06613186") == [sheet_id]
+
+
+def test_deleting_a_student_removes_their_corrections_too(service, tmp_path):
+    folder = tmp_path / "in"
+    write(folder, "a.png", "sheet:06613186")
+    sheet_id = service.process_batch(folder).processed[0]
+    service.apply_correction(sheet_id, "student_name", "Ali Raza Khan", FieldStatus.OK, "Reviewer One")
+    service.delete_student("06613186")
+    assert service.db.conn.execute("SELECT COUNT(*) FROM corrections").fetchone()[0] == 0
+
+
+def test_review_rate_counts_sheets_already_reviewed(service, tmp_path):
+    folder = tmp_path / "in"
+    write(folder, "a.png", "sheet:06613186")
+    write(folder, "b.png", "sheet2:22222222")
+    ids = service.process_batch(folder).processed
+    service.db.flag(ids[0], "The section box is empty.")
+    service.finish_review(ids[0], "Reviewer One")
+    stats = service.stats()
+    assert stats["review_rate"] == 0.5  # the reviewed sheet still needed review
+    assert stats["open_reviews"] == 0
+    assert stats["top_reasons"] == [("The section box is empty.", 1)]
+
+
+def test_purge_refuses_a_period_below_one_day(service):
+    with pytest.raises(ValueError):
+        service.purge(days=0)

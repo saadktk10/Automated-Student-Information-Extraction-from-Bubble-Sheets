@@ -35,4 +35,10 @@ foreach ($f in "config.json", "generation_config.json", "preprocessor_config.jso
                "vocab.json", "merges.txt", "special_tokens_map.json", "model.safetensors") {
     Get-Resumable "$hf/$f" "$trocr\$f"
 }
+# A download can stop early and still look complete: check the weights against the published hash
+$expected = "25a40cddc7e6120140a3d5b9e3dd3878a92ada7b4f312953ab22edc19c2a5acc"
+$actual = (Get-FileHash "$trocr\model.safetensors" -Algorithm SHA256).Hash.ToLower()
+if ($actual -ne $expected) {
+    throw "TrOCR weights are incomplete or damaged: delete $trocr\model.safetensors and run make models again."
+}
 Write-Host "Models ready."

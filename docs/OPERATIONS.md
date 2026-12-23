@@ -30,6 +30,14 @@ How to run the system and what to do when something goes wrong. Commands work on
 | Out of memory in a batch | Too many workers | Lower `--workers` |
 | `database is locked` | Two processes writing | Close the other one |
 
+## Commands for daily use
+- `stats`, or the app's Monitoring page: review rate, failures, common reasons, time per sheet.
+- `batch FOLDER --resume` after an interruption: finished files are skipped, failed ones are retried.
+- A sheet that takes longer than `batch.sheet_timeout_s` (120 s) is stopped and recorded as failed; the batch goes on.
+- `delete SHEET_ID`, `delete --roll ROLL`, `purge`: removes rows, crops and image copies (not exports or backups).
+- `export-corrections --out FILE`: every correction beside the machine's reading, for later improvement.
+- Logs: `outputs/logs/bubblesheet.log`, one JSON object per line.
+
 ## Watch over time
 
 | Signal | What a sudden change may mean |

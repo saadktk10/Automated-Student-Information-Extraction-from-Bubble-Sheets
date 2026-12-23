@@ -56,12 +56,12 @@ The order and the "done when" test for each phase are in `MASTER_PROMPT.md` sect
 - [ ] Full rehearsal of the demo: the user, on the demo laptop
 
 ## Phase 8: Real-world hardening
-- [ ] Resume, timeouts, structured logs
-- [ ] Retention, delete and purge commands
-- [ ] Checks in `SECURITY.md`
-- [ ] Docker image tested without network
-- [ ] Monitoring page and corrections export
-- [ ] Bad-input batch
+- [x] Resume, timeouts, structured logs
+- [x] Retention, delete and purge commands
+- [x] Checks in `SECURITY.md`
+- [ ] Docker image tested without network: Dockerfile written, not built (Docker not installed; the user decides)
+- [x] Monitoring page and corrections export
+- [x] Bad-input batch
 
 ## Phase 9: Backend, only on request
 - [ ] Agree the open questions in `API.md` first

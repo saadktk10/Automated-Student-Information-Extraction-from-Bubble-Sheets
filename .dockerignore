@@ -1,0 +1,17 @@
+# Keep data, models, records and tools out of the image (models are downloaded at build time)
+.git
+.venv
+.claude
+.pytest_cache
+.ruff_cache
+outputs
+data
+models
+docs
+tests
+bubble_sheet_dataset.zip
+dataset
+.env
+.env.*
+.final_eval_approved
+**/__pycache__

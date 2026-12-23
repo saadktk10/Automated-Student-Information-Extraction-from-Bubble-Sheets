@@ -5,6 +5,7 @@ annotated flat page and one crop per field for the reviewer. Originals are copie
 
 from __future__ import annotations
 
+import re
 import shutil
 from pathlib import Path
 
@@ -20,7 +21,16 @@ class FileStore:
         self.crop_margin = crop_margin  # share of the box height shown around a field crop
 
     def folder(self, sheet_id: str) -> Path:
-        return self.root / "sheets" / sheet_id
+        """The folder of one sheet. Only a real sheet id (12 lowercase hex characters) is accepted,
+        and the folder must sit directly inside `sheets/`: a typed id like `../..` or a full path can
+        never point at another folder (found in the Phase 8 review)."""
+        if not isinstance(sheet_id, str) or not re.fullmatch(r"[0-9a-f]{12}", sheet_id):
+            raise ValueError("Not a sheet id: expected 12 lowercase hexadecimal characters.")
+        base = (self.root / "sheets").resolve()
+        folder = (base / sheet_id).resolve()
+        if folder.parent != base:
+            raise ValueError("A sheet folder must be inside the storage folder.")
+        return folder
 
     def relative(self, path: Path) -> str:
         return path.relative_to(self.root).as_posix()

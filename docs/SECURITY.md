@@ -33,5 +33,21 @@ Deletion does not reach exported files or backups. Tell the user this when they 
 - Protect spreadsheet exports from formulas, as in `DESIGN.md` section 9.
 - Load YAML with `yaml.safe_load`.
 
+## Checked in Phase 8
+
+| Check | Where |
+|---|---|
+| No network at runtime; models downloaded at setup and checked by SHA-256 | `scripts/download_models.*`, EasyOCR `download_enabled=False` |
+| Streamlit usage statistics off, bound to localhost, uploads capped at 25 MB | `.streamlit/config.toml` |
+| Logs hold sheet id, stage, timings, status and error type only; no names, IDs or file names; traces without error messages | `src/bubblesheet/logs.py`, test `test_logs_hold_ids_and_timings_but_no_values_or_file_names` |
+| Review reasons never contain a value | tests in `test_validate.py` |
+| Purge by retention period; delete one sheet or one student | `purge`, `delete [--roll]` commands, tests in `test_storage.py` |
+| File type from content; size and pixel limits before decoding | `pipeline/intake.py` |
+| Storage names from `sheet_id`; uploads renamed and kept in a temporary folder; stored paths must stay inside the storage folder | `storage/files.py`, `app/streamlit_app.py` |
+| SQL parameters only | `storage/db.py` |
+| File names escaped before display | `md()` in `app/streamlit_app.py`, app test |
+| Spreadsheet exports protected from formulas | `storage/export.py`, tests |
+| YAML loaded with `yaml.safe_load` | `config.py` |
+
 ## Accountability
 Every correction records who, when, the old value and the new value. The typed reviewer name is not proof of identity. Real logins come with Phase 9.

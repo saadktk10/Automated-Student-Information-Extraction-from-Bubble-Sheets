@@ -316,6 +316,63 @@ class Database:
             )
         ]
 
+    @_locked
+    def sheets_with_value(self, name: str, value: str) -> list[str]:
+        """Sheets whose final value for a field equals `value` (for example one student's roll number)."""
+        rows = self.conn.execute(
+            "SELECT sheet_id FROM fields WHERE name = ? AND final_value = ?", (name, value)
+        )
+        return [r["sheet_id"] for r in rows]
+
+    @_locked
+    def sheets_mentioning(self, name: str, value: str) -> list[str]:
+        """Sheets where a field's final value, machine reading or a suggestion equals `value`."""
+        found = []
+        rows = self.conn.execute(
+            "SELECT sheet_id, final_value, machine_value, machine_raw, details FROM fields WHERE name = ?",
+            (name,),
+        )
+        for r in rows:
+            suggestions = json.loads(r["details"]).get("alternatives") or []
+            if value in (r["final_value"], r["machine_value"], r["machine_raw"], *suggestions):
+                found.append(r["sheet_id"])
+        return found
+
+    @_locked
+    def processed_before(self, cutoff_iso: str) -> list[str]:
+        rows = self.conn.execute("SELECT sheet_id FROM sheets WHERE processed_at < ?", (cutoff_iso,))
+        return [r["sheet_id"] for r in rows]
+
+    @_locked
+    def sheet_summaries(self) -> list[dict[str, Any]]:
+        """Status, reasons, timings and date of every sheet, for monitoring (no field values)."""
+        out = []
+        for r in self.conn.execute(
+            "SELECT sheet_id, status, review_reasons, details, processed_at FROM sheets"
+        ):
+            details = json.loads(r["details"])
+            out.append(
+                {
+                    "sheet_id": r["sheet_id"],
+                    "status": r["status"],
+                    "processed_at": r["processed_at"],
+                    "review_reasons": json.loads(r["review_reasons"]),
+                    "total_ms": (details.get("timings_ms") or {}).get("total"),
+                }
+            )
+        return out
+
+    @_locked
+    def corrections_with_readings(self) -> list[dict[str, Any]]:
+        """Every field correction with the machine's reading beside it: a labelled set for later use."""
+        rows = self.conn.execute(
+            "SELECT c.sheet_id, c.field_name, f.machine_raw, f.machine_value, f.machine_status, f.method, "
+            "f.confidence, c.new_value, c.new_status, c.corrected_by, c.corrected_at, f.details "
+            "FROM corrections c JOIN fields f ON f.sheet_id = c.sheet_id AND f.name = c.field_name "
+            "ORDER BY c.id"
+        )
+        return [dict(r) for r in rows]
+
     # ---------- review ----------
 
     @_locked

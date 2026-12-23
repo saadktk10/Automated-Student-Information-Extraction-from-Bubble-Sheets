@@ -62,6 +62,24 @@ make app                                                       # the review app,
 ```
 Records, crops and the database live in `outputs/` on this computer (git-ignored). The app has three pages: Extract (upload and process), Review queue (fix flagged fields, with your name in the audit trail) and Records (search, export, delete).
 
+### Day-to-day commands (Phase 8)
+```
+uv run python -m bubblesheet.cli stats                          # review rate, failures, common reasons, time
+uv run python -m bubblesheet.cli delete --roll 06613186         # one student's sheets, crops and image copies
+uv run python -m bubblesheet.cli purge                          # sheets older than storage.retention_days
+uv run python -m bubblesheet.cli export-corrections --out corrections.csv   # labelled set from reviews
+```
+The app also has a Monitoring page. Logs are JSON lines in `outputs/logs/bubblesheet.log`, with sheet ids, stages, timings and error types only.
+
+### Who can see the data
+Everything the system stores is in the `outputs/` folder on this computer: the database (names, roll numbers and corrections), a copy of every sheet image, field crops, exports and logs. Nothing is sent anywhere: OCR runs locally, and the app listens on `localhost` only, without a login.
+- Only the people named by the institution for this work should be able to open `outputs/`. Use a computer account with a password and disk encryption, and do not share the folder.
+- Before processing real sheets, get the institution's written permission and agree a retention period (`storage.retention_days` in `config/default.yaml`), then run `purge` regularly. See `docs/SECURITY.md`.
+- Deleting a sheet or a student removes the database rows, crops and image copies. It does not reach exported files or backups: delete those separately.
+
+### Docker (not yet tested)
+A `Dockerfile` is included (non-root user, models downloaded at build time, works offline). It has not been built yet, because Docker is not installed on the development laptop. Build and run commands are at the top of the file.
+
 ### Measure it
 `make eval` scores the pipeline on the 24 dev sheets and writes `outputs/eval/<run>/summary.md`.
 

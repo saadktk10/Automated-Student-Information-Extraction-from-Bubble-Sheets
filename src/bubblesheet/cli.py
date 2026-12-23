@@ -87,7 +87,7 @@ def batch(
     ),
 ) -> None:
     """Process every sheet in a folder and store the records. A bad file never stops the batch."""
-    from bubblesheet.service import ExtractionService
+    from bubblesheet.service import DUPLICATE_FILE, ExtractionService
 
     service = ExtractionService()
 
@@ -102,6 +102,10 @@ def batch(
     )
     if result.skipped:
         typer.echo(f"Skipped {len(result.skipped)} files already done (--resume).")
+    for name, first in result.duplicates:
+        typer.echo(f"{name}: the same file as {first}. {DUPLICATE_FILE}")
+    for name in result.timed_out:
+        typer.echo(f"{name}: took too long and was stopped (recorded as failed).")
 
 
 @app.command("review-list")
@@ -132,6 +136,89 @@ def export_records(
         typer.echo(f"Error: {exc}", err=True)
         raise typer.Exit(1) from None
     typer.echo(f"Wrote {path}")
+
+
+NOT_REACHED = "Exported files and backups are not changed: delete those separately if needed."
+
+
+@app.command()
+def delete(
+    sheet_id: str = typer.Argument(None, help="The sheet id to delete"),
+    roll: str = typer.Option(None, "--roll", help="Delete every sheet with this roll number instead"),
+    yes: bool = typer.Option(False, "--yes", help="Do not ask for confirmation"),
+) -> None:
+    """Delete a sheet (or one student's sheets) with its crops and image copies."""
+    from bubblesheet.service import ExtractionService
+
+    if not sheet_id and not roll:
+        typer.echo("Give a sheet id, or --roll ROLL_NUMBER.", err=True)
+        raise typer.Exit(1)
+    service = ExtractionService()
+    ids = service.find_student(roll) if roll else [sheet_id]
+    found = [(i, service.get_record(i)) for i in ids]
+    found = [(i, r) for i, r in found if r is not None]
+    if not found:
+        typer.echo(
+            "No stored sheet matches. Sheets whose roll number could not be read at all can be found "
+            "by name in the app's Records page."
+        )
+        raise typer.Exit(1)
+    for i, record in found:
+        typer.echo(f"  {i}  page {record.source.page_number} of {record.source.filename}")
+    if not yes and not typer.confirm(f"Delete these {len(found)} sheet(s) permanently?"):
+        raise typer.Exit(1)
+    gone = [i for i, _ in found if service.delete_sheet(i)]
+    typer.echo(f"Deleted {len(gone)} sheet(s). {NOT_REACHED}")
+
+
+@app.command()
+def purge(
+    days: int = typer.Option(None, help="Override storage.retention_days from the config"),
+    yes: bool = typer.Option(False, "--yes", help="Do not ask for confirmation"),
+) -> None:
+    """Delete sheets processed longer ago than the retention period."""
+    from bubblesheet.service import ExtractionService
+
+    service = ExtractionService()
+    period = days if days is not None else service.cfg.settings.storage.retention_days
+    if period is None:
+        typer.echo("No retention period set (storage.retention_days is null): nothing deleted.")
+        return
+    if period < 1:
+        typer.echo("The retention period must be at least one day.", err=True)
+        raise typer.Exit(1)
+    if not yes and not typer.confirm(f"Delete every sheet processed more than {period} days ago?"):
+        raise typer.Exit(1)
+    gone = service.purge(period)
+    typer.echo(f"Deleted {len(gone)} sheet(s) older than {period} days. {NOT_REACHED}")
+
+
+@app.command()
+def stats() -> None:
+    """Review rate, failures, common reasons and time per sheet over all stored sheets."""
+    from bubblesheet.service import ExtractionService
+
+    numbers = ExtractionService().stats()
+    if not numbers["total"]:
+        typer.echo("No sheets stored yet.")
+        return
+    total = numbers["total"]
+    typer.echo(
+        f"{total} sheets: " + ", ".join(f"{k.replace('_', ' ')} {v}" for k, v in numbers["statuses"].items())
+    )
+    if numbers["time_ms"]:
+        typer.echo(f"Time per sheet: median {numbers['time_ms']['median'] / 1000:.1f} s")
+    typer.echo("Most common review reasons:")
+    for reason, count in numbers["top_reasons"]:
+        typer.echo(f"  {count:4d}  {reason}")
+
+
+@app.command("export-corrections")
+def export_corrections(out: Path = typer.Option(..., "--out", help="CSV file to write")) -> None:
+    """Every human correction beside the machine's reading: a labelled set for later improvement."""
+    from bubblesheet.service import ExtractionService
+
+    typer.echo(f"Wrote {ExtractionService().export_corrections(out)}")
 
 
 @app.command()

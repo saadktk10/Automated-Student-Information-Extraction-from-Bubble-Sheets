@@ -118,3 +118,27 @@ def test_choosing_a_suggestion_saves_it_and_untouched_fields_stay_as_they_were(a
     assert record.fields["roll_number"].value == "06613186"
     assert record.fields["section"].status is FieldStatus.AMBIGUOUS  # not touched, not changed
     assert [h["field_name"] for h in history] == ["roll_number", "(sheet)"]
+
+
+@pytest.mark.slow
+def test_monitoring_page_and_a_crafted_file_name_shown_as_plain_text(app_env):
+    from streamlit.testing.v1 import AppTest
+
+    db = Database(app_env)
+    db.save(
+        SheetRecord(
+            sheet_id=SHEET,
+            source=Source(filename="[click](http://x).png", sha256=SHEET * 5 + "0000", width=1, height=1),
+            pipeline_version="t",
+            status=RecordStatus.REVIEW_REQUIRED,
+            review_reasons=["The section box is empty."],
+            fields={"section": FieldResult(status=FieldStatus.EMPTY)},
+        )
+    )
+    db.close()
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    at.sidebar.radio[0].set_value("Monitoring").run()
+    assert any(m.label == "Sheets" and m.value == "1" for m in at.metric)
+    at.sidebar.radio[0].set_value("Review queue").run()
+    titles = [h.value for h in at.subheader]
+    assert any(t.startswith(r"\[click\]") for t in titles)  # escaped: shown as text, not a link

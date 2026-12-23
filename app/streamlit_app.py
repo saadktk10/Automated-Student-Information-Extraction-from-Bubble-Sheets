@@ -51,6 +51,11 @@ def label(name: str) -> str:
     return name.replace("_", " ").capitalize()
 
 
+def md(text: str) -> str:
+    """Text from outside (file names) shown as plain text, never as Markdown links or formatting."""
+    return re.sub(r"([\\`*_{}\[\]()#+\-.!|<>~])", r"\\\1", text)
+
+
 def safe_name(name: str) -> str:
     """A plain file name: no folders, no odd characters."""
     stem = re.sub(r"[^A-Za-z0-9._-]", "_", Path(name).name)
@@ -98,7 +103,7 @@ def show_record(service: ExtractionService, sheet_id: str) -> None:
     if record is None:
         return
     with st.container(border=True):
-        st.subheader(record.source.filename)
+        st.subheader(md(record.source.filename))
         st.markdown(f"Status: {status_badge(record.status.value)}")
         for reason in record.review_reasons:
             st.markdown(f"- {reason}")
@@ -144,7 +149,7 @@ def page_review(service: ExtractionService) -> None:
 
     sheet_id = queue[index]["sheet_id"]
     record = service.get_record(sheet_id)
-    st.subheader(record.source.filename)
+    st.subheader(md(record.source.filename))
     for reason in record.review_reasons:
         st.markdown(f"**Why:** {reason}")
 
@@ -297,13 +302,54 @@ def page_records(service: ExtractionService) -> None:
             st.rerun()
 
 
+# ---------- Monitoring ----------
+
+
+def page_monitoring(service: ExtractionService) -> None:
+    st.header("Monitoring")
+    numbers = service.stats()
+    if not numbers["total"]:
+        st.info("No sheets processed yet.")
+        return
+    cols = st.columns(4)
+    cols[0].metric("Sheets", numbers["total"])
+    cols[1].metric("Need review", f"{100 * numbers['review_rate']:.0f}%")
+    cols[2].metric("Could not be processed", f"{100 * numbers['failure_rate']:.0f}%")
+    if numbers["time_ms"]:
+        cols[3].metric("Time per sheet (median)", f"{numbers['time_ms']['median'] / 1000:.1f} s")
+    st.caption(
+        "A sudden rise in review or failure rate usually means a new form, a scanner problem or poor photos."
+    )
+    st.subheader("Most common review reasons")
+    st.table([{"Reason": reason, "Sheets": count} for reason, count in numbers["top_reasons"]])
+    st.subheader("Sheets per day")
+    st.bar_chart(numbers["per_day"])
+    st.subheader("Improvement loop")
+    st.write("Every correction beside the machine's reading, as a labelled set for later improvement.")
+    if st.button("Prepare corrections export"):
+        with tempfile.TemporaryDirectory() as tmp:
+            st.session_state.corrections_csv = service.export_corrections(Path(tmp) / "c.csv").read_bytes()
+    if st.session_state.get("corrections_csv"):
+        st.download_button(
+            "Download corrections CSV",
+            st.session_state.corrections_csv,
+            file_name="corrections.csv",
+            mime="text/csv",
+        )
+
+
 def main() -> None:
     st.set_page_config(page_title="Bubble sheet extraction", layout="wide")
     service = get_service()
-    page = st.sidebar.radio("Page", ["Extract", "Review queue", "Records"])
+    page = st.sidebar.radio("Page", ["Extract", "Review queue", "Records", "Monitoring"])
     root = service.root.relative_to(REPO_ROOT) if service.root.is_relative_to(REPO_ROOT) else service.root
     st.sidebar.caption(f"Data folder: {root}")
-    {"Extract": page_extract, "Review queue": page_review, "Records": page_records}[page](service)
+    {
+        "Extract": page_extract,
+        "Review queue": page_review,
+        "Records": page_records,
+        "Monitoring": page_monitoring,
+    }[page](service)
 
 
 main()

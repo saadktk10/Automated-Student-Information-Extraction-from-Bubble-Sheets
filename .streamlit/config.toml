@@ -1,0 +1,8 @@
+# Streamlit settings for the review app (docs/SECURITY.md). Everything stays on this computer.
+[server]
+address = "localhost"     # not reachable from other computers: the app has no login
+maxUploadSize = 25        # MB per file, the same limit as intake.max_file_mb
+headless = true
+
+[browser]
+gatherUsageStats = false  # no usage statistics leave the machine
