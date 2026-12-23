@@ -4,9 +4,55 @@
 page:
   width: 1240
   height: 1754
+  marker:                     # sheet design: four solid corner squares, in flat-page pixels.
+    margin: 40                # page edge to marker. The inner corner of each square is the reference point
+    size: 40
 intake:
   max_file_mb: 25
   max_megapixels: 60
+  pdf_dpi: 150                # PDF pages are drawn at this resolution (the flat page is A4 at 150 DPI)
+quality:
+  work_width: 1000            # images are resized to this width before measuring, so numbers compare
+  blur_min: 50                # Laplacian variance below this warns. Dev: 58 to 3406, so none warns (Phase 2)
+  brightness_min: 0.6         # paper brightness (90th percentile of gray, 0 to 1) below this warns.
+                              # Dev: dark photos 0.44 to 0.56, other photos 0.69 to 0.86, scans 1.0 (Phase 2)
+  blank_mean_min: 0.98        # mean gray above this: maybe a blank or overexposed image. Dev scans 0.93 to 0.95
+  min_short_side: 1000        # fewer pixels than this on the short side warns
+rectify:
+  marker_area_min: 0.00005    # a marker's area as a share of the image area
+  marker_area_max: 0.004
+  marker_fill_min: 0.85       # dark pixels / bounding-rectangle area. A filled circle is about 0.79
+  marker_fill_min_clipped: 0.7  # a square cut at an angle by the image border fills its rectangle less
+  marker_size_spread: 0.4     # unclipped markers in one group may differ this much from their median area
+  marker_aspect_max: 1.6      # longer side / shorter side, unless clipped by the image border
+  background_kernel: 0.06     # share of the image's longer side, for the background estimate
+  dark_ratio: 0.5             # darker than this share of the local background counts as ink
+  marker_min_side: 0.002      # shapes thinner than this share of the image's longer side are ignored
+  corner_window: 0.003        # sub-pixel corner search half-window, share of the longer side
+  corner_max_shift: 0.002     # a refined corner may move at most this share of the longer side
+  max_candidates: 10          # largest whole (and, separately, clipped) marker shapes tried in groups of four
+  side_ratio_tolerance: 0.25  # found page shape (width / height) may differ this much from the design
+  min_page_area: 0.15         # the page must cover at least this share of the image
+  outline_fill_min: 0.9       # page outline: the bright region must fill its four-sided outline this much
+  outline_contrast_min: 30    # page outline: inside must be this many gray levels lighter than around it
+  outline_band: 0.03          # width of the band around the outline used for that comparison (share of longer side)
+  outline_close: 0.008        # gaps in the bright region smaller than this share are closed first
+  outline_max_area: 0.98      # a bright region covering more of the image is just the image border
+  outline_simplify: 0.02      # corner-finding tolerance, share of the outline's length
+  outline_confidence: 0.5     # highest confidence an outline result can get (markers get 1)
+  deskew_canny: [50, 150]     # edge thresholds for finding printed lines
+  deskew_min_line: 0.25       # a line must span this share of the image width
+  deskew_votes: 0.1           # Hough votes needed, as a share of the image width
+  deskew_max_gap: 0.008       # gaps in a line up to this share of the width are bridged
+  deskew_min_lines: 3         # fewer long lines than this: no angle
+  deskew_confidence: 0.2
+  deskew_max_deg: 15
+orientation:
+  work_width: 1000            # page width for the quick OCR pass
+  word_min_len: 4             # label words shorter than this are too easy to match by chance
+  word_similarity: 85         # RapidFuzz ratio for an OCR word to count as a label word
+  min_words: 3                # fewer label words than this at the best rotation adds a review reason
+  margin: 2                   # the best rotation must beat the next by this many words, or recheck
 ocr:
   device: cpu                 # "auto" would use a GPU if one exists; this laptop has none
   tesseract_cmd: "C:/Program Files/Tesseract-OCR/tesseract.exe"   # override with env TESSERACT_CMD
@@ -39,3 +85,4 @@ evaluation:
   review_exempt_capture: photo_dark   # labels want review on every dark photo, so agreement is also shown without them
   printed_mode: print         # field_modes words used in the labels
   handwritten_mode: hand
+  corner_error_max_px: 8      # a page counts as rectified and upright when every corner is this close

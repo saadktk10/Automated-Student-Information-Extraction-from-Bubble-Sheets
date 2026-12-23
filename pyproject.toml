@@ -49,6 +49,7 @@ select = ["E", "F", "W", "I", "B", "UP"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]  # so tests can share helpers such as tests/unit/drawn_pages.py
 markers = ["slow: loads OCR models or runs the full pipeline (deselected by `make test`)"]
 addopts = "-m 'not slow'"
 

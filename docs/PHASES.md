@@ -17,10 +17,10 @@ The order and the "done when" test for each phase are in `MASTER_PROMPT.md` sect
 - [x] Evaluator on a dummy pipeline
 
 ## Phase 2: Flat page
-- [ ] Intake and quality
-- [ ] Markers, page outline, deskew, clear failure
-- [ ] Orientation
-- [ ] Contact sheet of 24 pages, corner error table
+- [x] Intake and quality
+- [x] Markers, page outline, deskew, clear failure
+- [x] Orientation
+- [x] Contact sheet of 24 pages, corner error table
 
 ## Phase 3: Roll number demo
 - [ ] Grid detection that rejects MCQ blocks

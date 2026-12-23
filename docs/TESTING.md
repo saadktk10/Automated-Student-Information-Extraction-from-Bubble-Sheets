@@ -13,11 +13,11 @@ Mark tests that load OCR models with `@pytest.mark.slow`. `make test` skips them
 ## Cases that must exist
 
 **Intake and page**
-- [ ] JPG, PNG, TIFF, and a two-page PDF that gives two different sheet IDs
-- [ ] File with the wrong extension, corrupt file, oversized file
-- [ ] EXIF-rotated photo
-- [ ] Clipped markers, upside down, 90 degrees, no markers
-- [ ] Blank page and unrelated photo give a clear result and no invented fields
+- [x] JPG, PNG, TIFF, and a two-page PDF that gives two different sheet IDs
+- [x] File with the wrong extension, corrupt file, oversized file
+- [x] EXIF-rotated photo
+- [x] Clipped markers, upside down, 90 degrees, no markers
+- [x] Blank page and unrelated photo give a clear result and no invented fields
 
 **ID bubbles** (draw small test grids in code)
 - [ ] Every digit 0 to 9, and a leading zero

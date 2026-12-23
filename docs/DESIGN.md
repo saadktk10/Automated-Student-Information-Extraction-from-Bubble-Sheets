@@ -51,8 +51,8 @@ Built in Phase 1 (`src/bubblesheet/models.py`). Two more checks beyond the one a
 |---|---|---|
 | `intake` | `load(path, limits)` | `list[LoadedPage]`: image, filename, hash, page number, sheet_id |
 | `quality` | `assess(image, cfg)` | `Quality`: numbers and warnings |
-| `rectify` | `rectify(image, cfg)` | `Rectified`: flat image, matrix, method, confidence |
-| `rectify` | `make_upright(flat, read_words, cfg)` | `Rectified` with the right rotation |
+| `rectify` | `rectify(image, page, cfg)` | `Rectified`: flat image, matrix, method, confidence, rotation, issues |
+| `rectify` | `make_upright(rect, read_words, fields, page, cfg)` | (`Rectified` with the right rotation, label-word counts per rotation) |
 | `enhance` | `for_ocr(flat, cfg)`, `for_omr(flat, cfg)` | Gray images |
 | `locate` | `find_fields(words, lines, fields_cfg)` | `dict[str, Region]`: label box, value box, score |
 | `omr` | `find_id_grid(gray, words, cfg)` | `Grid` or `None` |
@@ -71,13 +71,29 @@ A PDF can hold several sheets, which is why `load` and `run` return lists.
 
 ### Rectify
 - Order the four corners by position before computing the homography. A wrong order gives a mirrored page.
-- Map each marker's inner corner to where that corner sits on the flat page, not to the page edge. The marker inset is a property of the sheet design, so keep it in config as a fraction of page size.
+- Map each marker's inner corner to where that corner sits on the flat page, not to the page edge. The marker inset is a property of the sheet design, so keep it in config (as built: flat-page pixels of the design, `page.marker`; see DECISIONS row 31).
 - Reject a result with crossed corners, an area too small to be a page, or an extreme aspect ratio.
 - Sheets without markers fall through to the page outline method.
+
+As built in Phase 2 (`pipeline/rectify.py`):
+- **Dark shapes:** grey closing with a kernel of `background_kernel` x the image's longer side estimates the paper (or table), and a pixel counts as dark below `dark_ratio` of it. This evens out shadows and dark photos.
+- **Marker candidates:** size within `marker_area_min..max` of the image; *dark pixels* (not the outline's area, or hollow boxes pass) fill at least `marker_fill_min` of the rotated bounding rectangle (`marker_fill_min_clipped` when the shape touches the image border). Whole shapes are ranked by area, because filled bubbles in blurry photos can look nearly as square as a marker but are about a quarter of its size. Clipped shapes are ranked in a separate list.
+- **Choosing four:** every group of four candidates is tried. Unclipped markers must agree in size (`marker_size_spread`), a clipped one may not be bigger than a whole one, the inner corners must form a convex quadrilateral covering `min_page_area` with a width-to-height ratio within `side_ratio_tolerance` of the design. Among the survivors, fewest clipped shapes wins (a clipped shape can be a dark patch of table), then the closest shape, then the largest area.
+- **Inner corner:** the contour point nearest the centre of the four markers, refined with `cornerSubPix`. Marker margin and size are in `config/default.yaml` under `page.marker` as flat-page pixels of the design (40 and 40), so the inner corners are (80, 80), (1160, 80), (1160, 1674), (80, 1674).
+- **Turned 90 degrees:** if the found quadrilateral is wider than tall, the corner order is shifted by one so the page comes out portrait; the 0 or 180 test then settles it.
+- **Page outline:** also needs the bright region to fill its outline (`outline_fill_min`) and to be `outline_contrast_min` gray levels lighter than a band around it. Without these, a random picture passed.
+- **Deskew:** only for an image that is itself page-shaped (within `side_ratio_tolerance`), such as a scan. Median angle of long Hough lines within `deskew_max_deg`, then rotate and scale by one factor in both directions, so the page is never stretched. Confidence `deskew_confidence` and a review sentence. Every size here is a share of the image, set under `rectify` in config.
+- **Rotation reported:** `rotation_deg` is 90 when the found page was sideways, plus 180 when `make_upright` turned it.
+- **OCR failure** during orientation (`EngineError`) keeps the page as found and adds a review sentence, so one sheet cannot stop a batch.
 
 ### Orientation
 - Run label matching on a reduced image at each candidate rotation and compare the number of labels found.
 - If the best two are close, repeat at full size. If they are still close, add a review reason.
+
+As built in Phase 2: Tesseract (`--psm 11`) reads the page at `orientation.work_width`. The score is the number of different label words (from `fields.yaml`, at least `word_min_len` letters) matched by an OCR word at RapidFuzz ratio `word_similarity` or more. Rotating the flat page by 180 degrees multiplies `flat_to_image` by `[[-1, 0, W-1], [0, -1, H-1], [0, 0, 1]]`. On dev, the right rotation scored 6 to 15 words and the wrong one 0.
+
+### Quality
+As built in Phase 2: images are resized to `quality.work_width`. Blur is the Laplacian variance. Brightness is the 90th percentile of gray, which follows the light on the paper rather than the table around a photo (mean gray mixed the two). "Almost white" uses the mean (`blank_mean_min`).
 
 ### Locate
 - Compare labels in lower case with punctuation removed, but keep the original text for display.

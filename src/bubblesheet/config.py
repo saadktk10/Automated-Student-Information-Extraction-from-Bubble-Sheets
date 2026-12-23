@@ -33,14 +33,79 @@ class _Strict(BaseModel):
 # ---------- default.yaml ----------
 
 
+class MarkerCfg(_Strict):
+    margin: int = Field(ge=0)
+    size: int = Field(gt=0)
+
+
 class PageCfg(_Strict):
     width: int = Field(gt=0)
     height: int = Field(gt=0)
+    marker: MarkerCfg
+
+    def marker_inner_corners(self) -> list[tuple[float, float]]:
+        """Where each marker's inner corner sits on the flat page: top-left, top-right,
+        bottom-right, bottom-left."""
+        near = self.marker.margin + self.marker.size
+        return [
+            (near, near),
+            (self.width - near, near),
+            (self.width - near, self.height - near),
+            (near, self.height - near),
+        ]
 
 
 class IntakeCfg(_Strict):
     max_file_mb: float = Field(gt=0)
     max_megapixels: float = Field(gt=0)
+    pdf_dpi: float = Field(gt=0)
+
+
+class QualityCfg(_Strict):
+    work_width: int = Field(gt=0)
+    blur_min: float | None = None
+    brightness_min: float | None = Field(default=None, ge=0, le=1)
+    blank_mean_min: float = Field(ge=0, le=1)
+    min_short_side: int = Field(gt=0)
+
+
+class RectifyCfg(_Strict):
+    marker_area_min: float = Field(gt=0, lt=1)
+    marker_area_max: float = Field(gt=0, lt=1)
+    marker_fill_min: float = Field(gt=0, le=1)
+    marker_fill_min_clipped: float = Field(gt=0, le=1)
+    marker_size_spread: float = Field(gt=0)
+    marker_aspect_max: float = Field(ge=1)
+    background_kernel: float = Field(gt=0, lt=1)
+    dark_ratio: float = Field(gt=0, lt=1)
+    marker_min_side: float = Field(gt=0, lt=1)
+    corner_window: float = Field(gt=0, lt=1)
+    corner_max_shift: float = Field(gt=0, lt=1)
+    max_candidates: int = Field(ge=4, le=20)
+    side_ratio_tolerance: float = Field(gt=0, lt=1)
+    min_page_area: float = Field(gt=0, lt=1)
+    outline_fill_min: float = Field(gt=0, le=1)
+    outline_contrast_min: float = Field(ge=0)
+    outline_band: float = Field(gt=0, lt=1)
+    outline_close: float = Field(gt=0, lt=1)
+    outline_max_area: float = Field(gt=0, le=1)
+    outline_simplify: float = Field(gt=0, lt=1)
+    outline_confidence: float = Field(gt=0, le=1)
+    deskew_canny: tuple[float, float]
+    deskew_min_line: float = Field(gt=0, le=1)
+    deskew_votes: float = Field(gt=0, le=1)
+    deskew_max_gap: float = Field(gt=0, lt=1)
+    deskew_min_lines: int = Field(ge=1)
+    deskew_confidence: float = Field(gt=0, le=1)
+    deskew_max_deg: float = Field(gt=0, le=45)
+
+
+class OrientationCfg(_Strict):
+    work_width: int = Field(gt=0)
+    word_min_len: int = Field(ge=1)
+    word_similarity: float = Field(gt=0, le=100)
+    min_words: int = Field(ge=0)
+    margin: int = Field(ge=0)
 
 
 class OcrCfg(_Strict):
@@ -90,11 +155,15 @@ class EvaluationCfg(_Strict):
     review_exempt_capture: str  # capture type reported apart in review agreement (labels flag all of it)
     printed_mode: str  # field_modes word for printed text in the labels
     handwritten_mode: str  # field_modes word for handwritten text in the labels
+    corner_error_max_px: float = Field(gt=0)
 
 
 class Settings(_Strict):
     page: PageCfg
     intake: IntakeCfg
+    quality: QualityCfg
+    rectify: RectifyCfg
+    orientation: OrientationCfg
     ocr: OcrCfg
     omr: OmrCfg
     recognise: RecogniseCfg

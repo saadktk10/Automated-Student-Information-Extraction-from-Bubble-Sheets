@@ -51,7 +51,7 @@ A "wrong value" here means a field whose outcome is wrong value, invented or mis
 **CER for printed and handwritten text** uses the OCR fields only (`source: ocr`), split by each field's `field_modes` entry. The roll number comes from bubbles, so it is reported on its own row.
 
 ## Stand-in pipelines
-Until the real pipeline exists, `bubblesheet evaluate --pipeline nothing|oracle` checks the evaluator itself. `nothing` reads nothing, so every score is at its worst. `oracle` answers from the dev labels the way a perfect system should. On dev it gives 19/19 roll numbers, 5/5 refusals, 19/24 complete records, 0/24 silent errors and 0% printed and handwritten CER. Not every number reaches 100%, and that is right: the 5 refusals count as not correct in roll accuracy (a), in complete records and in roll number CER (each costs 8 characters, 40/192). Review agreement is 19/24 because the labels ask for review on every dark photo. `oracle` only runs on dev.
+`bubblesheet evaluate` scores the real pipeline (`--pipeline full`, the default). `--pipeline nothing|oracle` checks the evaluator itself. `nothing` reads nothing, so every score is at its worst. `oracle` answers from the dev labels the way a perfect system should. On dev it gives 19/19 roll numbers, 5/5 refusals, 19/24 complete records, 0/24 silent errors and 0% printed and handwritten CER. Not every number reaches 100%, and that is right: the 5 refusals count as not correct in roll accuracy (a), in complete records and in roll number CER (each costs 8 characters, 40/192). Review agreement is 19/24 because the labels ask for review on every dark photo. `oracle` only runs on dev.
 
 ## Output of one run
 

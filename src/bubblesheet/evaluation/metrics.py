@@ -53,7 +53,6 @@ class Outcome(StrEnum):
 WRONG_VALUE_OUTCOMES = frozenset({Outcome.WRONG_VALUE, Outcome.INVENTED, Outcome.MISSED})
 
 
-
 def is_wrong_value(truth: FieldTruth, outcome: Outcome) -> bool:
     """True when the record holds a wrong value for this field.
 
@@ -165,6 +164,20 @@ def map_quad(box: Sequence[float], matrix: Sequence[Sequence[float]]) -> np.ndar
     corners = np.array([[[x0, y0], [x1, y0], [x1, y1], [x0, y1]]], dtype=np.float64)
     mapped = cv2.perspectiveTransform(corners, np.asarray(matrix, dtype=np.float64))
     return mapped[0].astype(np.float32)
+
+
+def corner_error(
+    found: Sequence[Sequence[float]], truth: Sequence[Sequence[float]], width: int, height: int
+) -> float:
+    """Largest distance, in original-image pixels, between where two matrices put the page corners.
+
+    `found` is the system's flat-to-image matrix and `truth` the label's clean-to-image matrix. A page
+    that is flat but upside down puts each corner on the opposite one, so the error is huge.
+    """
+    corners = np.array([[[0, 0], [width - 1, 0], [width - 1, height - 1], [0, height - 1]]], dtype=np.float64)
+    a = cv2.perspectiveTransform(corners, np.asarray(found, dtype=np.float64))[0]
+    b = cv2.perspectiveTransform(corners, np.asarray(truth, dtype=np.float64))[0]
+    return float(np.linalg.norm(a - b, axis=1).max())
 
 
 def quad_overlap(truth: np.ndarray, found: np.ndarray) -> tuple[float, float]:

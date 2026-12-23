@@ -1,13 +1,13 @@
 # Progress
 
-**Current phase:** 1, built, waiting for the user's "continue"
+**Current phase:** 2, built, waiting for the user's "continue"
 **Last updated:** 2026-12-23
 
 | Phase | Status | Key result | Commit |
 |---|---|---|---|
 | 0 Harness and setup | Done | `make check` 20/20 fast tests pass; guard blocks test reads and allows dev reads; Tesseract and EasyOCR read a dev crop correctly; TrOCR runs | see `git log` |
 | 1 Contracts and evaluation | Done | `make check` 91/91 fast tests pass. The evaluator scores the `nothing` stand-in at 0/19 roll, 0/5 refusals, 0/216 boxes, and the `oracle` stand-in at 19/19 roll, 5/5 refusals, 216/216 boxes, 0/24 silent errors | see `git log` |
-| 2 Flat page | Not started | | |
+| 2 Flat page | Done | 24/24 dev pages flat and upright; corner error median 0.69 px, max 2.14 px (limit 8); 2.0 s per sheet | see `git log` |
 | 3 Roll number demo | Not started | | |
 | 4 Find the fields | Not started | | |
 | 5 Read the text | Not started | | |
@@ -45,11 +45,26 @@ Rerun with `make eval` (stand-in `nothing`) and `uv run python -m bubblesheet.cl
 | Agrees with expected_review: all / without dark photos | 11/24 / 5/18 | 19/24 / 18/18 | The labels ask for review on every dark photo |
 | CER printed / handwritten | 822/822 / 816/816 chars | 0/822 / 0/816 chars | |
 
+## Phase 2 measurements
+Rerun with `make eval` and `uv run python scripts/contact_sheet.py` (writes `outputs/phase2/contact_sheet.png` and `corner_errors.md`). Corner error is the largest distance, in original-image pixels, between where our matrix and the label's put the four page corners.
+
+| Capture | Sheets | Method | Corner error (px) |
+|---|---|---|---|
+| scan_clean | 6/6 | markers | 0.69 each |
+| scan_skewed | 6/6 | markers (A_02 all four clipped, B_06 two) | 0.68 to 0.79; A_06 upside down, turned 180: 2.14 |
+| photo | 6/6 | markers | 0.46 to 0.83 |
+| photo_dark | 6/6 | markers | 0.49 to 0.90 |
+
+Orientation: the right rotation showed 6 to 15 label words, the wrong one 0, on every dev sheet.
+Time per sheet (mean / median / p95): 2035 / 1996 / 2439 ms, almost all of it the two Tesseract passes for orientation.
+Quality on dev: blur 58 to 3406 (no warning at 50); paper brightness dark photos 0.44 to 0.56, other photos 0.69 to 0.86, scans 1.0 (warning below 0.6, so the 6 dark photos warn).
+
 ## Dev metrics over time
 Add a row after each `make eval` of the real pipeline. Use counts, such as 19/19.
 
 | Date | Commit | Pages upright | Roll (single mark) | Refusals | Field detection | CER printed | CER handwritten | Silent errors |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | Phase 2 | 24/24 | 0/19 (not built) | 0/5 (not built) | 0/216 (not built) | n/a | n/a | 0/24 (all flagged) |
 
 ## Known problems
 

@@ -153,6 +153,7 @@ class SheetEval:
     outcomes: dict[str, m.Outcome] = field(default_factory=dict)
     # field -> (IoU, coverage) in the original image, or None when the system gave no usable box
     detection: dict[str, tuple[float, float] | None] = field(default_factory=dict)
+    corner_error_px: float | None = None  # None when the system gave no flat-to-image matrix
 
     @property
     def silently_wrong(self) -> bool:
@@ -167,6 +168,11 @@ class SheetEval:
 
 def score_sheet(sheet: LabelledSheet, record: SheetRecord, time_ms: float, cfg: AppConfig) -> SheetEval:
     ev = SheetEval(sheet, record, time_ms)
+    if record.rectification.flat_to_image is not None:
+        page = cfg.settings.page
+        ev.corner_error_px = m.corner_error(
+            record.rectification.flat_to_image, sheet.clean_to_image, page.width, page.height
+        )
     for name, truth in sheet.truths.items():
         result = record.fields.get(name)
         ev.outcomes[name] = m.score_field(truth, result, cfg.fields.fields[name])
@@ -246,6 +252,9 @@ def headline(evals: list[SheetEval], cfg: AppConfig) -> dict[str, Any]:
 
     return {
         "sheets": len(evals),
+        "pages_upright": m.count(
+            ev.corner_error_px is not None and ev.corner_error_px <= ecfg.corner_error_max_px for ev in evals
+        ),
         "roll_all_sheets": m.count(roll_correct(ev) for ev in evals),
         "roll_single_mark": m.count(roll_correct(ev) for ev in single),
         "correct_refusal": m.count(refused(ev) for ev in refusal),
@@ -287,6 +296,10 @@ def summarise(evals: list[SheetEval], cfg: AppConfig) -> dict[str, Any]:
         "per_field": per_field,
         "breakdown": breakdown,
         "time_per_sheet_ms": m.timing_stats([ev.time_ms for ev in evals]),
+        "corner_error_px": {
+            ev.sheet.name: None if ev.corner_error_px is None else round(ev.corner_error_px, 2)
+            for ev in evals
+        },
     }
 
 
@@ -361,6 +374,7 @@ def _fmt(value: Any) -> str:
 
 
 _HEADLINE_NAMES = {
+    "pages_upright": "Pages flat and upright (corner error within limit)",
     "roll_all_sheets": "Roll number exact, all sheets (a)",
     "roll_single_mark": "Roll number exact, one mark per column (b)",
     "correct_refusal": "Correct refusal, blank or double marks",
@@ -414,6 +428,7 @@ def summary_markdown(summary: dict[str, Any], meta: dict[str, Any]) -> str:
         lines.append(f"| {name} | {row['correct']} | {cers} | {outcomes} |")
 
     short = [
+        "pages_upright",
         "roll_single_mark",
         "correct_refusal",
         "field_detection",
@@ -463,6 +478,7 @@ def write_per_sheet(evals: list[SheetEval], path: Path) -> None:
                 "iou",
                 "coverage",
                 "record_status",
+                "corner_error_px",
             ]
         )
         for ev in evals:
@@ -486,6 +502,7 @@ def write_per_sheet(evals: list[SheetEval], path: Path) -> None:
                         f"{det[0]:.3f}" if det else "",
                         f"{det[1]:.3f}" if det else "",
                         ev.record.status.value,
+                        "" if ev.corner_error_px is None else f"{ev.corner_error_px:.2f}",
                     ]
                 )
 

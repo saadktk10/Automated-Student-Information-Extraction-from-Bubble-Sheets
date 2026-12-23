@@ -185,3 +185,17 @@ def test_timing_stats():
     assert stats == {"mean": 25, "median": 25, "p95": 40, "n": 4}
     assert m.timing_stats(list(range(1, 21)))["p95"] == 19  # nearest rank: ceil(0.95 * 20) = 19th
     assert m.timing_stats([])["mean"] is None
+
+
+# ---------- corner error (Phase 2) ----------
+
+
+def test_corner_error_by_hand():
+    shift = [[1, 0, 3], [0, 1, 4], [0, 0, 1]]  # every corner moves 3 right and 4 down: 5 px
+    assert m.corner_error(shift, IDENTITY, 1240, 1754) == pytest.approx(5.0)
+    assert m.corner_error(IDENTITY, IDENTITY, 1240, 1754) == 0
+
+
+def test_upside_down_page_has_a_huge_corner_error():
+    turn = [[-1, 0, 1239], [0, -1, 1753], [0, 0, 1]]
+    assert m.corner_error(turn, IDENTITY, 1240, 1754) == pytest.approx(np.hypot(1239, 1753))

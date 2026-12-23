@@ -202,6 +202,7 @@ def test_two_sheet_run_matches_hand_count(two_sheet_split, tmp_path):
     assert h["silent_error_of_all"] == m.Count(1, 2)
     assert h["review_rate"] == m.Count(1, 2)
     assert h["review_agreement"] == m.Count(2, 2)
+    assert h["pages_upright"] == m.Count(2, 2)  # both records use the labels' own (identity) matrix
     # "Ali Rasa" against "Ali Raza": 1 edit over 8 + 9 characters of student names
     assert summary["per_field"]["student_name"]["cer"] == m.Cer(1, 17)
     # S2 roll refused: all 8 characters count as missing in the final value
@@ -244,6 +245,7 @@ def test_nothing_pipeline_scores_worst(tmp_path):
     _, summary = ev.evaluate("dev", dummy.nothing, "nothing", CFG, out_root=tmp_path)
     h = summary["headline"]
     assert h["sheets"] == 24
+    assert h["pages_upright"] == m.Count(0, 24)  # no matrix at all
     assert h["roll_single_mark"] == m.Count(0, 19)
     assert h["correct_refusal"] == m.Count(0, 5)
     assert h["complete_record"] == m.Count(0, 24)

@@ -1,6 +1,7 @@
 """Command line interface. Commands are added phase by phase.
 
-Phase 1 has `evaluate`, which scores a stand-in pipeline until the real one exists.
+`evaluate` scores the real pipeline (`full`, built up phase by phase) or a stand-in that checks the
+evaluator itself (`nothing`, `oracle`).
 """
 
 from __future__ import annotations
@@ -15,6 +16,7 @@ app = typer.Typer(help="Extract student details from bubble sheets.", no_args_is
 
 
 class PipelineChoice(StrEnum):
+    full = "full"
     nothing = "nothing"
     oracle = "oracle"
 
@@ -30,7 +32,7 @@ def evaluate(
     split: str = typer.Option("dev", help="dev, or test for the one final run"),
     final: bool = typer.Option(False, "--final", help="Final test run. Needs the user's approval file"),
     pipeline: PipelineChoice = typer.Option(
-        PipelineChoice.nothing, help="Stand-in pipeline until the real one exists (Phase 1)"
+        PipelineChoice.full, help="full: the real pipeline. nothing or oracle: checks of the evaluator"
     ),
 ) -> None:
     """Score a pipeline on a labelled split and write outputs/eval/<run>/."""
@@ -45,8 +47,17 @@ def evaluate(
             if split != "dev":
                 raise NotApproved("The oracle pipeline reads labels, so it only runs on the dev split.")
             run = dummy.make_oracle(cfg)
-        else:
+        elif pipeline is PipelineChoice.nothing:
             run = dummy.nothing
+        else:
+            from bubblesheet.pipeline.run import Engines
+            from bubblesheet.pipeline.run import run as run_pipeline
+
+            engines = Engines(cfg)
+
+            def run(path):
+                return run_pipeline(path, cfg, engines)[0].record
+
         out_dir, summary = run_eval(split, run, pipeline.value, cfg, final=final)
     except (ConfigError, LabelError, NotApproved) as exc:
         typer.echo(f"Error: {exc}", err=True)
@@ -55,6 +66,7 @@ def evaluate(
     head = summary["headline"]
     typer.echo(f"Pipeline '{pipeline.value}' on {split}: {head['sheets']} sheets")
     for key in (
+        "pages_upright",
         "roll_single_mark",
         "correct_refusal",
         "complete_record",

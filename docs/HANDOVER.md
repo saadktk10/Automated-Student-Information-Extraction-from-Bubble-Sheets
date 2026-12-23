@@ -3,14 +3,14 @@
 For the next person or Claude session. Keep it short enough to read in two minutes, and rewrite the first three sections at the end of every session.
 
 ## Current state
-- **Phase:** 1 built. Waiting for the user's "continue" to start Phase 2.
-- **Works:** `make check` (ruff + 91 fast tests), `make eval` (scores the `nothing` stand-in), `--pipeline oracle`, `make unpack`, `make models`, `make smoke` (all three OCR engines run).
-- **Built in Phase 1:** `models.py` (record contract; only `ok` carries a value), `config.py` + `config/fields.yaml` (clear errors per file and setting), `evaluation/` (metrics, evaluator, failures list, stand-in pipelines). Scoring rules are in `EVALUATION.md`.
+- **Phase:** 2 built. Waiting for the user's "continue" to start Phase 3.
+- **Works:** `make check` (ruff + 128 fast tests), slow tests (`uv run pytest -m slow`), `make eval` (real pipeline: intake, quality, rectify, upright), `scripts/contact_sheet.py`, `--pipeline oracle|nothing`.
+- **Built:** Phase 1 contracts, config and evaluator. Phase 2 `pipeline/{intake,quality,rectify,run,errors}.py` and `ocr/{base,tesseract_engine}.py`. Records have no fields yet and always say "Fields are not read yet".
 - **Git:** commits as `saadktk10`, no AI co-author lines; pushed over SSH to `github.com:saadktk10/...` (public). Push only when the user asks.
-- **Measured so far:** see `PROGRESS.md`. The evaluator gives 19/19 roll, 5/5 refusals, 216/216 boxes, 0/24 silent errors for the oracle, and zeros for `nothing`.
+- **Measured so far:** 24/24 dev pages flat and upright, corner error median 0.69 px, max 2.14 px, 2.0 s per sheet. See `PROGRESS.md`.
 
 ## Next action
-Phase 2: intake (file checks, EXIF, hash, sheet_id), quality (blur, brightness), rectify (inner corners of markers, then page outline, then deskew, then fail clearly), orientation by label count at 0 and 180 degrees. Done when a contact sheet shows all 24 dev pages flat and upright, with corner error measured against the label homography.
+Phase 3: find the ID grid (circles grouped into a 10-row grid near a roll label, MCQ blocks rejected), score fills against local paper brightness, decode with the 0.25 rules, and an `extract` command that returns the roll number. Done when roll 19/19 and refusals 5/5 on dev, and no MCQ bubble is read as an ID. Orientation's Tesseract words could be reused for the roll label.
 
 ## Open questions
 
@@ -37,6 +37,12 @@ Answered: the demo runs on the user's laptop, AMD Ryzen 5 7430U, 7.4 GB RAM, no 
 
 ## Session log
 Newest first. Three to five lines each.
+
+### 2026-12-23, Phase 2
+Done: intake (type by content, EXIF, PDF pages, limits), quality, rectify (markers, outline, deskew, clear failure), orientation by label words, contact sheet; 37 new tests.
+Measured: 24/24 upright, corner error median 0.69 px, max 2.14 px; make check 128 passed; slow 6 passed.
+Problems: marker choice failed on A_02, A_04, B_03, B_07, C_04 until dark pixels were counted, candidates ranked by size and clipped shapes deprioritised. Review found stretching deskew and thresholds in code; fixed test-first.
+Next: Phase 3 on "continue".
 
 ### 2026-12-23, Phase 1
 Done: record types, config loading, metrics, evaluator with `nothing` and `oracle` stand-ins, 71 new tests; TrOCR smoke finished; repo pushed to GitHub as saadktk10.
