@@ -1,7 +1,7 @@
 """Pictures for people: the flat page with what the system read drawn on it.
 
 Colours always come with words (docs/UI.md): green for read, amber for "needs review".
-Phase 3 draws the ID grid; Phase 4 adds the field boxes.
+`draw_roll` draws the ID grid (Phase 3); `draw_fields` the label and value box of every field (Phase 4).
 """
 
 from __future__ import annotations
@@ -9,6 +9,8 @@ from __future__ import annotations
 import cv2
 import numpy as np
 
+from bubblesheet.models import FieldResult, FieldStatus
+from bubblesheet.pipeline.locate import Located
 from bubblesheet.pipeline.omr import Grid, OmrResult
 
 GREEN = (40, 150, 40)
@@ -49,4 +51,29 @@ def draw_roll(flat: np.ndarray, grid: Grid | None, result: OmrResult | None, cfg
         _text(img, f"Roll number: {result.raw}", (x0, max(20, y0 - 10)), GREEN)
     else:
         _text(img, f"Roll number: needs review ({result.raw})", (x0, max(20, y0 - 10)), AMBER)
+    return img
+
+
+def draw_fields(flat: np.ndarray, fields: dict[str, FieldResult], located: Located) -> np.ndarray:
+    """Each found field: its label underlined in grey, its value box in the status colour, and the
+    field name with the status in words."""
+    img = flat.copy()
+    for name, result in fields.items():
+        where = located.fields.get(name)
+        if where is None or result.box is None:
+            continue
+        lx0, _, lx1, ly1 = where.label.box
+        cv2.line(img, (lx0, ly1 + 2), (lx1, ly1 + 2), GREY, 2)
+        colour = GREEN if result.status is FieldStatus.OK else AMBER
+        x0, y0, x1, y1 = result.box
+        cv2.rectangle(img, (x0, y0), (x1, y1), colour, 2)
+        status = "read" if result.status is FieldStatus.OK else "not read yet"
+        if where.doubtful:
+            status += ", check placement"
+        label = f"{name.replace('_', ' ')}: {status}"
+        # Above the box's right end, so it never covers the writing
+        (tw, _), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, 0.4, 1)
+        cv2.putText(
+            img, label, (max(x0, x1 - tw - 2), y0 - 3), cv2.FONT_HERSHEY_SIMPLEX, 0.4, colour, 1, cv2.LINE_AA
+        )
     return img

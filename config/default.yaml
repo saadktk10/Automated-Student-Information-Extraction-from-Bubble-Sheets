@@ -82,6 +82,39 @@ omr:
   label_word_min_len: 4       # roll label words used to choose between several 10-row blocks
   label_similarity: 85
   label_max_distance: 0.1     # share of the page height. A roll label must be this close to the grid
+locate:
+  ink_level: 0.7              # darker than this share of the paper counts as ink (small grey labels included)
+  h_line_min: 0.06            # a horizontal rule is at least this share of the page width
+  v_line_min: 0.025           # a vertical rule is at least this share of the page height
+  box_min_w: 0.1              # boxes and cells: size range and how rectangular, as shares of the page
+  box_min_h: 0.015
+  box_max_h: 0.1
+  box_fill_min: 0.85
+  edge_slack: 0.004           # a rule this close to a box edge is that edge, not an underline
+  underline_max_w: 0.9
+  word_join: 0.03             # ink closer than this share of the width joins into one text line
+  text_min_h: 0.005           # text line height range, share of the page height
+  text_max_h: 0.04
+  bubble_block_min: 6         # circles in a block before it is masked as bubbles (a round letter is not)
+  mask_scale: 1.25            # bubbles are painted out to this many radii...
+  mask_pad: 0.002             # ...plus this share of the page width
+  bubble_area_margin: 2.0     # text within this many bubble radii of a block counts as part of it
+  bubble_area_left: 3.0       # ...and this many on the left, where row digits are printed
+  same_line_overlap: 0.5      # two words share a line when their heights overlap this much
+  region_overlap: 0.5         # a value box must overlap the label's height this much
+  region_iou_max: 0.5         # two fields may not share a region overlapping more than this
+  line_scale: 2.0             # text lines are enlarged this much before OCR
+  line_pad: 6                 # pixels kept around each text line crop
+  line_gap: 24                # pixels between stacked lines
+  row_gap: 3.0                # words further apart than this many line heights are not one label
+  label_similarity: 85        # RapidFuzz ratio for a label match
+  weak_similarity: 70         # from here up to label_similarity: a weak match (field becomes unreadable)
+  inset: 0.003                # value regions stop this share of the width inside rules
+  cell_label_share: 0.45      # a label in the top part of a cell: the value is below it, in the cell
+  right_reach: 0.3            # a value box or underline starts within this share of the width after its label
+  underline_below: 1.5        # an underline may sit this many label heights below the label's bottom
+  underline_value_h: 0.03     # height of the writing area above an underline, share of the page height
+  margin: 0.05                # page margin, share of the width
 recognise:
   ink_empty_max: null         # set from dev data in Phase 5
   engine_for:

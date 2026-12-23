@@ -211,10 +211,16 @@ def label_distance(grid: Grid, words: Sequence[Word], targets: set[str], similar
     return best
 
 
-def find_id_grid(norm: np.ndarray, words: Sequence[Word], fields: FieldsCfg, cfg: OmrCfg) -> Grid:
+def find_id_grid(
+    norm: np.ndarray,
+    words: Sequence[Word],
+    fields: FieldsCfg,
+    cfg: OmrCfg,
+    circles: list[Circle] | None = None,
+) -> Grid:
     """The ID grid on a flat page. Raises `GridNotFound` when no block fits the ID pattern."""
     candidates = []
-    for group in blocks(find_circles(norm, cfg), cfg):
+    for group in blocks(find_circles(norm, cfg) if circles is None else circles, cfg):
         grid = fit_grid(group, cfg)
         if grid is None or len(grid.ys) != cfg.expected_rows:
             continue  # answer blocks have more rows (and 4 options per row): never an ID grid

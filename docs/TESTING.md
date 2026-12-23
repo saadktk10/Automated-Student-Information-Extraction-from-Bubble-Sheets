@@ -27,11 +27,11 @@ Mark tests that load OCR models with `@pytest.mark.slow`. `make test` skips them
 - [x] An MCQ block is rejected
 
 **Labels**
-- [ ] `Subject` and `Subject Code` on the same page
-- [ ] `Father / Guardian Name` is not taken as the student name
-- [ ] `S/O, D/O:` is matched
-- [ ] The signature is ignored
-- [ ] A label and value in one OCR box are split
+- [x] `Subject` and `Subject Code` on the same page
+- [x] `Father / Guardian Name` is not taken as the student name
+- [x] `S/O, D/O:` is matched
+- [x] The signature is ignored
+- [x] A label and value in one OCR box are split
 
 **Validation**
 - [ ] Each format rule: one valid case and two invalid

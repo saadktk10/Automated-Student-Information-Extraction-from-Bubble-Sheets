@@ -98,8 +98,18 @@ As built in Phase 2: images are resized to `quality.work_width`. Blur is the Lap
 ### Locate
 - Compare labels in lower case with punctuation removed, but keep the original text for display.
 - One printed label can be split into several OCR words, and one OCR box can hold a label and its value (`Class: 9th`). Handle both.
-- Score = text similarity, then specificity of the synonym, then distance and alignment to the value region.
+- Score = text similarity, then specificity of the synonym, then distance and alignment to the value region. (As built: within strong matches, a box, cell or underline comes first, then specificity, then similarity, then distance; see below.)
 - A field with no label found is `absent`. If a label should be there but was only weakly matched, mark the field `unreadable`, because `absent` would hide a detection failure.
+
+As built in Phase 4 (`pipeline/locate.py`, settings under `locate:`):
+- **Layout:** on the darkness-normalised page, bubble blocks of `bubble_block_min` circles or more are painted white (a lone round letter such as O or D is not), ink is below `ink_level`, horizontal and vertical rules come from morphological opening (`h_line_min`, `v_line_min`), boxes and cells are white regions closed in by rules, underlines are horizontal rules that are not box edges, and text lines are the remaining ink joined sideways (`word_join`), outside bubble blocks.
+- **Reading:** Tesseract's own page layout analysis dropped whole label blocks, differently on each sheet (179 to 190 of 200 labels on dev, whatever mode or scale). Instead every text line is cropped, enlarged (`line_scale`) and stacked into one tall image, read in one call (`--psm 6`), and words are mapped back to the page.
+- **Rows:** words on one line are gathered by vertical overlap first, then sorted left to right and split at gaps over `row_gap` line heights. (Gathering in reading order broke "Date of Exam" when "of" sat a pixel higher; fixed test-first.)
+- **Labels:** runs of words against every synonym (normalised, RapidFuzz ratio). Strong at `label_similarity`, weak from `weak_similarity`. Specific first: more words, longer synonym, then score; overlapping words are used once. `ignore_labels` take part, so "Candidate Signature" consumes its words. A word like `Class:11th` is split at the colon first.
+- **Regions, best first:** the cell holding the label (value below it, `cell_label_share`), a box to its right, an underline to its right (writing area `underline_value_h` above it), the space to its right. All within `right_reach`.
+- **Assignment:** labels to ignore reserve their cell or box first. Options are sorted: a box, cell or underline before free space, then more words in the synonym, then the label score, then distance. Each field and each region is used once (`region_iou_max`). Free space never wins while the field has a box, cell or underline. A placement in free space, or one with a rival strong match that has its own box, is `doubtful`: the field gets a review sentence and must never be read as `ok`. (Added after the Phase 4 review, which showed the header word "Candidate" in layout A, or the signature cell's "Candidate" in B, taking the student name when the real label was misread.)
+- **Not built from spec 6.4 step 3:** "the space below" a label, and free space that stops at the next label. Free space is always doubtful, so neither can place a value silently.
+- **Record:** a found field is `unreadable` with its box and "not read yet" until Phase 5, with confidence 0 (the label score is not a reading confidence). A weakly matched label gives `unreadable`. A missing label gives `absent` only for `required: false` fields or when the other field of its `exactly_one_of` group was found; otherwise `unreadable` with a sentence.
 
 ### OMR
 - Hough circles tend to miss dark filled bubbles or find false ones on text. Combine with contour detection, then fit the grid by row and column spacing.

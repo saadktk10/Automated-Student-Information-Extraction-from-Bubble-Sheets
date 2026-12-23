@@ -30,10 +30,10 @@ The order and the "done when" test for each phase are in `MASTER_PROMPT.md` sect
 - [ ] Write-in digit cross-check (spec 6.5 step 7): needs field OCR, moved to Phase 5
 
 ## Phase 4: Find the fields
-- [ ] Synonyms and label matching
-- [ ] Value regions for the three styles
-- [ ] Annotated images for all dev sheets
-- [ ] Layout test: third layout through config only
+- [x] Synonyms and label matching
+- [x] Value regions for the three styles
+- [x] Annotated images for all dev sheets
+- [x] Layout test: third layout through config only
 
 ## Phase 5: Read the text
 - [ ] Write-in digit cross-check for the roll number (moved from Phase 3, DECISIONS 47): flag a confident disagreement, offer the reading as a suggestion, never fill a digit

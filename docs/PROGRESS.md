@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 3, built, waiting for the user's "continue"
+**Current phase:** 4, built, waiting for the user's "continue"
 **Last updated:** 2026-12-23
 
 | Phase | Status | Key result | Commit |
@@ -9,7 +9,7 @@
 | 1 Contracts and evaluation | Done | `make check` 91/91 fast tests pass. The evaluator scores the `nothing` stand-in at 0/19 roll, 0/5 refusals, 0/216 boxes, and the `oracle` stand-in at 19/19 roll, 5/5 refusals, 216/216 boxes, 0/24 silent errors | see `git log` |
 | 2 Flat page | Done | 24/24 dev pages flat and upright; corner error median 0.69 px, max 2.14 px (limit 8); 2.0 s per sheet | see `git log` |
 | 3 Roll number demo | Done | Roll number 19/19 on single-mark sheets, 5/5 blank or double refused; the ID grid found on all 24 is the real one (IoU 0.72 to 0.74 with the labelled box) | see `git log` |
-| 4 Find the fields | Not started | | |
+| 4 Find the fields | Done | Field detection 213/216 (98.6%, target 95%): A 72/72, B 72/72, C 69/72; the 3 misses are flagged, not silent. Layout test: C 16/64 without its label words, 69/72 with them, A and B unchanged | see `git log` |
 | 5 Read the text | Not started | | |
 | 6 Complete product | Not started | | |
 | 7 Final evaluation | Not started | | |
@@ -74,6 +74,23 @@ Rerun with `make eval`; one sheet with `uv run python -m bubblesheet.cli extract
 | Empty-bubble level per sheet | 0.11 to 0.22 (refuse above 0.3) |
 | Time per sheet | 1.5 to 3.5 s across runs (orientation Tesseract varies with laptop load; OMR about 0.16 s) |
 
+## Phase 4 measurements
+Rerun with `make eval`, `uv run python scripts/annotate_dev.py` (annotated pages in `outputs/phase4/annotated/`) and `uv run python scripts/layout_test.py`.
+
+| Check | Result |
+|---|---|
+| Field detection, IoU 0.5 or more | 213/216 (98.6%); 24/24 roll grids plus 189/192 text fields |
+| By layout | A 72/72, B 72/72, C 69/72 |
+| By capture | scan_clean 54/54, scan_skewed 53/54, photo 54/54, photo_dark 52/54 |
+| Misses | C_06 father name (label read as "sjo, pio:"), C_08 class and section (faint text on a dark photo, no words returned). All `unreadable` with a sentence |
+| Box overlap with the labelled box (IoU) | A 0.88 to 0.90, B 0.89 to 0.93, C 0.94 |
+| Value area fully covered | 122/216: A boxes are the inside of the drawn rectangle; the labelled box includes the border. No text is cut |
+| Layout test (same code, config only) | without C's label words: A 72/72, B 72/72, C 16/64; with them: C 69/72 |
+| Doubtful placements on dev | 0 |
+| Time per sheet | about 2.3 s (locate about 0.7 s, orientation the rest) |
+
+Label reading tried on dev (labels found of 200): page OCR psm 3 179, psm 11 140, both merged 190, page at 2x 186; stacked text lines 192, and 197/200 value boxes once matched.
+
 ## Dev metrics over time
 Add a row after each `make eval` of the real pipeline. Use counts, such as 19/19.
 
@@ -81,6 +98,7 @@ Add a row after each `make eval` of the real pipeline. Use counts, such as 19/19
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-23 | Phase 2 | 24/24 | 0/19 (not built) | 0/5 (not built) | 0/216 (not built) | n/a | n/a | 0/24 (all flagged) |
 | 2026-12-23 | Phase 3 | 24/24 | 19/19 | 5/5 | 24/216 (roll grid only) | n/a | n/a | 0/24 (all flagged) |
+| 2026-12-23 | Phase 4 | 24/24 | 19/19 | 5/5 | 213/216 | n/a | n/a | 0/24 (all flagged) |
 
 ## Known problems
 

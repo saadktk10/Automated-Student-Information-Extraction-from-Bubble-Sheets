@@ -45,10 +45,11 @@ def dev_crop(sheet: str, field: str, cfg: dict) -> np.ndarray:
         raise SystemExit(f"Could not read the image for {sheet}")
     clean_to_image = np.array(label["clean_to_image_homography"], dtype=np.float64)
     size = (cfg["page"]["width"], cfg["page"]["height"])
-    flat = cv2.warpPerspective(image, np.linalg.inv(clean_to_image), size,
-                               flags=cv2.INTER_LINEAR, borderValue=255)
+    flat = cv2.warpPerspective(
+        image, np.linalg.inv(clean_to_image), size, flags=cv2.INTER_LINEAR, borderValue=255
+    )
     x0, y0, x1, y1 = label["field_boxes_clean"][field]["box"]
-    crop = flat[y0 + 4:y1 - 4, x0 + 4:x1 - 4]  # step inside the printed box border
+    crop = flat[y0 + 4 : y1 - 4, x0 + 4 : x1 - 4]  # step inside the printed box border
     return cv2.copyMakeBorder(crop, 10, 10, 10, 10, cv2.BORDER_CONSTANT, value=255)
 
 
@@ -101,8 +102,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--field", default="student_name")
     ap.add_argument("--save", type=Path, default=ROOT / "outputs" / "smoke")
     ap.add_argument("--engines", nargs="+", choices=sorted(ENGINES), default=list(ENGINES))
-    ap.add_argument("--show-text", action="store_true",
-                    help="also print the text read (synthetic data only; never with real sheets)")
+    ap.add_argument(
+        "--show-text",
+        action="store_true",
+        help="also print the text read (synthetic data only; never with real sheets)",
+    )
     a = ap.parse_args(argv)
     cfg = load_config()
     truth = load_label(a.sheet)["ground_truth"].get(a.field) or ""
@@ -126,8 +130,10 @@ def main(argv: list[str] | None = None) -> int:
         failed += status != "ok"
         match = "yes" if same_text(text, truth) else "no"
         shown = f"  text={text!r}" if a.show_text else ""
-        print(f"{name:<10} {status:<6} matches_label={match:<3} chars={len(text.strip()):<3} "
-              f"conf={conf:.2f}  time={secs:.1f}s (incl. model load){shown}")
+        print(
+            f"{name:<10} {status:<6} matches_label={match:<3} chars={len(text.strip()):<3} "
+            f"conf={conf:.2f}  time={secs:.1f}s (incl. model load){shown}"
+        )
     return 1 if failed else 0
 
 

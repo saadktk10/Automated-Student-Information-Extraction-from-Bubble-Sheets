@@ -145,6 +145,41 @@ class Hint(StrEnum):
     TEXT = "text"
 
 
+class LocateCfg(_Strict):
+    ink_level: float = Field(gt=0, lt=1)
+    h_line_min: float = Field(gt=0, lt=1)
+    v_line_min: float = Field(gt=0, lt=1)
+    box_min_w: float = Field(gt=0, lt=1)
+    box_min_h: float = Field(gt=0, lt=1)
+    box_max_h: float = Field(gt=0, lt=1)
+    box_fill_min: float = Field(gt=0, le=1)
+    edge_slack: float = Field(gt=0, lt=1)
+    underline_max_w: float = Field(gt=0, le=1)
+    word_join: float = Field(gt=0, lt=1)
+    text_min_h: float = Field(gt=0, lt=1)
+    text_max_h: float = Field(gt=0, lt=1)
+    bubble_block_min: int = Field(ge=2)
+    mask_scale: float = Field(ge=1)
+    mask_pad: float = Field(ge=0, lt=1)
+    bubble_area_margin: float = Field(ge=0)
+    bubble_area_left: float = Field(ge=0)
+    same_line_overlap: float = Field(gt=0, le=1)
+    region_overlap: float = Field(gt=0, le=1)
+    region_iou_max: float = Field(gt=0, lt=1)
+    line_scale: float = Field(gt=0)
+    line_pad: int = Field(ge=0)
+    line_gap: int = Field(ge=1)
+    row_gap: float = Field(gt=0)
+    label_similarity: float = Field(gt=0, le=100)
+    weak_similarity: float = Field(gt=0, le=100)
+    inset: float = Field(ge=0, lt=1)
+    cell_label_share: float = Field(gt=0, le=1)
+    right_reach: float = Field(gt=0, le=1)
+    underline_below: float = Field(ge=0)
+    underline_value_h: float = Field(gt=0, lt=1)
+    margin: float = Field(ge=0, lt=0.5)
+
+
 class RecogniseCfg(_Strict):
     ink_empty_max: float | None = None
     engine_for: dict[Hint, Literal["easyocr", "tesseract", "trocr"]]
@@ -180,6 +215,7 @@ class Settings(_Strict):
     quality: QualityCfg
     rectify: RectifyCfg
     orientation: OrientationCfg
+    locate: LocateCfg
     ocr: OcrCfg
     omr: OmrCfg
     recognise: RecogniseCfg

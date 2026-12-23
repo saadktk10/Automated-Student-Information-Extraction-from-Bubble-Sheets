@@ -3,15 +3,15 @@
 For the next person or Claude session. Keep it short enough to read in two minutes, and rewrite the first three sections at the end of every session.
 
 ## Current state
-- **Phase:** 3 built. Waiting for the user's "continue" to start Phase 4.
-- **Works:** `make check` (ruff + 146 fast tests), slow tests (`uv run pytest -m slow`, 12), `make eval`, `python -m bubblesheet.cli extract IMAGE [--json] [--annotate] [--debug]`, `scripts/contact_sheet.py`.
-- **Built:** Phase 1 contracts and evaluator; Phase 2 intake, quality, rectify, upright; Phase 3 `pipeline/{enhance,omr,annotate}.py`, `service.py` (`process_image` only), `extract`. Records hold the roll number only and always ask for review ("the other fields are not read yet").
+- **Phase:** 4 built. Waiting for the user's "continue" to start Phase 5.
+- **Works:** `make check` (ruff + 166 fast tests), slow tests (`uv run pytest -m slow`, 12), `make eval`, `python -m bubblesheet.cli extract IMAGE [--json] [--annotate] [--debug]`, `scripts/{contact_sheet,annotate_dev,layout_test}.py`.
+- **Built:** Phases 1 to 3 (evaluator, flat page, roll number) and Phase 4 `pipeline/locate.py`: text lines read in one stacked Tesseract call, label matching, value regions, one-to-one assignment. Records hold the roll number and the box of every other field, each `unreadable` with "not read yet".
 - **Git:** commits as `saadktk10`, no AI co-author lines; pushed over SSH to `github.com:saadktk10/...` (public). Push only when the user asks.
-- **Measured so far:** 24/24 pages flat and upright; roll number 19/19, refusals 5/5; 1.5 to 3.5 s per sheet. See `PROGRESS.md`.
-- **Watch:** OMR rules use the fill score minus the grid median, at 0.10 (not the spec's raw 0.25; DECISIONS 42). A roll reading is trusted only with a roll label beside the grid (DECISIONS 49).
+- **Measured so far:** 24/24 pages flat and upright; roll number 19/19, refusals 5/5; field detection 213/216; about 2.3 s per sheet. See `PROGRESS.md`.
+- **Watch:** OMR rules use the fill score minus the grid median, at 0.10 (not the spec's raw 0.25; DECISIONS 42). A roll reading is trusted only with a roll label beside the grid (DECISIONS 49). A `doubtful` field location (DECISIONS 60) must never be read as `ok` in Phase 5.
 
 ## Next action
-Phase 4: label matching with RapidFuzz on the page OCR words (`Rectified.words` already has flat-page boxes), value regions (box, underline, right, below), one-to-one assignment, annotated images. Done when field detection is 95% or more on dev, plus the layout test (tune with two layouts' synonyms, add the third through config only). Then the write-in cross-check in Phase 5.
+Phase 5: OCR adapters behind one interface (EasyOCR, Tesseract with character limits, TrOCR) plus a fake engine; remove rules and the label from each value crop; ink measure for `empty` (set `recognise.ink_empty_max` from dev); compare the three engines on the labelled boxes (printed and handwritten, by field type); choose an engine per field type; the write-in roll cross-check. Done when the comparison table with CER is in `REPORT.md`. Watch TrOCR's invented trailing digits (trim crops to the ink).
 
 ## Open questions
 
@@ -38,6 +38,12 @@ Answered: the demo runs on the user's laptop, AMD Ryzen 5 7430U, 7.4 GB RAM, no 
 
 ## Session log
 Newest first. Three to five lines each.
+
+### 2026-12-23, Phase 4
+Done: locate stage (layout from rules, stacked text-line OCR, label matching, regions, assignment), annotated images, layout test; 20 new tests.
+Measured: field detection 213/216; layout test C 16/64 to 69/72 by config only; make check 166 passed.
+Problems: page OCR dropped label blocks, so lines are read stacked; masking all circles erased "S/O, D/O"; a row-grouping bug (found by the layout test) and wrong-region risks (found by review) fixed test-first.
+Next: Phase 5 on "continue".
 
 ### 2026-12-23, Phase 3
 Done: ID grid detection (circles at several darkness levels, 10-row evenly spaced blocks, label check), fill scores, decoding, `extract` with annotated and debug images, `ExtractionService.process_image`; 18 new unit tests, 3 slow.

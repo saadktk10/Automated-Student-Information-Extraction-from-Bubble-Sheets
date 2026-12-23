@@ -28,8 +28,10 @@ class TesseractEngine:
                 "Tesseract is not installed or not found. Install it, or set TESSERACT_CMD to tesseract.exe."
             )
 
-    def read_page(self, image: np.ndarray) -> list[Word]:
-        data = pytesseract.image_to_data(image, config="--psm 11", output_type=pytesseract.Output.DICT)
+    def read_page(self, image: np.ndarray, psm: int = 11) -> list[Word]:
+        """Words with boxes. psm 11: sparse text anywhere (orientation). psm 6: one block of text
+        (the stacked text lines of the locate stage)."""
+        data = pytesseract.image_to_data(image, config=f"--psm {psm}", output_type=pytesseract.Output.DICT)
         words = []
         for text, conf, x, y, w, h in zip(
             data["text"], data["conf"], data["left"], data["top"], data["width"], data["height"], strict=True

@@ -155,8 +155,11 @@ def test_readable_page_is_flat_and_flagged_until_fields_exist(tmp_path):
     assert record.rectification.method == "markers"
     assert output.images["flat"].shape == (PAGE.height, PAGE.width, 3)
     assert record.status is RecordStatus.REVIEW_REQUIRED
-    assert list(record.fields) == ["roll_number"]
     assert record.fields["roll_number"].status.value == "unreadable"
+    # The drawn form has no real labels, so every required text field is unreadable (not absent),
+    # and class and semester (one of the two is expected) are unreadable too
+    assert {r.status.value for r in record.fields.values()} == {"unreadable"}
+    assert all(r.value is None for r in record.fields.values())
     assert record.fields["roll_number"].value is None
     assert any("could not be found" in reason for reason in record.review_reasons)
 
@@ -166,3 +169,6 @@ class _FakeEngines:
         from bubblesheet.ocr.base import Word
 
         return [Word(t, 0.9, (0, 0, 10, 10)) for t in ("Student", "Name", "Registration")]
+
+    def block_words(self, image):
+        return []

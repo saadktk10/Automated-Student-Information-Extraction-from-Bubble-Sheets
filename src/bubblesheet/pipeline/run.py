@@ -1,7 +1,7 @@
 """Run the pipeline stages on one file: image in, record (and pictures for the reviewer) out.
 
-Built so far: intake -> quality -> rectify -> upright (Phase 2) -> ID bubbles (Phase 3). The other
-fields come in Phases 4 and 5, so records always ask for review until then.
+Built so far: intake -> quality -> rectify -> upright (Phase 2) -> ID bubbles (Phase 3) -> field
+location (Phase 4). Text is read in Phase 5, so records always ask for review until then.
 """
 
 from __future__ import annotations
@@ -26,10 +26,11 @@ from bubblesheet.models import (
     Source,
 )
 from bubblesheet.ocr.base import Word
-from bubblesheet.pipeline import annotate, enhance, intake, omr, quality, rectify
+from bubblesheet.pipeline import annotate, enhance, intake, locate, omr, quality, rectify
 from bubblesheet.pipeline.errors import EngineError, PipelineError
 
-NOT_BUILT = "Only the roll number is read so far; the other fields are not read yet."
+NOT_BUILT = "Only the roll number is read so far; the other fields are found but not read yet."
+NOT_READ = "Found on the page but not read yet: text reading is built in Phase 5."
 
 
 class Engines:
@@ -48,8 +49,14 @@ class Engines:
         return self._tesseract
 
     def page_words(self, image: np.ndarray) -> list[Word]:
+        return self._read(image, 11)
+
+    def block_words(self, image: np.ndarray) -> list[Word]:
+        return self._read(image, 6)
+
+    def _read(self, image: np.ndarray, psm: int) -> list[Word]:
         try:
-            return self.tesseract.read_page(image)
+            return self.tesseract.read_page(image, psm)
         except (RuntimeError, OSError) as exc:  # pytesseract.TesseractError is a RuntimeError
             raise EngineError(f"Tesseract failed: {type(exc).__name__}") from exc
 
@@ -101,8 +108,63 @@ def _label_near(grid: omr.Grid, words: list[Word], flat, read_words, cfg: AppCon
     return omr.label_distance(grid, shifted, targets, oc.label_similarity) <= reach
 
 
+def _text_field_names(cfg: AppConfig) -> list[str]:
+    return [
+        n for n, spec in cfg.fields.fields.items() if spec.source == "ocr" and spec.cross_check_of is None
+    ]
+
+
+def located_fields(located: locate.Located, cfg: AppConfig) -> tuple[dict[str, FieldResult], list[str]]:
+    """Record entries (and review sentences) for the fields read by OCR, from where they were found.
+
+    A field whose label is not found is `absent` only when the layout may lack it (`required: false`,
+    or another field of its `exactly_one_of` group was found, which is checked before weak matches).
+    Otherwise it is `unreadable`, so a missed label never hides as "this form has no such field".
+    A doubtful placement gets a sentence for the reviewer. `confidence` stays 0 until text is read."""
+    results: dict[str, FieldResult] = {}
+    reasons: list[str] = []
+    groups = cfg.fields.exactly_one_of
+    for name in _text_field_names(cfg):
+        spec = cfg.fields.fields[name]
+        readable = name.replace("_", " ")
+        if name in located.fields:
+            where = located.fields[name]
+            issues = [NOT_READ]
+            if where.doubtful:
+                doubt = (
+                    f"Where the {readable} is written is unclear (its label matched in more than one "
+                    "place, or no box or line was found); check it."
+                )
+                issues.append(doubt)
+                reasons.append(doubt)
+            results[name] = FieldResult(
+                status=FieldStatus.UNREADABLE, method="locate", box=where.value_box, issues=issues
+            )
+            continue
+        group = next((g for g in groups if name in g), None)
+        partner_found = group is not None and any(other in located.fields for other in group if other != name)
+        if partner_found or (group is None and not spec.required and name not in located.weak):
+            results[name] = FieldResult(status=FieldStatus.ABSENT, method="locate")
+            continue
+        if name in located.weak:
+            reason = f"The {readable} label was only partly recognised, so its value was not located."
+        elif group:
+            reason = f"None of the labels {', '.join(group).replace('_', ' ')} was found."
+        else:
+            reason = f"The {readable} label was not found on the page."
+        results[name] = FieldResult(status=FieldStatus.UNREADABLE, method="locate", issues=[reason])
+        if reason not in reasons:
+            reasons.append(reason)
+    return results, reasons
+
+
 def read_roll(
-    norm: np.ndarray, words: list[Word], cfg: AppConfig, flat: np.ndarray | None = None, read_words=None
+    norm: np.ndarray,
+    words: list[Word],
+    cfg: AppConfig,
+    flat: np.ndarray | None = None,
+    read_words=None,
+    circles: list[omr.Circle] | None = None,
 ) -> RollReading | None:
     """Decode the ID bubbles into the roll number field. None if no field is read from bubbles.
 
@@ -113,7 +175,7 @@ def read_roll(
         return None
     spec, oc = cfg.fields.fields[name], cfg.settings.omr
     try:
-        grid = omr.find_id_grid(norm, words, cfg.fields, oc)
+        grid = omr.find_id_grid(norm, words, cfg.fields, oc, circles)
     except omr.GridNotFound:
         reason = "The roll number bubbles could not be found on the page."
         return RollReading(
@@ -204,16 +266,35 @@ def _process_page(page: intake.LoadedPage, cfg: AppConfig, engines: Engines) -> 
         return PipelineOutput(record.model_copy(update={"quality": qual}))
 
     norm = enhance.for_omr(rect.flat, s.omr)
-    roll = read_roll(norm, rect.words, cfg, rect.flat, engines.page_words)
+    circles = omr.find_circles(norm, s.omr)
+    roll = read_roll(norm, rect.words, cfg, rect.flat, engines.page_words, circles)
     lap("omr")
-    fields = {roll.name: roll.field} if roll else {}
+    try:
+        located, layout = locate.locate(norm, circles, engines.block_words, cfg.fields, s.locate, s.omr)
+        text_fields, locate_reasons = located_fields(located, cfg)
+    except EngineError:
+        located, layout = None, None
+        failed = "Text reading failed, so the other fields were not located."
+        text_fields = {
+            n: FieldResult(status=FieldStatus.UNREADABLE, method="locate", issues=[failed])
+            for n in _text_field_names(cfg)
+        }
+        locate_reasons = [failed]
+    lap("locate")
+    fields = {**({roll.name: roll.field} if roll else {}), **text_fields}
     images = {"flat": rect.flat, "omr": (norm * 255).astype(np.uint8)}
     debug: dict[str, object] = {}
+    annotated = rect.flat
     if roll is not None:
-        images["annotated"] = annotate.draw_roll(rect.flat, roll.grid, roll.result, s.omr.filled_min)
+        annotated = annotate.draw_roll(annotated, roll.grid, roll.result, s.omr.filled_min)
         if roll.result is not None:
             debug["omr_scores"] = roll.result.scores
             debug["omr_baseline"] = roll.result.baseline
+    if located is not None:
+        annotated = annotate.draw_fields(annotated, text_fields, located)
+        images["locate"] = layout.page
+        debug["located"] = located
+    images["annotated"] = annotated
 
     timings["total"] = round(sum(timings.values()), 1)
     record = SheetRecord(
@@ -221,7 +302,13 @@ def _process_page(page: intake.LoadedPage, cfg: AppConfig, engines: Engines) -> 
         source=source,
         pipeline_version=__version__,
         status=RecordStatus.REVIEW_REQUIRED,
-        review_reasons=[*rect.issues, *qual.warnings, *(roll.reasons if roll else []), NOT_BUILT],
+        review_reasons=[
+            *rect.issues,
+            *qual.warnings,
+            *(roll.reasons if roll else []),
+            *locate_reasons,
+            NOT_BUILT,
+        ],
         quality=qual,
         rectification=Rectification(
             method=rect.method,
