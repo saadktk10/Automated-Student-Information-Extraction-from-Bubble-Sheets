@@ -51,3 +51,6 @@ select = ["E", "F", "W", "I", "B", "UP"]
 testpaths = ["tests"]
 markers = ["slow: loads OCR models or runs the full pipeline (deselected by `make test`)"]
 addopts = "-m 'not slow'"
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["typer.Option", "typer.Argument"]  # Typer's documented way to declare options

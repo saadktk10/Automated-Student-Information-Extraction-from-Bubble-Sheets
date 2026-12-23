@@ -37,7 +37,7 @@ Mark tests that load OCR models with `@pytest.mark.slow`. `make test` skips them
 - [ ] Each format rule: one valid case and two invalid
 - [ ] 31/02/2026 is rejected, 29/02/2024 is accepted
 - [ ] `O` to `0` only where a digit is required
-- [ ] A value with any status other than `ok` raises an error
+- [x] A value with any status other than `ok` raises an error
 
 **Storage and export**
 - [ ] `06613186` survives CSV, XLSX and JSON, and reading back
@@ -49,8 +49,8 @@ Mark tests that load OCR models with `@pytest.mark.slow`. `make test` skips them
 **Batch and evaluation**
 - [ ] One bad file does not stop the batch
 - [ ] Resume skips finished files
-- [ ] Metrics match hand-worked examples
-- [ ] The guard blocks a test read and allows a dev read
+- [x] Metrics match hand-worked examples
+- [x] The guard blocks a test read and allows a dev read
 
 ## Test data
 Use only synthetic sheets. Never copy real student data into `tests/`. Never use files from `data/test_locked/`.

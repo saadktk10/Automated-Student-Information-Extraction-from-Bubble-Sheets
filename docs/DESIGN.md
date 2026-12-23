@@ -41,7 +41,9 @@ Add a validator to `FieldResult`: `value` is set if, and only if, `status` is `o
 
 `exam_date` stores the ISO date in `value` and the text as written in `raw`.
 
-Boxes are `x0, y0, x1, y1` on the flat 1240 x 1754 page. The record also keeps the 3 x 3 matrix from flat page to original image inside `rectification`, so boxes can be drawn on the original.
+Boxes are `x0, y0, x1, y1` on the flat 1240 x 1754 page. The record also keeps the 3 x 3 matrix from flat page to original image inside `rectification` (as `flat_to_image`), so boxes can be drawn on the original.
+
+Built in Phase 1 (`src/bubblesheet/models.py`). Two more checks beyond the one above: an `ok` value may not be an empty string, and `SheetRecord` refuses `review_required` or `failed` without a reason, and `review_not_required` with one. All models reject unknown keys.
 
 ## 2. Stage interfaces
 
@@ -150,7 +152,9 @@ storage:
   retention_days: null      # null keeps records until deleted
 ```
 
-`config/fields.yaml`, one entry as the pattern:
+As built in Phase 1, `config/default.yaml` also has an `ocr` section (device, Tesseract path, TrOCR folder, EasyOCR languages) and an `evaluation` section (`iou_min`, `cover_min`, `output_dir`). `src/bubblesheet/config.py` loads both files into Pydantic models. An unknown key, a wrong type or a broken regular expression stops loading with `<file>: <setting>: <problem>`. `BUBBLESHEET_CONFIG_DIR` points to another config folder.
+
+`config/fields.yaml` puts the entries under `fields:`, and adds `exactly_one_of` (groups such as class and semester) and `ignore_labels` (signature). A field with `cross_check_of` (layout B's written roll number) is read only to check another field and is not a record field. One entry as the pattern:
 
 ```yaml
 father_name:

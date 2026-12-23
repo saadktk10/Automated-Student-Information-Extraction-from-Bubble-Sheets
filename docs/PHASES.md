@@ -6,15 +6,15 @@ The order and the "done when" test for each phase are in `MASTER_PROMPT.md` sect
 - [x] Read all documents in this starter pack and report any conflict
 - [x] Repository, environment, lock file, Makefile, `.gitignore`
 - [x] Confirm that EasyOCR works with the chosen OpenCV version (4.14.0, headless)
-- [x] Unpack and split the dataset, then ask the user to move the zip away (asked; waiting for the user)
+- [x] Unpack and split the dataset, then ask the user to move the zip away (moved by 2026-12-23)
 - [x] Guard hook, deny rules, and a demonstration of both
-- [ ] Each OCR engine reads one dev crop (Tesseract and EasyOCR done; TrOCR waiting for its download)
+- [x] Each OCR engine reads one dev crop (TrOCR runs, but adds made-up digits after the name; see `PROGRESS.md`)
 
 ## Phase 1: Contracts and evaluation
-- [ ] Types, including the rule that only `ok` has a value
-- [ ] Config loading with clear errors
-- [ ] Metrics and hand-worked tests
-- [ ] Evaluator on a dummy pipeline
+- [x] Types, including the rule that only `ok` has a value
+- [x] Config loading with clear errors
+- [x] Metrics and hand-worked tests
+- [x] Evaluator on a dummy pipeline
 
 ## Phase 2: Flat page
 - [ ] Intake and quality

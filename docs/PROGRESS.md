@@ -1,12 +1,12 @@
 # Progress
 
-**Current phase:** 0, built, waiting for the user's "continue"
+**Current phase:** 1, built, waiting for the user's "continue"
 **Last updated:** 2026-12-23
 
 | Phase | Status | Key result | Commit |
 |---|---|---|---|
-| 0 Harness and setup | Done | `make check` 20/20 fast tests pass; guard blocks test reads and allows dev reads; Tesseract and EasyOCR read a dev crop correctly | see `git log` |
-| 1 Contracts and evaluation | Not started | | |
+| 0 Harness and setup | Done | `make check` 20/20 fast tests pass; guard blocks test reads and allows dev reads; Tesseract and EasyOCR read a dev crop correctly; TrOCR runs | see `git log` |
+| 1 Contracts and evaluation | Done | `make check` 91/91 fast tests pass. The evaluator scores the `nothing` stand-in at 0/19 roll, 0/5 refusals, 0/216 boxes, and the `oracle` stand-in at 19/19 roll, 5/5 refusals, 216/216 boxes, 0/24 silent errors | see `git log` |
 | 2 Flat page | Not started | | |
 | 3 Roll number demo | Not started | | |
 | 4 Find the fields | Not started | | |
@@ -17,20 +17,36 @@
 | 9 Backend | Not now (user, 2026-12-22) | | |
 
 ## Phase 0 measurements
-Rerun with `make check` and `uv run python scripts/smoke_ocr.py --engines <name> [--field <field>]`.
+Rerun with `make check` and `uv run python scripts/smoke_ocr.py --engines <name> [--sheet <sheet>] [--field <field>]`.
 Laptop: AMD Ryzen 5 7430U, 7.4 GB RAM, no GPU, Windows 11. Times include loading the model.
 
-| Engine | Crop (dev `sheet_A_01`, printed) | Read | Engine score | Time |
+| Engine | Crop (dev, student_name unless stated) | Read | Engine score | Time |
 |---|---|---|---|---|
-| Tesseract 5.4.0 | student_name | `Muhammad Ali` (matches label) | 0.96 | 1.5 s |
-| Tesseract 5.4.0 | exam_date | `08/11/2024` (matches label) | 0.96 | 0.6 s |
-| EasyOCR 1.7.2 | student_name | `Muhammad Ali` (matches label) | 0.90 | 7.6 s |
-| TrOCR base handwritten | student_name | pending: model still downloading | | |
+| Tesseract 5.4.0 | `sheet_A_01` (printed) | `Muhammad Ali` (matches label) | 0.96 | 1.5 s |
+| Tesseract 5.4.0 | `sheet_A_01` exam_date (printed) | `08/11/2024` (matches label) | 0.96 | 0.6 s |
+| EasyOCR 1.7.2 | `sheet_A_01` (printed) | `Muhammad Ali` (matches label) | 0.90 | 7.6 s |
+| TrOCR base handwritten | `sheet_A_01` (printed) | `Muhammad Ali 1882 1882`: name right, digits made up after it | 0.58 | 14.8 s |
+| TrOCR base handwritten | `sheet_A_03` (handwritten) | `Hamza Tariq 2002`: name right, digits made up after it | 0.75 | 14.7 s |
 
-Environment: Python 3.12.14, opencv-python-headless 4.14.0 (only OpenCV package), torch 2.16.0+cpu, transformers 4.57.6, numpy 2.5.5. EasyOCR runs with OpenCV 4.14; torch prints two deprecation warnings, nothing fails.
+Environment: Python 3.12.14, opencv-python-headless 4.14.0 (only OpenCV package), torch 2.16.0+cpu, transformers 4.57.6, numpy 2.5.5. EasyOCR runs with OpenCV 4.14; torch prints two deprecation warnings, nothing fails. TrOCR weights checked against the published SHA-256.
+
+## Phase 1 measurements
+Rerun with `make eval` (stand-in `nothing`) and `uv run python -m bubblesheet.cli evaluate --pipeline oracle`. These check the evaluator, not the system: no stage is built yet.
+
+| Metric | `nothing` | `oracle` | Why the oracle is not 100% |
+|---|---|---|---|
+| Roll number, all sheets (a) | 0/24 | 19/24 | 5 sheets have a blank or double column; refusing is right but not "correct" |
+| Roll number, one mark per column (b) | 0/19 | 19/19 | |
+| Correct refusal | 0/5 | 5/5 | |
+| Field detection | 0/216 | 216/216 | |
+| Complete record | 0/24 | 19/24 | The same 5 refusals |
+| Silent errors, of unflagged / of all | not applicable / 0/24 | 0/18 / 0/24 | |
+| Review rate | 24/24 | 6/24 | 5 refusals and 1 empty section |
+| Agrees with expected_review: all / without dark photos | 11/24 / 5/18 | 19/24 / 18/18 | The labels ask for review on every dark photo |
+| CER printed / handwritten | 822/822 / 816/816 chars | 0/822 / 0/816 chars | |
 
 ## Dev metrics over time
-Add a row after each `make eval`. Use counts, such as 19/19.
+Add a row after each `make eval` of the real pipeline. Use counts, such as 19/19.
 
 | Date | Commit | Pages upright | Roll (single mark) | Refusals | Field detection | CER printed | CER handwritten | Silent errors |
 |---|---|---|---|---|---|---|---|---|
@@ -40,4 +56,6 @@ Add a row after each `make eval`. Use counts, such as 19/19.
 | Problem | Sheets | Plan |
 |---|---|---|
 | Unstable internet: Python downloaders hang | n/a | Models fetched with resumable curl (`make models`), then used offline |
-| Original `dataset/` folder and `bubble_sheet_dataset.zip` still hold the test labels outside `data/test_locked/` | test split | User to move both out of the repository (asked 2026-12-23) |
+| TrOCR adds made-up digits after a name, probably from the empty space right of the writing | A_01, A_03 smoke crops | Phase 5: trim crops to the ink before TrOCR, then measure |
+| Windows Application Control blocks the `bubblesheet.exe` launcher each time uv rebuilds it | n/a | Run `uv run python -m bubblesheet.cli ...`; the Makefile does |
+| `make models` checks only that files exist, not their hashes | n/a | Phase 8: verify SHA-256 after download |

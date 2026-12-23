@@ -21,7 +21,7 @@ lint:
 check: lint test
 
 eval:
-	uv run bubblesheet evaluate --split dev
+	uv run python -m bubblesheet.cli evaluate --split dev
 
 app:
 	uv run streamlit run app/streamlit_app.py --server.address localhost --browser.gatherUsageStats false

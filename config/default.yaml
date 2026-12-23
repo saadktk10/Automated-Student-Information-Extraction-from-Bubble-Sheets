@@ -32,3 +32,10 @@ batch:
 storage:
   root: outputs
   retention_days: null        # null keeps records until deleted
+evaluation:
+  iou_min: 0.5                # a detected value box counts as found at this IoU or more
+  cover_min: 0.95             # share of the labelled box inside the detected box to count as "fully covered"
+  output_dir: outputs/eval
+  review_exempt_capture: photo_dark   # labels want review on every dark photo, so agreement is also shown without them
+  printed_mode: print         # field_modes words used in the labels
+  handwritten_mode: hand

@@ -1,0 +1,76 @@
+# Fields to extract: label words, reading hints and format rules.
+# Words and rules only, never pixel positions. Adding a layout should mean adding synonyms here.
+#
+# labels     printed label text as it appears on sheets (matched fuzzily, longest specific match wins)
+# hint       what kind of text to expect: name, digits, code, date, text
+# source     ocr (read the text) or omr (decode the ID bubbles)
+# pattern    regular expression the final value must match
+# one_of     list of allowed values (instead of, or as well as, a pattern)
+# date_format  how the date is written on the sheet (Python strptime format)
+# required   true: every sheet should have it. false: some layouts do not have it
+# cross_check_of  read only to check another field; never copied into it
+
+fields:
+  student_name:
+    labels: ["Student Name", "Name of Candidate", "Candidate"]
+    hint: name
+    pattern: "^[A-Za-z][A-Za-z .'-]*[A-Za-z.]$"
+    required: true
+  father_name:
+    labels: ["Father's Name", "Father / Guardian Name", "S/O, D/O"]
+    hint: name
+    pattern: "^[A-Za-z][A-Za-z .'-]*[A-Za-z.]$"
+    required: true
+  roll_number:
+    labels: ["ROLL NUMBER", "ROLL NO.", "Seat / Roll No."]
+    hint: digits
+    source: omr
+    pattern: "^\\d{8}$"
+    required: true
+  roll_number_written:
+    labels: ["Roll # (in words/digits)"]
+    hint: digits
+    required: false
+    cross_check_of: roll_number
+  registration_number:
+    labels: ["Registration No.", "Registration #", "Reg. No"]
+    hint: code
+    pattern: "^\\d{4}-[A-Z]{2,5}-\\d{5}$"
+    required: true
+  class:
+    labels: ["Class"]
+    hint: text
+    one_of: ["9th", "10th", "11th", "12th"]
+    required: false
+  semester:
+    labels: ["Semester"]
+    hint: text
+    one_of: ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th"]
+    required: false
+  section:
+    labels: ["Section", "Sec"]
+    hint: text
+    pattern: "^[A-Z]$"
+    required: true
+  subject_name:
+    labels: ["Subject", "Paper / Subject"]
+    hint: text
+    pattern: "^[A-Za-z][A-Za-z &.'-]*[A-Za-z]$"
+    required: true
+  subject_code:
+    labels: ["Subject Code", "Paper Code", "Code"]
+    hint: code
+    pattern: "^[A-Z]{2,4}-\\d{3}$"
+    required: true
+  exam_date:
+    labels: ["Exam Date", "Date of Exam", "Date"]
+    hint: date
+    date_format: "%d/%m/%Y"
+    required: true
+
+# Exactly one field of each group is expected on a sheet.
+exactly_one_of:
+  - [class, semester]
+
+# Labels that look like fields but must never be read.
+ignore_labels: ["Candidate Signature", "Signature"]

@@ -3,13 +3,14 @@
 For the next person or Claude session. Keep it short enough to read in two minutes, and rewrite the first three sections at the end of every session.
 
 ## Current state
-- **Phase:** 0 built. Waiting for the user's "continue" to start Phase 1.
-- **Works:** `make check` (ruff + 20 fast tests), `make unpack`, `make models`, `make smoke`. Git repository, local only (no GitHub remote).
-- **Ready:** environment from `uv.lock` (Python 3.12), dataset split into `data/dev/` (24) and `data/test_locked/` (12), guard hook and deny rules in `.claude/`.
-- **Measured so far:** Tesseract and EasyOCR read dev `sheet_A_01` crops correctly (see `PROGRESS.md`). ID bubble fill scores from the starter notes: empty at most 0.19, filled at least 0.81, faint 0.32 to 0.38.
+- **Phase:** 1 built. Waiting for the user's "continue" to start Phase 2.
+- **Works:** `make check` (ruff + 91 fast tests), `make eval` (scores the `nothing` stand-in), `--pipeline oracle`, `make unpack`, `make models`, `make smoke` (all three OCR engines run).
+- **Built in Phase 1:** `models.py` (record contract; only `ok` carries a value), `config.py` + `config/fields.yaml` (clear errors per file and setting), `evaluation/` (metrics, evaluator, failures list, stand-in pipelines). Scoring rules are in `EVALUATION.md`.
+- **Git:** commits as `saadktk10`, no AI co-author lines; pushed over SSH to `github.com:saadktk10/...` (public). Push only when the user asks.
+- **Measured so far:** see `PROGRESS.md`. The evaluator gives 19/19 roll, 5/5 refusals, 216/216 boxes, 0/24 silent errors for the oracle, and zeros for `nothing`.
 
 ## Next action
-If the TrOCR smoke row in `PROGRESS.md` still says pending, run `make models` then `uv run python scripts/smoke_ocr.py --engines trocr`. Then Phase 1: Pydantic models, config loading, metrics with hand-worked tests, evaluator on a dummy pipeline.
+Phase 2: intake (file checks, EXIF, hash, sheet_id), quality (blur, brightness), rectify (inner corners of markers, then page outline, then deskew, then fail clearly), orientation by label count at 0 and 180 degrees. Done when a contact sheet shows all 24 dev pages flat and upright, with corner error measured against the label homography.
 
 ## Open questions
 
@@ -17,10 +18,8 @@ If the TrOCR smoke row in `PROGRESS.md` still says pending, run `make models` th
 |---|---|---|
 | Does the lead want a FastAPI backend? | User said not now (2026-12-22) | Phase 9 |
 | Can we collect about 6 real, hand-filled sheets with invented details? | User | Phase 5 |
-| Move `dataset/` and `bubble_sheet_dataset.zip` out of the repository? | User | Before Phase 1 |
-| Push to GitHub? If so, private, and with or without the test split? | User | Any time |
 
-Answered: the demo runs on the user's laptop, AMD Ryzen 5 7430U, 7.4 GB RAM, no GPU (2026-12-22).
+Answered: the demo runs on the user's laptop, AMD Ryzen 5 7430U, 7.4 GB RAM, no GPU (2026-12-22). The dataset zip and folder are out of the repository (2026-12-23). Code is on GitHub, public, without the test split (2026-12-23).
 
 ## What to know before touching the code
 - The test split is locked until Phase 7. See `RULES.md`, rule 14.
@@ -38,6 +37,12 @@ Answered: the demo runs on the user's laptop, AMD Ryzen 5 7430U, 7.4 GB RAM, no 
 
 ## Session log
 Newest first. Three to five lines each.
+
+### 2026-12-23, Phase 1
+Done: record types, config loading, metrics, evaluator with `nothing` and `oracle` stand-ins, 71 new tests; TrOCR smoke finished; repo pushed to GitHub as saadktk10.
+Measured: make check 91 passed; oracle 19/19 roll, 5/5 refusals, 216/216 boxes, 0/24 silent; nothing all zeros.
+Problems: phase-reviewer found silent errors missed omitted fields, and detection used the record's matrix instead of the label's (spec); both fixed test-first. Windows blocks uv's exe launcher, so `python -m bubblesheet.cli`.
+Next: Phase 2 on "continue".
 
 ### 2026-12-23, Phase 0
 Done: installed Git, Tesseract 5.4, GNU Make, Python 3.12 env (uv.lock); dataset split; guard hook + deny rules; OCR smoke script.
