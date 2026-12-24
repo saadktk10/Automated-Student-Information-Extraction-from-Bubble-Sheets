@@ -3,16 +3,17 @@
 For the next person or Claude session. Keep it short enough to read in two minutes, and rewrite the first three sections at the end of every session.
 
 ## Current state
-- **Phase:** 8 built except the Docker image (Docker not installed; the user decides whether to install it). The assignment (Phases 0 to 7) is complete.
-- **Works:** `make check` (ruff + 252 fast tests), slow tests (`uv run pytest -m slow`, 22), `make eval`, `make app` (Extract, Review queue, Records, Monitoring), CLI `extract`, `batch [--resume] [--workers N]`, `review-list`, `export`, `stats`, `delete [SHEET_ID | --roll R]`, `purge`, `export-corrections`, scripts in `scripts/`.
+- **Phase:** 8 done, including the Docker image (built and tested offline 2026-12-24). The assignment (Phases 0 to 7) is complete.
+- **Works:** `make check` (ruff + 254 fast tests), slow tests (`uv run pytest -m slow`, 22), `make eval`, `make app` (Extract, Review queue, Records, Monitoring), CLI `extract`, `batch [--resume] [--workers N]`, `review-list`, `export`, `stats`, `delete [SHEET_ID | --roll R]`, `purge`, `export-corrections`, scripts in `scripts/`.
 - **Phase 8:** batches run in worker processes with a 120 s per-sheet limit; crashes and timeouts are recorded per sheet; JSON logs in `outputs/logs/` hold ids and timings only; sheet folders accept only real sheet ids.
+- **Docker:** `docker build -t bubblesheet .` (about 25 min, give Docker 3 GB of memory); image 3.53 GB; one sheet offline in 32 s, peak 2.07 GB, same result as Windows. Linux uses CPU-only torch and torchvision (DECISIONS 102).
 - **Built:** the whole pipeline (`src/bubblesheet/pipeline/`), OCR engines, validation, SQLite storage with corrections, exports, service, CLI and the Streamlit review app. Data lives in `outputs/` (`bubblesheet.db`, `sheets/<id>/`).
 - **Git:** commits as `saadktk10`, no AI co-author lines; every finished phase is pushed over SSH (RULES.md rule 26). Frozen code for the test run: tag `v0.1.0-final-eval`.
 - **Final results:** test (12, run once): silent errors 0/12, review 11/12, pages 11/12, detection 96/108. Dev: silent errors 0/24, review 23/24. See `REPORT.md` sections 7 and 8.
 - **The final test run is spent.** Do not run it again or tune on it. If a real bug forces a rerun, report both runs.
 
 ## Next action
-The user rehearses the demo (`docs/DEMO.md`). If the user wants the Docker image: install Docker Desktop (their decision), point torch at the CPU wheels for Linux and re-lock (DECISIONS 94 and the Dockerfile header), build, test with `--network none`, and record image size and memory. Possible improvements, measured on dev only: the orientation fallback for C_10-like pages (REPORT section 10, item 2). Phase 9 (FastAPI) only if the user asks.
+The user rehearses the demo (`docs/DEMO.md`). Possible improvements, measured on dev only: the orientation fallback for C_10-like pages (REPORT section 10, item 2). Phase 9 (FastAPI) only if the user asks.
 
 ## Open questions
 
@@ -39,6 +40,12 @@ Answered: the demo runs on the user's laptop, AMD Ryzen 5 7430U, 7.4 GB RAM, no 
 
 ## Session log
 Newest first. Three to five lines each.
+
+### 2026-12-24, Phase 8 (Docker)
+Done: user installed Docker Desktop; Linux torch and torchvision from the CPU-only index, re-locked (Windows unchanged); models downloaded before packages in the Dockerfile; image built and tested.
+Measured: image 3.53 GB (1.5 GB compressed); `--network none` extraction of sheet_A_01 in 32 s, peak 2.07 GB, 10/10 fields same as Windows; app health ok on 127.0.0.1, non-root; make check 254 passed.
+Problems: first image mixed CPU torch with PyPI torchvision, EasyOCR failed on all text fields (fixed test-first, `test_lock_file.py`); one rebuild stopped by low laptop memory, rerun after the user freed memory.
+Next: demo rehearsal.
 
 ### 2026-12-23, Phase 8
 Done: worker pool with per-sheet time limit and crash detection, duplicate files, JSON logs, delete/purge/stats/export-corrections commands, Monitoring page, name escaping, Streamlit config, SHA-256 model check, Dockerfile (not built), bad-input batch.

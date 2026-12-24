@@ -1,7 +1,7 @@
 # Progress
 
-**Current phase:** 8, built (Docker image not yet built: needs the user's decision), waiting for the user
-**Last updated:** 2026-12-23
+**Current phase:** 8, done (Docker image built and tested 2026-12-24), waiting for the user
+**Last updated:** 2026-12-24
 
 | Phase | Status | Key result | Commit |
 |---|---|---|---|
@@ -13,7 +13,7 @@
 | 5 Read the text | Done | Engine comparison in REPORT section 6; engines chosen per field type. Dev: student name 16/24, father 11/23, CER printed 14.8%, handwritten 32.8%, silent errors 0/24 (records still held for review) | see `git log` |
 | 6 Complete product | Done | Validation, SQLite with corrections, CSV/JSON/XLSX, batch, app. Dev: silent errors 0/24 (0/1 of unflagged), review rate 23/24. Done-when walked through: batch of 24, a flagged sheet fixed, audit rows, 06613186 kept in all three formats | see `git log` |
 | 7 Final evaluation | Done | Test (12, run once on tag `v0.1.0-final-eval`): silent errors 0/12, review 11/12, pages 11/12, detection 96/108, roll single-mark 9/11, refusal 1/1. REPORT and DEMO complete | see `git log` |
-| 8 Hardening | Done except Docker | Bad-input batch: 24 dev sheets stored, corrupt file, non-sheet photo and blank page failed with clear advice, duplicate kept once with a note. Time limits, crash handling, JSON logs without values, delete/purge, monitoring, corrections export. Dockerfile written, not built | see `git log` |
+| 8 Hardening | Done | Bad-input batch: 24 dev sheets stored, corrupt file, non-sheet photo and blank page failed with clear advice, duplicate kept once with a note. Time limits, crash handling, JSON logs without values, delete/purge, monitoring, corrections export. Docker image 3.53 GB, offline extraction identical to Windows on 10/10 fields, peak 2.07 GB | see `git log` |
 | 9 Backend | Not now (user, 2026-12-22) | | |
 
 ## Phase 0 measurements
@@ -144,7 +144,17 @@ Rerun with `uv run python scripts/bad_input_batch.py` (writes `outputs/phase8/ba
 | Duplicate of a dev sheet | not processed again | "The same file as sheet_A_01.jpg; one record is kept." |
 | Blank page | failed | page not found, plus "The image is almost white. Check that it is not blank or overexposed." (added after the run) |
 
-Batch time 2.6 minutes for 28 files with one worker process. Slow tests: a sheet past the time limit is stopped and the batch goes on; a crashed worker is reported as a crash; the same file twice gives one record; logs hold ids and timings, not values or file names. Docker: not installed, image size and memory not measured.
+Batch time 2.6 minutes for 28 files with one worker process. Slow tests: a sheet past the time limit is stopped and the batch goes on; a crashed worker is reported as a crash; the same file twice gives one record; logs hold ids and timings, not values or file names. Docker (2026-12-24, Docker Desktop 4.103 with 3.5 GB for its Linux VM):
+
+| Measure | Result |
+|---|---|
+| Image size | 3.53 GB unpacked (`docker image ls` shows 5.03 GB: unpacked plus compressed), 1.5 GB compressed (Python packages 1.80 GB, OCR models 1.43 GB, system and base 0.29 GB) |
+| `sheet_A_01.jpg` with `--network none` | read in 32 s; all 10 fields have the same value and status as the Windows run |
+| Peak memory, one sheet | 2.07 GB = 1.93 GiB (2,068,230,144 bytes, `memory.peak` of the container: EasyOCR, Tesseract and TrOCR loaded) |
+| App | health check `ok`, page HTTP 200, user `app` (not root), published on 127.0.0.1 only; idle 71 MiB |
+| Build time | about 25 minutes on this connection (downloads about 2 GB) |
+
+The first build mixed CPU torch with the PyPI torchvision, and EasyOCR failed on every text field (the sheet was sent to review with those fields empty, nothing guessed). Fixed test-first (`tests/unit/test_lock_file.py`, DECISIONS 102).
 
 ## Final deliverables (MASTER_PROMPT section 10)
 

@@ -11,6 +11,7 @@ dependencies = [
     "pytesseract>=0.3.13",
     "transformers>=4.46,<5",
     "torch>=2.5",
+    "torchvision>=0.20",  # already needed by EasyOCR; listed so the Linux CPU source below applies to it
     "rapidfuzz>=3.10",
     "pydantic>=2.9,<3",
     "pandas>=2.2",
@@ -55,3 +56,14 @@ addopts = "-m 'not slow'"
 
 [tool.ruff.lint.flake8-bugbear]
 extend-immutable-calls = ["typer.Option", "typer.Argument"]  # Typer's documented way to declare options
+
+# Linux (the Docker image) takes torch from the CPU-only index: the PyPI Linux wheel pulls several GB of
+# CUDA libraries that a laptop without a GPU never uses. Windows keeps PyPI, which is already CPU-only.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]

@@ -26,6 +26,7 @@ How to run the system and what to do when something goes wrong. Commands work on
 | Labels are not found | New wording or blur | Add the words to `fields.yaml`, check the quality warnings |
 | Text in a blank field | A printed line was read as writing | Check line removal and the ink threshold |
 | Zeros missing in Excel | CSV opened directly | Use the XLSX export |
+| Docker build stops or is killed | Docker Desktop or the laptop is short of memory | Close other programs and give Docker Desktop at least 3 GB, then build again (finished steps are reused) |
 | First sheet is slow | OCR models are loading | Normal. Later sheets are faster |
 | Out of memory in a batch | Too many workers | Lower `--workers` |
 | `database is locked` | Two processes writing | Close the other one |

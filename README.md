@@ -77,8 +77,8 @@ Everything the system stores is in the `outputs/` folder on this computer: the d
 - Before processing real sheets, get the institution's written permission and agree a retention period (`storage.retention_days` in `config/default.yaml`), then run `purge` regularly. See `docs/SECURITY.md`.
 - Deleting a sheet or a student removes the database rows, crops and image copies. It does not reach exported files or backups: delete those separately.
 
-### Docker (not yet tested)
-A `Dockerfile` is included (non-root user, models downloaded at build time, works offline). It has not been built yet, because Docker is not installed on the development laptop. Build and run commands are at the top of the file.
+### Docker
+A `Dockerfile` is included: it runs as a non-root user, downloads the OCR models at build time and then works without a network. Build and run commands are at the top of the file. Measured on the demo laptop (2026-12-24): image 3.53 GB unpacked (1.5 GB to download), one dev sheet read with `--network none` in 32 s with a peak of 2.07 GB memory, identical to the Windows result on all 10 fields; the idle app uses about 70 MB. Give Docker Desktop at least 3 GB of memory. (`docker image ls` in Docker Desktop shows about 5 GB because it counts the compressed copy too; the layers in `docker history` add up to 3.53 GB.)
 
 ### Measure it
 `make eval` scores the pipeline on the 24 dev sheets and writes `outputs/eval/<run>/summary.md`.

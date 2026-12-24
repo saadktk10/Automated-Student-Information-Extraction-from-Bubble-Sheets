@@ -59,7 +59,7 @@ The order and the "done when" test for each phase are in `MASTER_PROMPT.md` sect
 - [x] Resume, timeouts, structured logs
 - [x] Retention, delete and purge commands
 - [x] Checks in `SECURITY.md`
-- [ ] Docker image tested without network: Dockerfile written, not built (Docker not installed; the user decides)
+- [x] Docker image tested without network (2026-12-24: 3.53 GB, peak 2.07 GB, same result as Windows)
 - [x] Monitoring page and corrections export
 - [x] Bad-input batch
 
