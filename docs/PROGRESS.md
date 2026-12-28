@@ -14,7 +14,7 @@
 | 6 Complete product | Done | Validation, SQLite with corrections, CSV/JSON/XLSX, batch, app. Dev: silent errors 0/24 (0/1 of unflagged), review rate 23/24. Done-when walked through: batch of 24, a flagged sheet fixed, audit rows, 06613186 kept in all three formats | see `git log` |
 | 7 Final evaluation | Done | Test (12, run once on tag `v0.1.0-final-eval`): silent errors 0/12, review 11/12, pages 11/12, detection 96/108, roll single-mark 9/11, refusal 1/1. REPORT and DEMO complete | see `git log` |
 | 8 Hardening | Done | Bad-input batch: 24 dev sheets stored, corrupt file, non-sheet photo and blank page failed with clear advice, duplicate kept once with a note. Time limits, crash handling, JSON logs without values, delete/purge, monitoring, corrections export. Docker image 3.53 GB, offline extraction identical to Windows on 10/10 fields, peak 2.07 GB | see `git log` |
-| 9 Backend | Not now (user, 2026-12-22) | | |
+| 9 Backend | Requested (user, 2026-12-29): a website on a free Hugging Face Space for real sheets. On hold until 2027-01-01. Plan in `HANDOVER.md` "Next action" | | |
 
 ## Phase 0 measurements
 Rerun with `make check` and `uv run python scripts/smoke_ocr.py --engines <name> [--sheet <sheet>] [--field <field>]`.

@@ -64,4 +64,4 @@ The order and the "done when" test for each phase are in `MASTER_PROMPT.md` sect
 - [x] Bad-input batch
 
 ## Phase 9: Backend, only on request
-- [ ] Agree the open questions in `API.md` first
+- [ ] Agree the open questions in `API.md` first (hosting answered 2026-12-29: free Hugging Face Space; start not before 2027-01-01)

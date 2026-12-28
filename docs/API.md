@@ -5,7 +5,7 @@
 ## Agree first
 1. Who calls it: a website, a mobile app or another school system?
 2. How many people and how many sheets a day?
-3. Where will it run, and who manages that server?
+3. Where will it run, and who manages that server? **Answered (user, 2026-12-29):** a free Hugging Face Space, managed by the user. Phase 9 is on hold until 2027-01-01.
 4. How do users log in?
 5. Is storing student data there permitted?
 

@@ -13,16 +13,26 @@ For the next person or Claude session. Keep it short enough to read in two minut
 - **The final test run is spent.** Do not run it again or tune on it. If a real bug forces a rerun, report both runs.
 
 ## Next action
-The user rehearses the demo (`docs/DEMO.md`). Possible improvements, measured on dev only: the orientation fallback for C_10-like pages (REPORT section 10, item 2). Phase 9 (FastAPI) only if the user asks.
+**Phase 9 is requested, but on hold until 2027-01-01** (user, 2026-12-29). Do no Phase 9 work before that date. The user wants a website link where other people upload real sheets. Hosting: a free Hugging Face Space, most likely the existing Docker image running the Streamlit app. Other options offered and declined: same-Wi-Fi only; a tunnel to the laptop.
+
+When Phase 9 starts:
+1. Agree the five questions in `API.md` ("Agree first"). Number 3 is answered: a free Hugging Face Space, managed by the user.
+2. Update `RULES.md` rules 10 and 11 with the user, because real sheets will leave the laptop.
+3. Add a login before any upload is possible. Today every page shows every record to anyone who can open the app.
+4. Check what the free Hugging Face tier gives before building on it: memory and CPU (one sheet peaks at 2.07 GB), whether the disk keeps the SQLite database and sheets after a restart, whether the Space can be private, and whether it sleeps when idle.
+5. No real sheet is uploaded until the institution has finished the "Before using real sheets" list in `SECURITY.md`. Ask again before any cost (rule 25).
+
+Also open: the user rehearses the demo (`docs/DEMO.md`). Possible improvement, measured on dev only: the orientation fallback for C_10-like pages (REPORT section 10, item 2).
 
 ## Open questions
 
 | Question | Who decides | Needed by |
 |---|---|---|
-| Does the lead want a FastAPI backend? | User said not now (2026-12-22) | Phase 9 |
+| Website for real sheets: who uses it, how many sheets a day, how people log in | User | Start of Phase 9 (not before 2027-01-01) |
+| Written permission to store real student data on Hugging Face | User, with the institution | Before the first real sheet is uploaded |
 | Can we collect about 6 real, hand-filled sheets with invented details? | User | Phase 5 |
 
-Answered: the demo runs on the user's laptop, AMD Ryzen 5 7430U, 7.4 GB RAM, no GPU (2026-12-22). The dataset zip and folder are out of the repository (2026-12-23). Code is on GitHub, public, without the test split (2026-12-23).
+Answered: Phase 9 hosting is a free Hugging Face Space (user, 2026-12-29); the earlier "not now" for a backend (2026-12-22) is replaced. The demo runs on the user's laptop, AMD Ryzen 5 7430U, 7.4 GB RAM, no GPU (2026-12-22). The dataset zip and folder are out of the repository (2026-12-23). Code is on GitHub, public, without the test split (2026-12-23).
 
 ## What to know before touching the code
 - The test split is locked until Phase 7. See `RULES.md`, rule 14.
