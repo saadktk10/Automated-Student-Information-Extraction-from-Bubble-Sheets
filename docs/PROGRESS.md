@@ -1,7 +1,7 @@
 # Progress
 
 **Current phase:** 8, done (Docker image built and tested 2026-12-24), waiting for the user
-**Last updated:** 2026-12-24
+**Last updated:** 2026-12-28 (code compared with `PHASES.md`, see "Audit 2026-12-28")
 
 | Phase | Status | Key result | Commit |
 |---|---|---|---|
@@ -170,6 +170,35 @@ The first build mixed CPU torch with the PyPI torchvision, and EasyOCR failed on
 
 Still with the user: a full rehearsal of the demo on the demo laptop.
 
+## Audit 2026-12-28: code compared with PHASES.md
+Commands run today: `uv run ruff check .` (all checks passed), `uv run python -m pytest -q` (254 passed, 22 deselected), `uv run python -m pytest -q -m slow` (22 passed). `make eval` was not rerun; the dev numbers above are from the Phase 6 to 8 runs.
+
+**Done, and the code is there:** every ticked box in Phases 0 to 8. The Phase 3 write-in cross-check box is unticked on purpose: it moved to Phase 5 (DECISIONS 47) and is built in `pipeline/recognise.py`, with 4 tests in `test_recognise.py`.
+
+**Not done:**
+
+| Item | Why |
+|---|---|
+| Full demo rehearsal on the demo laptop (Phase 7) | The user has to do it |
+| Phase 9 backend | Not requested (user, 2026-12-22) |
+| `SECURITY.md` "Before using real sheets" list (permission, named owner, retention period, encrypted disk, access list, legal check) | For the institution, before any real sheet is used. None of it is ticked |
+
+**Built but never tested automatically** (checked by hand once, or not at all):
+
+| Item | What exists | Gap |
+|---|---|---|
+| CLI commands `batch`, `review-list`, `export`, `delete`, `purge`, `stats`, `export-corrections`, `evaluate` | The service functions behind them have tests (`test_storage.py`, `test_evaluate.py`) | Only `extract` is run through the CLI in a test (`test_extract.py`). The option parsing and printed output of the other commands are untested |
+| `batch --workers N` with N > 1 | Worker pool in `service.py` | The slow tests use one worker with a time limit. No test runs two or more workers |
+| App pages Extract and Records (upload, run, search, download) | `app/streamlit_app.py` | App tests cover only Review queue and Monitoring. Extract was checked by hand in Phase 6 |
+| Docker image, offline run | `Dockerfile` | Manual run on 2026-12-24 only. No automated test, and nothing reruns it after code changes |
+| No network at runtime | EasyOCR `download_enabled=False`, models checked by SHA-256 | Shown only by the manual Docker `--network none` run. No test blocks the network |
+| `.streamlit/config.toml` (localhost only, usage statistics off, 25 MB upload limit) | Config file | Read by hand. No test checks the values |
+| SQL parameters only, `yaml.safe_load` | `storage/db.py`, `config.py` | Checked by reading the code. No test |
+| Layout test, engine comparison, contact sheet, annotated images, threshold choice, bad-input batch | `scripts/*.py` | Each ran once and its numbers are recorded above. The scripts have no tests of their own |
+| `make models` download scripts | `scripts/download_models.{ps1,sh}` | Run by hand at setup. No test |
+
+**Found today:** `make test` and `make check` fail on this laptop. `uv run pytest` is blocked by Windows Application Control (the same problem as the `bubblesheet.exe` launcher). `uv run python -m pytest` works. The Makefile still calls `uv run pytest`.
+
 ## Dev metrics over time
 Add a row after each `make eval` of the real pipeline. Use counts, such as 19/19.
 
@@ -188,5 +217,6 @@ Add a row after each `make eval` of the real pipeline. Use counts, such as 19/19
 | Unstable internet: Python downloaders hang | n/a | Models fetched with resumable curl (`make models`), then used offline; weights checked by SHA-256 (Phase 8) |
 | TrOCR adds made-up digits after a name, probably from the empty space right of the writing | A_01, A_03 smoke crops | Phase 5: trim crops to the ink before TrOCR, then measure |
 | Windows Application Control blocks the `bubblesheet.exe` launcher each time uv rebuilds it | n/a | Run `uv run python -m bubblesheet.cli ...`; the Makefile does |
+| The same block hit `pytest.exe` on 2026-12-28, so `make test` and `make check` fail | n/a | Run `uv run python -m pytest -q`. Changing the Makefile to match is not done yet |
 | Look-alike characters in codes (`I`/`1`, `O`/`0`, `S`/`5`) and junk on dark C photos | registration, subject code | Phase 6: format checks, swaps only where the format fixes the character type |
 | Handwritten free text (semester, class, section) is weak for every engine: CER about 50% | short fields | Phase 6 one_of lists and patterns turn these into review, not wrong values |
