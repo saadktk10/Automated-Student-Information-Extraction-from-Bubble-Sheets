@@ -51,7 +51,7 @@ uv run python -m bubblesheet.cli extract data/dev/images/sheet_A_01.jpg --json o
 ```
 Prints the roll number, or `none` with the reason when a column is blank or double-marked. `--debug` saves the image from every stage and the bubble score table under `outputs/debug/<sheet_id>/`.
 
-(`uv run python -m bubblesheet.cli` is used instead of `uv run bubblesheet` because Windows Application Control can block the generated launcher.)
+(`uv run python -m bubblesheet.cli` is used instead of `uv run bubblesheet` because Windows Application Control can block the generated launcher. For the same reason the Makefile runs `python -m pytest` and `python -m streamlit`.)
 
 ### Process a folder, review, export
 ```

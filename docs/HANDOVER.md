@@ -4,7 +4,7 @@ For the next person or Claude session. Keep it short enough to read in two minut
 
 ## Current state
 - **Phase:** 8 done, including the Docker image (built and tested offline 2026-12-24). The assignment (Phases 0 to 7) is complete.
-- **Works:** `make check` (ruff + 254 fast tests), slow tests (`uv run pytest -m slow`, 22), `make eval`, `make app` (Extract, Review queue, Records, Monitoring), CLI `extract`, `batch [--resume] [--workers N]`, `review-list`, `export`, `stats`, `delete [SHEET_ID | --roll R]`, `purge`, `export-corrections`, scripts in `scripts/`.
+- **Works:** `make check` (ruff + 256 fast tests), slow tests (`uv run python -m pytest -m slow`, 22), `make eval`, `make app` (Extract, Review queue, Records, Monitoring), CLI `extract`, `batch [--resume] [--workers N]`, `review-list`, `export`, `stats`, `delete [SHEET_ID | --roll R]`, `purge`, `export-corrections`, scripts in `scripts/`.
 - **Phase 8:** batches run in worker processes with a 120 s per-sheet limit; crashes and timeouts are recorded per sheet; JSON logs in `outputs/logs/` hold ids and timings only; sheet folders accept only real sheet ids.
 - **Docker:** `docker build -t bubblesheet .` (about 25 min, give Docker 3 GB of memory); image 3.53 GB; one sheet offline in 32 s, peak 2.07 GB, same result as Windows. Linux uses CPU-only torch and torchvision (DECISIONS 102).
 - **Built:** the whole pipeline (`src/bubblesheet/pipeline/`), OCR engines, validation, SQLite storage with corrections, exports, service, CLI and the Streamlit review app. Data lives in `outputs/` (`bubblesheet.db`, `sheets/<id>/`).

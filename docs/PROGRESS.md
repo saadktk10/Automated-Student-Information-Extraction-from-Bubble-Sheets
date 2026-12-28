@@ -1,7 +1,7 @@
 # Progress
 
 **Current phase:** 8, done (Docker image built and tested 2026-12-24), waiting for the user
-**Last updated:** 2026-12-28 (code compared with `PHASES.md`, see "Audit 2026-12-28")
+**Last updated:** 2026-12-29 (Makefile fixed for Application Control; audit of 2026-12-28 below)
 
 | Phase | Status | Key result | Commit |
 |---|---|---|---|
@@ -134,7 +134,7 @@ Run once, `outputs/eval/20261223-154253-test/`, on commit `c6b7800` (tag `v0.1.0
 | Review rate | 23/24 | 11/12 |
 
 ## Phase 8 measurements
-Rerun with `uv run python scripts/bad_input_batch.py` (writes `outputs/phase8/bad_input_batch.md`) and `uv run pytest -m slow`.
+Rerun with `uv run python scripts/bad_input_batch.py` (writes `outputs/phase8/bad_input_batch.md`) and `uv run python -m pytest -m slow`.
 
 | Input | Result | Reason given |
 |---|---|---|
@@ -197,7 +197,7 @@ Commands run today: `uv run ruff check .` (all checks passed), `uv run python -m
 | Layout test, engine comparison, contact sheet, annotated images, threshold choice, bad-input batch | `scripts/*.py` | Each ran once and its numbers are recorded above. The scripts have no tests of their own |
 | `make models` download scripts | `scripts/download_models.{ps1,sh}` | Run by hand at setup. No test |
 
-**Found today:** `make test` and `make check` fail on this laptop. `uv run pytest` is blocked by Windows Application Control (the same problem as the `bubblesheet.exe` launcher). `uv run python -m pytest` works. The Makefile still calls `uv run pytest`.
+**Found that day:** `make test` and `make check` failed on this laptop because Windows Application Control blocked `pytest.exe`; `streamlit.exe` was blocked too, so `make app` failed as well. **Fixed 2026-12-29** (DECISIONS 104): the Makefile now runs `uv run python -m pytest` and `uv run python -m streamlit`, kept so by `tests/unit/test_makefile.py` (written first, failed 2/2, then passed). Measured after the fix: `make check` 256 passed, 22 deselected; the app started through the `make app` command answered health `ok` and page HTTP 200.
 
 ## Dev metrics over time
 Add a row after each `make eval` of the real pipeline. Use counts, such as 19/19.
@@ -217,6 +217,6 @@ Add a row after each `make eval` of the real pipeline. Use counts, such as 19/19
 | Unstable internet: Python downloaders hang | n/a | Models fetched with resumable curl (`make models`), then used offline; weights checked by SHA-256 (Phase 8) |
 | TrOCR adds made-up digits after a name, probably from the empty space right of the writing | A_01, A_03 smoke crops | Phase 5: trim crops to the ink before TrOCR, then measure |
 | Windows Application Control blocks the `bubblesheet.exe` launcher each time uv rebuilds it | n/a | Run `uv run python -m bubblesheet.cli ...`; the Makefile does |
-| The same block hit `pytest.exe` on 2026-12-28, so `make test` and `make check` fail | n/a | Run `uv run python -m pytest -q`. Changing the Makefile to match is not done yet |
+| The same block hit `pytest.exe` and `streamlit.exe` on 2026-12-28, so `make test`, `make check` and `make app` failed | n/a | Fixed 2026-12-29: the Makefile uses `python -m` (DECISIONS 104) |
 | Look-alike characters in codes (`I`/`1`, `O`/`0`, `S`/`5`) and junk on dark C photos | registration, subject code | Phase 6: format checks, swaps only where the format fixes the character type |
 | Handwritten free text (semester, class, section) is weak for every engine: CER about 50% | short fields | Phase 6 one_of lists and patterns turn these into review, not wrong values |
